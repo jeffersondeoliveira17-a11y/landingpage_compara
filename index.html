@@ -28,7 +28,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
 .banner-moeda{background:#C4502A url(img/banner-moeda.jpg) 70% center/cover no-repeat}
-@media (max-width:900px){.banner-moeda{min-height:360px !important}.banner-moeda h2{font-size:30px !important}}
+@media (max-width:900px){.banner-moeda{min-height:0 !important;height:auto !important;background:#102532 !important;display:block !important;padding-bottom:250px}.banner-moeda h2{font-size:30px !important}.banner-moeda > div[aria-hidden]{display:none}.banner-moeda .wrap{padding-top:40px !important;padding-bottom:28px !important}.banner-moeda::after{content:"";position:absolute;left:0;right:0;bottom:0;height:250px;background:linear-gradient(#102532,#102532) 0 0/100% 3px no-repeat,linear-gradient(#102532 0,rgba(16,37,50,.94) 12%,rgba(16,37,50,.8) 26%,rgba(16,37,50,.6) 40%,rgba(16,37,50,.38) 54%,rgba(16,37,50,.18) 68%,rgba(16,37,50,.05) 82%,rgba(16,37,50,0) 94%),url(img/banner-moeda.jpg) 72% 58%/cover no-repeat}}
 .silhueta{-webkit-mask:url(img/silhueta.png) center/contain no-repeat;mask:url(img/silhueta.png) center/contain no-repeat}
 @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .marquee-track{animation:rolar 45s linear infinite}
@@ -95,6 +95,18 @@ a{color:#102532}a:hover{color:#0B7F72}
 .pp-laranja{top:-90px;height:172px}
 .pp-cartao .pp-laranja,.pp-cartao .pp-azul{display:none}
 .pp-cartao.v-azul .pp-azul,.pp-cartao.v-laranja .pp-laranja{display:block}
+@media (max-width:900px){
+.promo-grid{padding:28px 20px !important;gap:24px !important}
+.promo-grid > div{min-width:0}
+.promo-grid p{max-width:100% !important}
+.promo-grid div[style*="width: 500px"]{width:auto !important;max-width:100% !important}
+.promo-tags{height:410px !important}
+.promo-tags > div{width:min(230px,64vw) !important}
+.promo-tags > div:nth-child(1){left:0 !important}
+.promo-tags > div:nth-child(2){right:0 !important;top:140px !important}
+.promo-tags > div:nth-child(3){left:6% !important;bottom:0 !important}
+.promo-cupom{position:relative !important;left:auto !important;top:auto !important;width:210px !important;height:210px !important;display:block;margin:-8px auto 0}
+}
 </style>
 
 </head>
@@ -370,7 +382,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 </div>
 </div>
 </div>
-<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 306px; width: 226px; height: 164px; z-index: 3; left: 874px; transform: rotate(-28deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: 0; top: -376px; width: 15vw; height: auto; transform: rotate(20deg) scaleX(-1); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 3.5vw; top: -468px; width: 15vw; height: auto; transform: rotate(-18deg); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 39.5vw; top: -106px; width: 10vw; height: auto; transform: rotate(8deg) scaleX(-1); z-index: 1"></section>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 306px; width: 226px; height: 164px; z-index: 3; left: 909px; transform: rotate(-28deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: 0; top: -376px; width: 15vw; height: auto; transform: rotate(20deg) scaleX(-1); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 3.5vw; top: -468px; width: 15vw; height: auto; transform: rotate(-18deg); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 39.5vw; top: -106px; width: 10vw; height: auto; transform: rotate(8deg) scaleX(-1); z-index: 1"></section>
 
 <section id="promocoes" style="background: #FFFFFF; padding: 0 0 88px; height: 641px; position: relative">
 <div class="wrap">
@@ -381,7 +393,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
 Promoções</span>
 <h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900; color: #FFFFFF">Fique por dentro das promoções das <span style="color: #F6B003">principais marcas</span> e redes de supermercado.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D6E2E8; max-width: 480px">Ofertas da semana, preços de clube e leve mais, pague menos, reunidos num só lugar. E com o histórico do Compara você sabe se o desconto é de verdade.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D6E2E8; max-width: 480px">Ofertas da semana, preços de clube e leve mais, pague menos, reunidos num só lugar. E com o histórico do Compara você sabe <span style="white-space:nowrap">se o desconto é de verdade.</span></p>
 <a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Quero ficar por dentro
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <div style="margin-top: 14px; display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(246,176,3,0.35); border-radius: 20px; padding: 14px 18px 14px 14px; max-width: 520px; width: 500px">
@@ -407,7 +419,7 @@ Promoções</span>
 <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #3B5160">na compra de 3 unidades</span><span style="font-size: 30px; font-weight: 900; color: #102532; line-height: 1">Leve 3, pague 2</span></div>
 </div>
 </div>
-<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 444px; width: 208px; height: 150px; z-index: 3; left: 840px; transform: rotate(16deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 63px; width: 168px; height: 121px; z-index: 3; left: 519px; transform: rotate(78deg) scaleX(-1)"><img src="img/cupom-promocoes.webp" alt="Cupom fiscal de exemplo" style="position: absolute; width: 277px; height: 277px; transform: rotate(11deg); filter: drop-shadow(0 16px 20px rgba(0,0,0,0.35)); object-fit: cover; left: 503px; top: 272px"></div>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 444px; width: 208px; height: 150px; z-index: 3; left: 840px; transform: rotate(16deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 63px; width: 168px; height: 121px; z-index: 3; left: 519px; transform: rotate(78deg) scaleX(-1)"><img class="promo-cupom" src="img/cupom-promocoes.webp" alt="Cupom fiscal de exemplo" style="position: absolute; width: 277px; height: 277px; transform: rotate(11deg); filter: drop-shadow(0 16px 20px rgba(0,0,0,0.35)); object-fit: cover; left: 503px; top: 272px"></div>
 <p style="margin: 14px 0 0; text-align: center; font-size: 12px; color: #5A6B76">Valores ilustrativos.*</p>
 </div>
 <img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -6vw; bottom: 6vw; width: 24vw; height: auto; transform: rotate(16deg) scaleX(-1); z-index: 2">
@@ -418,14 +430,14 @@ Promoções</span>
 <div class="wrap" style="width: 100%; z-index: 1; padding-top: 56px; padding-bottom: 56px">
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 480px">
 <h2 style="margin: 0; font-size: 46px; line-height: 1.04; font-weight: 900; color: #FFFFFF">Cada centavo conferido é um centavo <span style="color: #F6B003">guardado</span>.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFFFFF">O que não é cobrado a mais fica com você. De compra em compra, o cofrinho enche.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFFFFF">O que não é cobrado a mais fica com&nbsp;você.<br>De compra em compra, o&nbsp;cofrinho&nbsp;enche.</p>
 <a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Quero entrar na lista</a>
 </div>
 </div>
 </section>
 
 <section id="porquinhos" style="position: relative; padding: 0 0 80px; background: #FFF8E8; height: 640px">
-<svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="transform: translateY(-1px)"><path d="M0 0 L1440 0 L1440 24 L1390 32 L1350 18 L1300 30 L1250 14 C1250 14 1200.78 38.86 1201.82 33.2 C1201.9 32.77 1160 20 1160 20 L1110 34 L1060 16 L1020 26 L970 12 L920 28 L880 20 L830 32 L780 14 L740 26 L690 18 L640 34 L590 16 L550 28 L500 12 L450 26 L410 20 L360 40 L310 16 L270 28 L220 14 L170 30 L130 18 L80 32 L40 16 L0 26 Z" fill="#FFFFFF"></path></svg><img src="img/estrela.png" alt="Estrela" style="display: block; width: 100px; height: 100px; margin: 0 auto; position: relative; z-index: 2">
+<svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="transform: translateY(-1px)"><path d="M0 0 L1440 0 L1440 24 L1390 32 L1350 18 L1300 30 L1250 14 C1250 14 1200.78 38.86 1201.82 33.2 C1201.9 32.77 1160 20 1160 20 L1110 34 L1060 16 L1020 26 L970 12 L920 28 L880 20 L830 32 L780 14 L740 26 L690 18 L640 34 L590 16 L550 28 L500 12 L450 26 L410 20 L360 40 L310 16 L270 28 L220 14 L170 30 L130 18 L80 32 L40 16 L0 26 Z" fill="#FFFFFF"></path></svg><span style="display: block; position: relative; width: 100px; height: 100px; margin: 0 auto; z-index: 2"><img src="img/estrela.png" alt="Estrela" style="display: block; width: 100%; height: 100%"><svg aria-hidden="true" viewBox="0 0 360 360" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="se0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><rect width="360" height="360" fill="#fff"/><circle class="hv-b0" cx="150.1" cy="192.5" r="3.7" fill="#000"/></mask><mask id="se1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><rect width="360" height="360" fill="#fff"/><circle class="hv-b1" cx="209.9" cy="195.6" r="3.9" fill="#000"/></mask></defs><g class="eye-g"><circle cx="150.1" cy="192.5" r="9.6" fill="#F9D98C" mask="url(#se0)"/></g><g class="eye-g"><circle cx="209.9" cy="195.6" r="9.6" fill="#F9D98C" mask="url(#se1)"/></g></svg></span>
 <img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -6vw; top: 2vw; width: 24vw; height: auto; transform: rotate(165deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -7vw; bottom: 3vw; width: 24vw; height: auto; transform: rotate(83deg); z-index: 1">
 <div class="wrap duo" style="padding-top: 40px">
 <div style="background: #FFF4D6; border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
