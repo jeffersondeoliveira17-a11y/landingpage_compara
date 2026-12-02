@@ -73,6 +73,25 @@ a{color:#102532}a:hover{color:#0B7F72}
 .eye-g{transform-box:fill-box;transform-origin:center;animation:pisca 14s linear infinite}
 @media (prefers-reduced-motion:reduce){.eye-g,.hv-b0,.hv-b1,.hv-o0,.hv-o1{animation:none}}
 .alt .eye-g,.alt circle[class^="hv-"]{animation-delay:-7s}
+.pp-fundo{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(16,37,50,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pp-fundo.aberto{display:flex;animation:pp-fade .25s ease-out both}
+.pp-cartao{position:relative;width:min(92vw,440px);box-sizing:border-box;margin-top:84px;padding:96px 28px 28px;text-align:center;background:#FFF8E8;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.35);font-family:Roboto,system-ui,sans-serif;color:#102532}
+.aberto .pp-cartao{animation:pp-pula .55s cubic-bezier(.2,1.4,.4,1) both}
+.pp-porco{position:absolute;left:50%;top:-84px;width:200px;height:164px;margin-left:-100px}
+.pp-porco img{display:block;width:100%;height:100%}
+.pp-porco svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.pp-cartao h2{margin:0 0 8px;font-size:30px;line-height:1.1;font-weight:900}
+.pp-cartao p{margin:0 0 22px;font-size:17px;line-height:1.4;color:#3B5160}
+.pp-cartao button{height:52px;padding:0 32px;border:0;border-radius:999px;background:#102532;color:#F6B003;font:700 17px/1 inherit;font-family:inherit;cursor:pointer}
+.pp-cartao button:focus-visible{outline:3px solid #F6B003;outline-offset:3px}
+.pp-x{position:absolute;right:14px;top:12px;width:36px;height:36px;padding:0!important;border-radius:50%!important;background:transparent!important;color:#102532!important;font-size:26px!important;line-height:1!important}
+.pp .eye-g,.pp circle[class^="hv-"]{animation-duration:6s}
+@keyframes pp-fade{from{opacity:0}to{opacity:1}}
+@keyframes pp-pula{0%{transform:translateY(40px) scale(.85);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.aberto,.aberto .pp-cartao{animation:none}}
+.pp-laranja{top:-90px;height:172px}
+.pp-cartao .pp-laranja,.pp-cartao .pp-azul{display:none}
+.pp-cartao.v-azul .pp-azul,.pp-cartao.v-laranja .pp-laranja{display:block}
 </style>
 
 </head>
@@ -507,10 +526,27 @@ Promoções</span>
 
 </div>
 
+<div class="pp-fundo" id="pp-fundo" aria-hidden="true">
+<div class="pp-cartao" role="dialog" aria-modal="true" aria-labelledby="pp-titulo" aria-describedby="pp-texto">
+<div class="pp-porco pp-azul"><img src="img/porco-azul-sem-olhos.png" alt=""><svg class="pp" aria-hidden="true" viewBox="0 0 360 296" preserveAspectRatio="none"><defs><mask id="pb0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b0" cx="153.8" cy="144.2" r="3.7" fill="#000"/></mask><mask id="pb1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b1" cx="213.5" cy="147.3" r="3.9" fill="#000"/></mask></defs><g class="eye-g"><circle cx="153.8" cy="144.2" r="9.6" fill="#D2E49B" mask="url(#pb0)"/></g><g class="eye-g"><circle cx="213.5" cy="147.3" r="9.6" fill="#D2E49B" mask="url(#pb1)"/></g></svg></div>
+<div class="pp-porco pp-laranja"><img src="img/porco-laranja-sem-olhos.png" alt=""><svg class="pp" aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="none"><defs><mask id="po0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-o0" cx="148.4" cy="162.6" r="4" fill="#000"/></mask><mask id="po1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-o1" cx="203.3" cy="160.3" r="4.1" fill="#000"/></mask></defs><g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#po0)"/></g><g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#po1)"/></g></svg></div>
+<button type="button" class="pp-x" id="pp-x" aria-label="Fechar">&times;</button>
+<h2 id="pp-titulo">Pronto! Você está na lista.</h2>
+<p id="pp-texto">Avisaremos quando o app chegar.</p>
+<button type="button" id="pp-ok">Fechar</button>
+</div></div>
 <script>
 (function(){
 var URL="https://ckhaolaprrtvwoadnnty.supabase.co/rest/v1/lista_espera";
 var KEY="sb_publishable_IKeSK1S2R-oF-5NqMvHvgQ_FwX69N1A";
+var fundo=document.getElementById("pp-fundo"),ultimo=null;
+function abrirPopup(v){var c=document.querySelector(".pp-cartao");if(v!=="azul"&&v!=="laranja")v=Math.random()<.5?"azul":"laranja";c.className="pp-cartao v-"+v;ultimo=document.activeElement;fundo.classList.add("aberto");fundo.setAttribute("aria-hidden","false");document.getElementById("pp-ok").focus();}
+function fecharPopup(){fundo.classList.remove("aberto");fundo.setAttribute("aria-hidden","true");if(ultimo&&ultimo.focus)ultimo.focus();}
+document.getElementById("pp-ok").addEventListener("click",fecharPopup);
+document.getElementById("pp-x").addEventListener("click",fecharPopup);
+fundo.addEventListener("click",function(e){if(e.target===fundo)fecharPopup();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&fundo.classList.contains("aberto"))fecharPopup();});
+if(location.hash.indexOf("#preview-popup")===0)abrirPopup(location.hash.indexOf("laranja")>0?"laranja":location.hash.indexOf("azul")>0?"azul":null);
 var f=document.getElementById("form-espera"),m=document.getElementById("msg-espera");
 if(!f)return;
 var padrao=m.textContent;
@@ -522,7 +558,7 @@ f.addEventListener("submit",function(e){
   fetch(URL,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
     body:JSON.stringify({email:email,whatsapp:wa||null})})
   .then(function(r){
-    if(r.ok||r.status===409){m.textContent="Pronto! Você está na lista. Avisamos quando o app abrir em Barueri.";m.style.color="#0B7F72";m.style.fontWeight="700";f.reset();}
+    if(r.ok||r.status===409){m.textContent=padrao;m.style.color="";m.style.fontWeight="";f.reset();b.disabled=false;abrirPopup();}
     else throw new Error(r.status);
   }).catch(function(){b.disabled=false;m.textContent="Não deu certo agora. Tente de novo em instantes.";m.style.color="#B3261E";});
 });
