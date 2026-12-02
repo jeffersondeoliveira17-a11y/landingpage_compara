@@ -1,0 +1,8 @@
+COMPARA - landing page (pasta pronta para publicar)
+
+1) No GitHub: crie um repositorio publico (ex.: compara-landing) e suba TUDO desta pasta
+   (index.html e a pasta img). Pelo site: "Add file" > "Upload files" > arraste > "Commit changes".
+2) No Cloudflare: Workers & Pages > Create > Pages > Connect to Git > escolha o repositorio.
+   Build command: deixe vazio. Output directory: / (raiz). Save and Deploy.
+3) O link fica no formato compara.pages.dev.
+Os e-mails da lista de espera caem na tabela lista_espera, no Supabase.

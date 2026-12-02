@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compara · Pague o preço da gôndola</title>
+<meta name="description" content="Confira na caixa se você pagou o preço da gôndola. Entre na lista de espera do Compara em Barueri.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8E8}
+a{color:#102532}a:hover{color:#0B7F72}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box;position:relative}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:center}
+.band-grid{display:grid;grid-template-columns:0.9fr 1.3fr;gap:40px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.split{display:grid;grid-template-columns:1fr 1px 1fr;gap:40px;align-items:center}
+.duo{display:grid;grid-template-columns:0.42fr 1fr;gap:24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.form-row{display:flex;gap:12px;flex-wrap:wrap}
+.nav-links{display:flex;gap:28px;align-items:center}
+.torn{display:block;width:100%;height:46px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.1fr;gap:32px}
+.foot-col{display:flex;flex-direction:column;gap:12px}
+.foot-col a{color:#D6E2E8;text-decoration:none;font-size:15px;min-height:28px;display:inline-flex;align-items:center;gap:10px}
+.foot-col a:hover{color:#F6B003}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.banner-moeda{background:#C4502A url(img/banner-moeda.jpg) 70% center/cover no-repeat}
+@media (max-width:900px){.banner-moeda{min-height:360px !important}.banner-moeda h2{font-size:30px !important}}
+.silhueta{-webkit-mask:url(img/silhueta.png) center/contain no-repeat;mask:url(img/silhueta.png) center/contain no-repeat}
+@keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track{animation:rolar 45s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none}.marquee{overflow-x:auto}}
+@media (max-width:900px){.slide{flex-basis:340px !important;flex-direction:column;text-align:center}}
+.slide > div:first-child{width:150px;min-width:150px;flex-shrink:0}
+.promo-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+@media (max-width:900px){.promo-grid{grid-template-columns:1fr}.promo-tags{height:300px !important}}
+@media (max-width:1150px){.nav-links a.lnk{display:none}}
+@media (max-width:900px){
+.hero{min-height:0 !important;height:auto !important}
+.hero-art{display:none !important}
+.pig-l,.pig-r,.moeda-m{display:block !important}
+#promocoes,#porquinhos{height:auto !important}
+.hero-text{padding-left:23vw;padding-right:19vw}
+.hero-text p{font-size:16px !important}
+#como-funciona{min-height:0 !important}
+.topbar{flex-wrap:wrap}
+}
+@media (max-width:640px){.selo{display:none !important}.nav-links{gap:12px}}
+@media (max-width:900px){
+.hero-grid{width:auto !important}
+.duo > div:nth-child(2){grid-template-columns:1fr !important}
+.hero-grid,.band-grid,.duo{grid-template-columns:1fr}
+.grid3,.steps{grid-template-columns:1fr}
+.split{grid-template-columns:1fr}
+.split .vline{display:none}
+.nav-links a.lnk{display:none}
+.hero-title{font-size:clamp(30px,6.4vw,64px) !important}
+.sec-title{font-size:2rem !important;width:auto !important;max-width:100%}
+.deco{display:none !important}
+.pig-h1{display:none !important}
+.logo-img{display:none !important}
+.logo-pig{display:block !important}
+}
+@keyframes oc-b0{0%{transform:translate(4.1px,5.6px)}14.14%{transform:translate(4.1px,5.6px)}14.43%{transform:translate(7.5px,0px)}35.57%{transform:translate(7.5px,0px)}35.86%{transform:translate(0px,7.5px)}60.57%{transform:translate(0px,7.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-7.5px,0px)}96.29%{transform:translate(-7.5px,0px)}96.57%{transform:translate(4.1px,5.6px)}100%{transform:translate(4.1px,5.6px)}}.hv-b0{animation:oc-b0 14s linear infinite}
+@keyframes oc-b1{0%{transform:translate(-4px,5.7px)}14.14%{transform:translate(-4px,5.7px)}14.43%{transform:translate(7.5px,0px)}35.57%{transform:translate(7.5px,0px)}35.86%{transform:translate(0px,7.5px)}60.57%{transform:translate(0px,7.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-7.5px,0px)}96.29%{transform:translate(-7.5px,0px)}96.57%{transform:translate(-4px,5.7px)}100%{transform:translate(-4px,5.7px)}}.hv-b1{animation:oc-b1 14s linear infinite}
+@keyframes oc-o0{0%{transform:translate(4.3px,3.1px)}14.14%{transform:translate(4.3px,3.1px)}14.43%{transform:translate(6.5px,0px)}35.57%{transform:translate(6.5px,0px)}35.86%{transform:translate(0px,6.5px)}60.57%{transform:translate(0px,6.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-6.5px,0px)}96.29%{transform:translate(-6.5px,0px)}96.57%{transform:translate(4.3px,3.1px)}100%{transform:translate(4.3px,3.1px)}}.hv-o0{animation:oc-o0 14s linear infinite}
+@keyframes oc-o1{0%{transform:translate(-3.5px,4.2px)}14.14%{transform:translate(-3.5px,4.2px)}14.43%{transform:translate(6.5px,0px)}35.57%{transform:translate(6.5px,0px)}35.86%{transform:translate(0px,6.5px)}60.57%{transform:translate(0px,6.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-6.5px,0px)}96.29%{transform:translate(-6.5px,0px)}96.57%{transform:translate(-3.5px,4.2px)}100%{transform:translate(-3.5px,4.2px)}}.hv-o1{animation:oc-o1 14s linear infinite}
+@keyframes pisca{0%{transform:scaleY(1)}13.36%{transform:scaleY(1)}14.29%{transform:scaleY(0.06)}15.21%{transform:scaleY(1)}34.79%{transform:scaleY(1)}35.71%{transform:scaleY(0.06)}36.64%{transform:scaleY(1)}59.79%{transform:scaleY(1)}60.71%{transform:scaleY(0.06)}61.64%{transform:scaleY(1)}81.21%{transform:scaleY(1)}82.14%{transform:scaleY(0.06)}83.07%{transform:scaleY(1)}95.5%{transform:scaleY(1)}96.43%{transform:scaleY(0.06)}97.36%{transform:scaleY(1)}100%{transform:scaleY(1)}}
+.eye-g{transform-box:fill-box;transform-origin:center;animation:pisca 14s linear infinite}
+@media (prefers-reduced-motion:reduce){.eye-g,.hv-b0,.hv-b1,.hv-o0,.hv-o1{animation:none}}
+</style>
+
+</head>
+<body>
+
+<div style="font-family: 'Roboto', system-ui, sans-serif; color: #102532; background: #FFF8E8; width: 100%; overflow: hidden; position: absolute; left: 0px; top: 16px">
+
+<section id="topo" class="hero" style="background: #F6B003; position: relative; min-height: 812px; height: 859px">
+<header style="padding: 20px 0; position: relative; z-index: 10">
+<div class="wrap topbar" style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+
+<nav class="nav-links" aria-label="Seções">
+<a class="lnk" href="#como-funciona" style="color: #102532; text-decoration: none; font-weight: 500; font-size: 15px">Como funciona</a>
+<a class="lnk" href="#recursos" style="color: #102532; text-decoration: none; font-weight: 500; font-size: 15px">Recursos</a>
+<a class="lnk" href="#porquinhos" style="color: #102532; text-decoration: none; font-weight: 500; font-size: 15px">Porquinhos</a>
+<a href="#lista" style="background: #102532; color: #F6B003; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Entrar na lista</a><span class="selo" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #102532; color: #102532; font-weight: 500; font-size: 14px; padding: 0 16px; min-height: 44px; box-sizing: border-box; border-radius: 999px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<span>Cidade Piloto / Barueri · SP</span></span>
+
+</nav><a href="#topo" style="display: flex; align-items: center"><img class="logo-img" src="img/logo.png" alt="Compara" style="height: 48px; width: auto; position: relative; top: 8px"><img class="logo-pig" src="img/porco-azul.png" alt="Compara" style="display: none; height: 52px; width: auto"></a>
+</div>
+</header><div class="wrap hero-grid" style="padding-top: 40px; padding-bottom: 90px; width: 1210px">
+<div class="hero-art" style="position: relative; height: 520px">
+
+
+<div aria-hidden="true" style="position: absolute; left: 260.41px; top: 52%; width: 380px; height: 380px; transform: translate(-50%, -50%)"><span style="display: block; position: absolute; top: -8px; width: 394px; height: 324px; transform: rotate(5deg); left: 116px"><img src="img/porco-azul-sem-olhos.png" alt="Porquinho azul" style="display: block; width: 100%; height: 100%"><svg aria-hidden="true" viewBox="0 0 360 296" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="hb0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b0" cx="153.8" cy="144.2" r="3.7" fill="#000"/></mask><mask id="hb1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b1" cx="213.5" cy="147.3" r="3.9" fill="#000"/></mask></defs><g class="eye-g"><circle cx="153.8" cy="144.2" r="9.6" fill="#D2E49B" mask="url(#hb0)"/></g><g class="eye-g"><circle cx="213.5" cy="147.3" r="9.6" fill="#D2E49B" mask="url(#hb1)"/></g></svg></span><div style="position: absolute; background: #FFFFFF; border-radius: 16px; padding: 14px 18px; box-shadow: 0 14px 28px rgba(16,37,50,0.2); transform: rotate(-3deg); display: flex; align-items: center; gap: 12px; left: 99px; top: -79px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #FDE7E2; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 17h.01"></path><circle cx="12" cy="12" r="9"></circle></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #3B5160; font-weight: 500">Diferença encontrada</span><span style="font-size: 20px; font-weight: 900; color: #B3261E">+ R$ 2,00</span></span>
+</div><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -45px; width: 210px; height: 151px; z-index: 3; left: -77px; transform: rotate(-34deg) scaleX(-1)"></div>
+
+
+
+
+
+
+
+<div style="position: absolute; left: 355px; top: 490px; background: #FFFFFF; border-radius: 14px; padding: 12px 16px; box-shadow: 0 12px 24px rgba(16,37,50,0.18); transform: rotate(-7deg); display: flex; flex-direction: column; gap: 2px; border-left: 0">
+<span style="font-size: 12px; font-weight: 500; color: #3B5160">Etiqueta · Arroz 5 kg</span>
+<span style="font-size: 26px; font-weight: 900; color: #102532">R$ 24,90</span>
+</div></div><div class="hero-text" style="display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 2">
+
+<h1 class="hero-title" style="margin: 0; font-size: 64px; line-height: 1.0; font-weight: 900; letter-spacing: -0.03em; color: #102532; position: relative">Pague o preço<br>da gôndola.<br><span style="color: rgb(255, 255, 255); -webkit-text-stroke: 0px; text-shadow: rgb(16, 37, 50) 0px 3px 0px">Nem um <br>centavo <br>a mais.</span><span class="pig-h1" style="display: block; position: absolute; left: 313px; top: 48px; width: 370px; height: 317px; transform: rotate(-6deg)"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho laranja" style="display: block; width: 100%; height: 100%; object-fit: contain"><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="ho0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-o0" cx="148.4" cy="162.6" r="4" fill="#000"/></mask><mask id="ho1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-o1" cx="203.3" cy="160.3" r="4.1" fill="#000"/></mask></defs><g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#ho0)"/></g><g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#ho1)"/></g></svg></span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #102532; max-width: 500px">O Compara guarda o preço da etiqueta, <br>confere o cupom fiscal e avisa se algo <br>foi cobrado a mais.</p>
+<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; position: relative">
+<a href="#lista" style="background: #102532; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Quero entrar na lista
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6B003" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span style="font-size: 14px; font-weight: 500; color: #102532">Em breve para Android e iOS</span>
+<div class="deco" style="position: absolute; top: 52px; background: #102532; color: #FFFFFF; border-radius: 14px; padding: 12px 16px; box-shadow: 0 12px 24px rgba(16,37,50,0.25); transform: rotate(6deg); display: flex; flex-direction: column; gap: 2px; left: 339px">
+<span style="font-size: 12px; font-weight: 500; color: #A9BCC6">Cobrado no caixa</span>
+<span style="font-size: 26px; font-weight: 900; color: #F6B003">R$ 26,90</span>
+</div></div>
+</div>
+
+
+<svg class="torn" aria-hidden="true" viewBox="0 0 4320 46" preserveAspectRatio="none" style="position: absolute; left: 50%; margin-left: -1918px; top: -25px; width: 3837px; max-width: none; transform: rotate(180deg); overflow: visible"><path d="M0 26 L40 18 L75 30 L120 14 L160 26 L210 16 L250 32 L300 20 L340 28 L390 12 L440 26 L480 18 L530 34 L580 16 L620 26 L670 14 L720 30 L770 20 L810 28 L860 12 L910 26 L950 18 L1000 32 L1050 16 L1090 28 L1140 14 L1190 26 L1230 20 L1280 32 L1330 16 L1380 26 L1440 18 L1480 18 L1515 30 L1560 14 L1600 26 L1650 16 L1690 32 L1740 20 L1780 28 L1830 12 L1880 26 L1920 18 L1970 34 L2020 16 L2060 26 L2110 14 L2160 30 L2210 20 L2250 28 L2300 12 L2350 26 L2390 18 L2440 32 L2490 16 L2530 28 L2580 14 L2630 26 L2670 20 L2720 32 L2770 16 L2820 26 L2880 18 L2920 18 L2955 30 L3000 14 L3040 26 L3090 16 L3130 32 L3180 20 L3220 28 L3270 12 L3320 26 L3360 18 L3410 34 L3460 16 L3500 26 L3550 14 L3600 30 L3650 20 L3690 28 L3740 12 L3790 26 L3830 18 L3880 32 L3930 16 L3970 28 L4020 14 L4070 26 L4110 20 L4160 32 L4210 16 L4260 26 L4320 18 L4320 170 L0 170 Z" fill="#FFF8E8"></path></svg></div>
+
+
+
+
+<svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px"><path d="M0,26 L40,18 L75,30 L120,14 L160,26 L210,16 L250,32 L300,20 L340,28 L390,12 L440,26 L480,18 L530,34 L580,16 L620,26 L670,14 L720,30 L770,20 L810,28 L860,12 L910,26 L950,18 L1000,32 L1050,16 L1090,28 L1140,14 L1190,26 L1230,20 L1280,32 L1330,16 L1380,26 L1440,18 L1440,46 L0,46 Z" fill="#FFF8E8"></path></svg>
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -8vw; bottom: -46px; width: calc(30vw - 8px); height: auto; transform: rotate(-12deg); z-index: 1">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: 4vw; bottom: -110px; width: 24vw; height: auto; transform: rotate(16deg) scaleX(-1); z-index: 1">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -7vw; top: 100px; width: 22vw; height: auto; transform: rotate(-34deg) scaleX(-1); z-index: 1">
+<span class="pig-l" style="display: none; position: absolute; left: -17vw; top: 38%; width: 40vw; transform: rotate(6deg); z-index: 1; filter: drop-shadow(0 14px 18px rgba(120,70,0,0.3))"><img src="img/porco-azul-sem-olhos.png" alt="Porquinho azul" style="display: block; width: 100%; height: auto"><svg aria-hidden="true" viewBox="0 0 360 296" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="mb0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b0" cx="153.8" cy="144.2" r="3.7" fill="#000"/></mask><mask id="mb1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b1" cx="213.5" cy="147.3" r="3.9" fill="#000"/></mask></defs><g class="eye-g"><circle cx="153.8" cy="144.2" r="9.6" fill="#D2E49B" mask="url(#mb0)"/></g><g class="eye-g"><circle cx="213.5" cy="147.3" r="9.6" fill="#D2E49B" mask="url(#mb1)"/></g></svg></span>
+<span class="pig-r" style="display: none; position: absolute; right: -12vw; top: 175px; width: 40vw; transform: rotate(-8deg); z-index: 1; filter: drop-shadow(0 14px 18px rgba(120,70,0,0.3))"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho laranja" style="display: block; width: 100%; height: auto"><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="mo0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-o0" cx="148.4" cy="162.6" r="4" fill="#000"/></mask><mask id="mo1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-o1" cx="203.3" cy="160.3" r="4.1" fill="#000"/></mask></defs><g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#mo0)"/></g><g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#mo1)"/></g></svg></span>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 667px; width: 260px; height: 189px; transform: rotate(6deg); z-index: 3; left: 269px"></section>
+
+<section id="como-funciona" style="padding: 56px 0 72px; position: relative; min-height: 218px">
+<div class="wrap band-grid">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0B7F72">Como funciona</span>
+<h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900">Do corredor ao <br>caixa em três toques.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3B5160">Você está em pé na loja, então tudo foi pensado para ser rápido. Funciona até sem internet.</p>
+</div>
+<div class="steps" style="position: relative">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 24px rgba(120,70,0,0.08)">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 40px; font-weight: 900; color: #F6B003; line-height: 1">01</span>
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 8v8M10 8v8M13 8v8M17 8v8"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">Registre a etiqueta</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Código de barras e foto. O app lê o preço e você confirma.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 24px rgba(120,70,0,0.08)">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 40px; font-weight: 900; color: #F6B003; line-height: 1">02</span>
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 8H6"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">Pague normalmente</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Passe as compras como sempre. Seus registros ficam guardados.</p>
+</div>
+<div style="background: #102532; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 24px rgba(16,37,50,0.2)">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 40px; font-weight: 900; color: #F6B003; line-height: 1">03</span>
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><path d="M9 9l2 2 4-4M9 15h6"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">Confira o cupom</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #D6E2E8">Uma foto do cupom e o Compara mostra o certo e o diferente.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="recursos" style="background: #FFFFFF; position: relative; padding: 0 0 80px">
+<svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="transform: translateY(-1px)"><path d="M0 0 L1440 0 L1440 24 L1377.25 38.8 L1350 18 L1300 30 L1250 14 L1200 28 L1160 20 L1110 34 L1060 16 L1026.84 36 L970 12 L936.39 30 L880 20 L830 32 L780 14 L740 26 L690 18 L640 34 L590 16 L550 28 L500 12 L450 26 L410 20 L374.57 42 L310 16 L270 28 L220 14 L170 30 L130 18 L80 32 L40 16 L0 26 Z" fill="#FFF8E8"></path></svg>
+
+<div style="display: flex; gap: 8px; justify-content: center; position: relative; z-index: 2">
+
+<img src="img/porco-azul.png" alt="Porquinho azul" style="display: block; width: 166px; height: 137px">
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -57px; width: 187px; height: 134px; z-index: 3; left: 104px; transform: rotate(-115deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -54px; width: 253px; height: 183px; z-index: 3; left: 1044px; transform: rotate(-24deg) scaleX(-1)"></div><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -7vw; top: 3vw; width: 26vw; height: auto; transform: scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -9vw; top: 10vw; width: 20vw; height: auto; transform: rotate(140deg) scaleX(-1); z-index: 1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 36px; padding-top: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 620px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0B7F72">Recursos do app</span>
+<h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900; width: 690px">Tudo para fazer&nbsp;sua compra render.</h2>
+</div>
+</div>
+<div class="grid3">
+
+<div style="background: #FFF4D6; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="height: 170px; display: flex; align-items: center; justify-content: center; position: relative">
+<svg width="150" height="160" viewBox="0 0 150 160"><path d="M30 10h90v140l-15-10-15 10-15-10-15 10-15-10-15 10z" fill="#FFFFFF" stroke="#102532" stroke-width="3" stroke-linejoin="round"></path><path d="M45 38h40M45 62h40M45 86h40M45 110h30" stroke="#C9D5DB" stroke-width="6" stroke-linecap="round"></path><circle cx="102" cy="38" r="8" fill="#19B19B"></circle><path d="M98 38l3 3 5-6" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"></path><circle cx="102" cy="62" r="8" fill="#19B19B"></circle><path d="M98 62l3 3 5-6" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"></path><circle cx="102" cy="86" r="8" fill="#E5533D"></circle><path d="M102 82v5M102 90v.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path><circle cx="102" cy="110" r="8" fill="#19B19B"></circle><path d="M98 110l3 3 5-6" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 900">Conferência na caixa</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Etiqueta contra cupom, item por item, com o total cobrado a mais no topo.</p>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72">Principal</span>
+<span style="background: #F6B003; color: #102532; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px">AuditaCaixa</span>
+</div>
+</div>
+
+<div style="background: #FFF4D6; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="height: 170px; display: flex; align-items: center; justify-content: center">
+<svg width="170" height="150" viewBox="0 0 170 150"><rect x="20" y="20" width="110" height="90" rx="10" fill="#FFFFFF" stroke="#102532" stroke-width="3" transform="rotate(-6 75 65)"></rect><rect x="32" y="32" width="86" height="56" rx="6" fill="#8FDCCB" transform="rotate(-6 75 65)"></rect><path d="M45 80l18-20 14 14 10-10 20 20" stroke="#0B7F72" stroke-width="4" fill="none" stroke-linejoin="round" transform="rotate(-6 75 65)"></path><g transform="rotate(8 120 100)"><path d="M95 78h50l12 22-12 22H95z" fill="#F6B003" stroke="#102532" stroke-width="3" stroke-linejoin="round"></path><circle cx="145" cy="100" r="4" fill="#102532"></circle><text x="118" y="106" text-anchor="middle" font-family="Roboto" font-weight="900" font-size="15" fill="#102532">R$</text></g></svg>
+</div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 900">Resumo com provas</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Foto da etiqueta, data, hora e loja, prontas para mostrar ao gerente ou enviar em PDF.</p>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72">Compartilhe</span>
+<span style="background: #F6B003; color: #102532; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px">PDF ou mensagem</span>
+</div>
+</div>
+
+<div style="background: #FFF4D6; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="height: 170px; display: flex; align-items: center; justify-content: center">
+<svg width="180" height="140" viewBox="0 0 180 140"><rect x="10" y="10" width="160" height="120" rx="16" fill="#FFFFFF" stroke="#102532" stroke-width="3"></rect><path d="M30 105h120" stroke="#C9D5DB" stroke-width="3"></path><path d="M30 90L60 70L85 80L115 45L150 55" stroke="#19B19B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="115" cy="45" r="7" fill="#F6B003" stroke="#102532" stroke-width="2.5"></circle><circle cx="60" cy="70" r="5" fill="#19B19B"></circle><circle cx="150" cy="55" r="5" fill="#19B19B"></circle><rect x="96" y="18" width="40" height="18" rx="9" fill="#102532"></rect><text x="116" y="31" text-anchor="middle" font-family="Roboto" font-weight="700" font-size="10" fill="#F6B003">promo</text></svg>
+</div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 900">Histórico de preços</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Veja como o preço mudou em 30, 90 ou 180 dias e saiba se o desconto é de verdade.</p>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72">Por loja</span>
+<span style="background: #F6B003; color: #102532; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px">Gráfico</span>
+</div>
+</div>
+
+</div>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 172px; width: 187px; height: 134px; z-index: 3; left: -104px; transform: rotate(140deg) scaleX(-1)"></div>
+</section>
+
+<section style="background: #FFFFFF; padding: 0 0 80px; position: relative">
+<div class="marquee" style="overflow: hidden; width: 100%; padding: 48px 0 8px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); position: relative">
+<div class="marquee-track" style="display: flex; width: max-content">
+<div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FFF4D6; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/cebola.png" alt="" style="width: 126px; height: 151px; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Calculadora de peso</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Quantas cebolas dão um quilo?</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Escolha o tamanho e o app estima o peso e o valor antes de você pesar.</p>
+</div>
+</div><div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E3F6F2; display: flex; align-items: center; justify-content: center; position: relative; overflow: visible"><img src="img/arroz-feijao.png" alt="" style="width: 170px; max-width: none; height: 126px; flex-shrink: 0; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Lista que sugere</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Arroz primeiro ou feijão? Não importa a ordem: o importante é não esquecer.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Sugestões que combinam aparecem logo abaixo de cada item da sua lista.</p>
+</div>
+</div><div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FDEBD9; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/cafe.png" alt="" style="width: 104px; height: 147px; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Despensa</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.2">— Tem café?<br>— O café acabou.<br>— Ahhhhh!</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">O app avisa o que está perto do fim, conforme o tamanho da sua casa.</p>
+</div>
+</div><div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E8EEF2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/caixa.png" alt="" style="width: 160px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Caixa de sugestões</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Teve uma ideia? Manda pra gente.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Sugestão, pergunta ou problema, com resposta no próprio app.</p>
+</div>
+</div><div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FFF4D6; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/galinha.png" alt="" style="width: 148px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Lista que sugere</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Quem veio primeiro, o ovo ou a galinha? Não importa a ordem: o importante é não esquecer.</h3>
+</div>
+</div><div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FDE7E2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/churrasqueira.png" alt="" style="width: 128px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Lista de ocasiões</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Churrasco no sábado? A lista já vem pronta.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Escolha a ocasião e os itens entram direto na sua lista de compras.</p>
+</div>
+</div><div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E3F6F2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/receita.png" alt="" style="width: 155px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Receitas</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Vai fazer um bolo? Os ingredientes vão para a lista.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Escolha a receita e o app adiciona tudo o que você precisa comprar.</p>
+</div>
+</div><div class="slide" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E3F6F2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/balao.png" alt="" style="width: 130px; height: auto; margin-bottom: 4px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Sua economia</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Uau! Tudo isso em 12 meses?</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Confira quanto você economizou no ano. O susto é dos bons.</p>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FFF4D6; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/cebola.png" alt="" style="width: 126px; height: 151px; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Calculadora de peso</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Quantas cebolas dão um quilo?</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Escolha o tamanho e o app estima o peso e o valor antes de você pesar.</p>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E3F6F2; display: flex; align-items: center; justify-content: center; position: relative; overflow: visible"><img src="img/arroz-feijao.png" alt="" style="width: 170px; max-width: none; height: 126px; flex-shrink: 0; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Lista que sugere</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Arroz primeiro ou feijão? Não importa a ordem: o importante é não esquecer.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Sugestões que combinam aparecem logo abaixo de cada item da sua lista.</p>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FDEBD9; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/cafe.png" alt="" style="width: 104px; height: 147px; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Despensa</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.2">— Tem café?<br>— O café acabou.<br>— Ahhhhh!</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">O app avisa o que está perto do fim, conforme o tamanho da sua casa.</p>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E8EEF2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/caixa.png" alt="" style="width: 160px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Caixa de sugestões</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Teve uma ideia? Manda pra gente.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Sugestão, pergunta ou problema, com resposta no próprio app.</p>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FFF4D6; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/galinha.png" alt="" style="width: 148px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Lista que sugere</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Quem veio primeiro, o ovo ou a galinha? Não importa a ordem: o importante é não esquecer.</h3>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #FDE7E2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/churrasqueira.png" alt="" style="width: 128px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Lista de ocasiões</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Churrasco no sábado? A lista já vem pronta.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Escolha a ocasião e os itens entram direto na sua lista de compras.</p>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E3F6F2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/receita.png" alt="" style="width: 155px; height: auto; margin-bottom: 8px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Receitas</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Vai fazer um bolo? Os ingredientes vão para a lista.</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Escolha a receita e o app adiciona tudo o que você precisa comprar.</p>
+</div>
+</div><div class="slide" aria-hidden="true" style="flex: 0 0 540px; display: flex; align-items: center; gap: 24px; padding: 0 36px; border-right: 1px dashed #E3C98A; box-sizing: border-box">
+<div aria-hidden="true" style="flex: 0 0 150px; height: 150px; border-radius: 50%; background: #E3F6F2; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: visible"><img src="img/balao.png" alt="" style="width: 130px; height: auto; margin-bottom: 4px; filter: drop-shadow(0 6px 8px rgba(120,70,0,0.25))"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #0B7F72; text-transform: uppercase; letter-spacing: 0.06em">Sua economia</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.12">Uau! Tudo isso em 12 meses?</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Confira quanto você economizou no ano. O susto é dos bons.</p>
+</div>
+</div>
+</div>
+</div>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 306px; width: 226px; height: 164px; z-index: 3; left: 874px; transform: rotate(-28deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: 0; top: -376px; width: 15vw; height: auto; transform: rotate(20deg) scaleX(-1); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 3.5vw; top: -468px; width: 15vw; height: auto; transform: rotate(-18deg); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 39.5vw; top: -106px; width: 10vw; height: auto; transform: rotate(8deg) scaleX(-1); z-index: 1"></section>
+
+<section id="promocoes" style="background: #FFFFFF; padding: 0 0 88px; height: 641px; position: relative">
+<div class="wrap">
+<div class="promo-grid" style="background: #102532; border-radius: 32px; padding: 48px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: -120px; bottom: -160px; width: 380px; height: 380px; border-radius: 50%; background: #F6B003; opacity: 0.12"></div>
+<div style="display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #F6B003; color: #102532; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+Promoções</span>
+<h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900; color: #FFFFFF">Fique por dentro das promoções das <span style="color: #F6B003">principais marcas</span> e redes de supermercado.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D6E2E8; max-width: 480px">Ofertas da semana, preços de clube e leve mais, pague menos, reunidos num só lugar. E com o histórico do Compara você sabe se o desconto é de verdade.</p>
+<a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Quero ficar por dentro
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<div style="margin-top: 14px; display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(246,176,3,0.35); border-radius: 20px; padding: 14px 18px 14px 14px; max-width: 520px; width: 500px">
+<div aria-hidden="true" style="flex: 0 0 96px; height: 96px; border-radius: 50%; background: #F6B003; display: flex; align-items: flex-end; justify-content: center; overflow: visible"><img src="img/premios.png" alt="" style="width: 132px; height: 115px; margin-bottom: 4px; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.3))"></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<strong style="font-size: 19px; line-height: 1.2; color: #FFFFFF">E ainda dá para concorrer a prêmios!</strong>
+<span style="font-size: 15px; line-height: 1.5; color: #D6E2E8">Além de comprar com preço bom, fique sabendo das promoções das marcas e redes em que suas compras valem prêmios.</span>
+</div>
+</div>
+</div>
+<div class="promo-tags" aria-hidden="true" style="position: relative; height: 340px; z-index: 1">
+
+<div style="position: absolute; left: 4%; top: 10px; width: 230px; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 30px rgba(0,0,0,0.3); transform: rotate(-7deg)">
+<div style="background: #F6B003; padding: 8px 14px; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: #102532">OFERTA DA SEMANA</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #3B5160">de <s>R$ 12,90</s> por</span><span style="font-size: 34px; font-weight: 900; color: #102532; line-height: 1">R$ 9,90</span></div>
+</div>
+<div style="position: absolute; right: 2%; top: 90px; width: 210px; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 30px rgba(0,0,0,0.3); transform: rotate(6deg)">
+<div style="background: #19B19B; padding: 8px 14px; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: #102532">PREÇO DE CLUBE</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #3B5160">com cadastro na rede</span><span style="font-size: 34px; font-weight: 900; color: #102532; line-height: 1">–15%</span></div>
+</div>
+<div style="position: absolute; left: 18%; bottom: 10px; width: 220px; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 30px rgba(0,0,0,0.3); transform: rotate(-3deg)">
+<div style="background: #E5533D; padding: 8px 14px; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: #FFFFFF">LEVE MAIS, PAGUE MENOS</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #3B5160">na compra de 3 unidades</span><span style="font-size: 30px; font-weight: 900; color: #102532; line-height: 1">Leve 3, pague 2</span></div>
+</div>
+</div>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 444px; width: 208px; height: 150px; z-index: 3; left: 840px; transform: rotate(16deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 63px; width: 168px; height: 121px; z-index: 3; left: 519px; transform: rotate(78deg) scaleX(-1)"><img src="img/cupom-promocoes.webp" alt="Cupom fiscal de exemplo" style="position: absolute; width: 277px; height: 277px; transform: rotate(11deg); filter: drop-shadow(0 16px 20px rgba(0,0,0,0.35)); object-fit: cover; left: 503px; top: 272px"></div>
+<p style="margin: 14px 0 0; text-align: center; font-size: 12px; color: #5A6B76">Valores ilustrativos.*</p>
+</div>
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -6vw; bottom: 6vw; width: 24vw; height: auto; transform: rotate(16deg) scaleX(-1); z-index: 2">
+</section>
+
+<section id="banner" class="banner-moeda" style="position: relative; min-height: 460px; display: flex; align-items: center; overflow: hidden; height: 506px">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(16,37,50,0.78) 0%, rgba(16,37,50,0.45) 38%, rgba(16,37,50,0) 62%)"></div>
+<div class="wrap" style="width: 100%; z-index: 1; padding-top: 56px; padding-bottom: 56px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 480px">
+<h2 style="margin: 0; font-size: 46px; line-height: 1.04; font-weight: 900; color: #FFFFFF">Cada centavo conferido é um centavo <span style="color: #F6B003">guardado</span>.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFFFFF">O que não é cobrado a mais fica com você. De compra em compra, o cofrinho enche.</p>
+<a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Quero entrar na lista</a>
+</div>
+</div>
+</section>
+
+<section id="porquinhos" style="position: relative; padding: 0 0 80px; background: #FFF8E8; height: 640px">
+<svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="transform: translateY(-1px)"><path d="M0 0 L1440 0 L1440 24 L1390 32 L1350 18 L1300 30 L1250 14 C1250 14 1200.78 38.86 1201.82 33.2 C1201.9 32.77 1160 20 1160 20 L1110 34 L1060 16 L1020 26 L970 12 L920 28 L880 20 L830 32 L780 14 L740 26 L690 18 L640 34 L590 16 L550 28 L500 12 L450 26 L410 20 L360 40 L310 16 L270 28 L220 14 L170 30 L130 18 L80 32 L40 16 L0 26 Z" fill="#FFFFFF"></path></svg><img src="img/estrela.png" alt="Estrela" style="display: block; width: 100px; height: 100px; margin: 0 auto; position: relative; z-index: 2">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -6vw; top: 2vw; width: 24vw; height: auto; transform: rotate(165deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -7vw; bottom: 3vw; width: 24vw; height: auto; transform: rotate(83deg); z-index: 1">
+<div class="wrap duo" style="padding-top: 40px">
+<div style="background: #FFF4D6; border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 28px; font-weight: 900">Mais que um app, companheiros.</h3>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: 0 0 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7F72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">Caixa de sugestões</strong><span style="font-size: 14px; line-height: 1.45; color: rgb(59, 81, 96)">Ideia, pergunta ou problema, <br>com resposta no próprio app.</span></div>
+</div>
+<div style="height: 1px; background: #EBD7A4"></div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: 0 0 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7F72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><path d="M9 21v-7h6v7"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">Despensa</strong><span style="font-size: 14px; line-height: 1.45; color: #3B5160">Avisa o que está acabando, conforme o tamanho da sua casa.</span></div>
+</div>
+<div style="height: 1px; background: #EBD7A4"></div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: 0 0 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7F72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="#0B7F72"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">Tema do seu jeito</strong><span style="font-size: 14px; line-height: 1.45; color: rgb(59, 81, 96)">Escolha o porquinho azul ou<br>&nbsp;o laranja para colorir o app.</span></div>
+</div>
+</div>
+
+<div style="background: #102532; border-radius: 26px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; position: relative; overflow: hidden; min-height: 380px">
+<div aria-hidden="true" style="position: absolute; right: -80px; top: -80px; width: 360px; height: 360px; border-radius: 50%; background: #F6B003; opacity: 0.16"></div>
+<div style="display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8FDCCB">Porquinhos Mágicos</span>
+<h2 class="sec-title" style="margin: 0; font-size: 44px; line-height: 1.0; font-weight: 900; color: #FFFFFF">Cofrinhos<br>com <span style="color: rgb(246, 176, 3)">magia</span>.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D6E2E8">Eles acompanham cada compra. <br>E acreditam que, para realizar sonhos, é preciso sonhar. Por isso, se transformam <br>em tudo o que você imaginar.</p>
+<a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Conhecer no app</a>
+</div>
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<img src="img/natal.png" alt="Porquinhos com roupa de Natal" style="width: 100%; max-width: 320px; height: auto">
+
+</div>
+</div>
+</div>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -39px; width: 150px; height: 133px; z-index: 3; left: 80px; transform: rotate(-11deg) scaleX(-1)"></section>
+
+<section id="lista" style="background: #F6B003; position: relative; padding: 0 0 96px">
+<svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="transform: translateY(-1px)"><path d="M0,0 L1440,0 L1440,24 L1390,32 L1350,18 L1300,30 L1250,14 L1200,28 L1160,20 L1110,34 L1060,16 L1020,26 L970,12 L920,28 L880,20 L830,32 L780,14 L740,26 L690,18 L640,34 L590,16 L550,28 L500,12 L450,26 L410,20 L360,32 L310,16 L270,28 L220,14 L170,30 L130,18 L80,32 L40,16 L0,26 Z" fill="#FFF8E8"></path></svg>
+<img class="deco" src="img/porco-laranja.png" alt="" style="position: absolute; left: -41px; bottom: 17px; width: 334px; height: 287px; transform: rotate(12deg)">
+<img class="deco" src="img/porco-azul.png" alt="" style="position: absolute; right: -64px; top: 103px; width: 361px; height: 297px; transform: rotate(-12deg)">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -7vw; top: 40px; width: 24vw; height: auto; transform: rotate(16deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -6vw; top: 12vw; width: 22vw; height: auto; transform: rotate(165deg) scaleX(-1); z-index: 1">
+<div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding-top: 56px">
+<span style="display: inline-flex; align-items: center; gap: 8px; background: #102532; color: #FFFFFF; font-weight: 500; font-size: 14px; padding: 8px 14px; border-radius: 999px">Lista de espera</span>
+<h2 class="sec-title" style="margin: 0; font-size: 52px; line-height: 1.02; font-weight: 900; color: #102532; max-width: 760px">Quem compara primeiro.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #102532; max-width: 580px">Seja dos primeiros a testar. Quanto mais gente conferir na mesma cidade, mais completo fica o histórico de preços para todo mundo.</p>
+<form style="display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 620px; text-align: left; background: #FFFFFF; border-radius: 26px; padding: 24px; box-sizing: border-box; box-shadow: 0 20px 40px rgba(120,70,0,0.2)" aria-label="Lista de espera" id="form-espera">
+<div class="form-row">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #102532">Seu e-mail
+<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="voce@email.com" style="height: 52px; border-radius: 14px; border: 2px solid #E8DDBF; padding: 0 16px; font-size: 16px; font-family: inherit; color: #102532; background: #FFF8E8"></label>
+<label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #102532">WhatsApp (opcional)
+<input type="tel" name="whatsapp" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000" style="height: 52px; border-radius: 14px; border: 2px solid #E8DDBF; padding: 0 16px; font-size: 16px; font-family: inherit; color: #102532; background: #FFF8E8"></label>
+</div>
+<button type="submit" style="height: 56px; border: 0; border-radius: 999px; background: #102532; color: #F6B003; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Quero entrar na lista de espera</button>
+<p id="msg-espera" role="status" style="margin: 0; font-size: 13px; color: #3B5160; text-align: center">Sem spam. Avisamos quando o app abrir em Barueri.</p>
+</form>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -62px; width: 179px; height: 138px; z-index: 3; left: -25px; transform: rotate(165deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 120px; width: 130px; height: 119px; z-index: 3; left: 118px; transform: rotate(-34deg)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -83px; width: 130px; height: 119px; z-index: 3; left: 890px; transform: rotate(83deg)"></div>
+</section>
+
+<footer style="background: #102532; color: #A9BCC6; padding: 56px 0 28px">
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-col">
+<img src="img/logo.png" alt="Compara" style="height: 44px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #A9BCC6; max-width: 260px">Pague na caixa o preço que você viu na gôndola. Nem um centavo a mais.</p>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #3B5160; color: #D6E2E8; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px">Cidade piloto: Barueri · SP</span>
+</div>
+<nav class="foot-col" aria-label="Navegue">
+<strong style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Navegue</strong>
+<a href="#como-funciona">Como funciona</a>
+<a href="#recursos">Recursos do app</a>
+<a href="#promocoes">Promoções</a>
+<a href="#porquinhos">Porquinhos Mágicos</a>
+<a href="#lista">Lista de espera</a>
+</nav>
+<nav class="foot-col" aria-label="Sobre o Compara">
+<strong style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Sobre o Compara</strong>
+<a href="#">Quem somos</a>
+<a href="#">Perguntas frequentes</a>
+<a href="#">Política de privacidade</a>
+<a href="#">Termos de uso</a>
+</nav>
+<nav class="foot-col" aria-label="Fale com a gente">
+<strong style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Fale com a gente</strong>
+<a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg>Instagram</a>
+<a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>WhatsApp</a>
+<a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>E-mail</a>
+</nav>
+<div class="foot-col">
+<strong style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Baixe o app</strong>
+<span style="display: flex; align-items: center; gap: 12px; background: #0A1822; border: 1px solid #3B5160; border-radius: 12px; padding: 10px 14px; min-height: 52px; box-sizing: border-box"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F6B003" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 11px; color: #A9BCC6">Em breve na</span><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">App Store</span></span></span>
+<span style="display: flex; align-items: center; gap: 12px; background: #0A1822; border: 1px solid #3B5160; border-radius: 12px; padding: 10px 14px; min-height: 52px; box-sizing: border-box"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F6B003" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 11px; color: #A9BCC6">Em breve no</span><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">Google Play</span></span></span>
+</div>
+</div>
+<div style="height: 1px; background: #2A4150; margin: 36px 0 20px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 14px">© 2026 Compara App. Todos os direitos reservados.</p>
+<a href="#topo" style="color: #FFFFFF; font-size: 14px; font-weight: 500">Voltar ao topo</a>
+</div>
+</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+var URL="https://ckhaolaprrtvwoadnnty.supabase.co/rest/v1/lista_espera";
+var KEY="sb_publishable_IKeSK1S2R-oF-5NqMvHvgQ_FwX69N1A";
+var f=document.getElementById("form-espera"),m=document.getElementById("msg-espera");
+if(!f)return;
+var padrao=m.textContent;
+f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var b=f.querySelector("button"),email=f.email.value.trim(),wa=f.whatsapp.value.trim();
+  if(!email)return;
+  b.disabled=true;m.textContent="Enviando…";
+  fetch(URL,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+    body:JSON.stringify({email:email,whatsapp:wa||null})})
+  .then(function(r){
+    if(r.ok||r.status===409){m.textContent="Pronto! Você está na lista. Avisamos quando o app abrir em Barueri.";m.style.color="#0B7F72";m.style.fontWeight="700";f.reset();}
+    else throw new Error(r.status);
+  }).catch(function(){b.disabled=false;m.textContent="Não deu certo agora. Tente de novo em instantes.";m.style.color="#B3261E";});
+});
+})();
+</script>
+</body>
+</html>
