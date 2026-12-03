@@ -34,7 +34,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 .marquee-track{animation:rolar 45s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @media (prefers-reduced-motion: reduce){.marquee-track{animation:none}.marquee{overflow-x:auto}}
-@media (max-width:900px){.slide{flex-basis:340px !important;flex-direction:column;text-align:center}}
+@media (max-width:900px){.slide{flex-basis:340px !important;flex-direction:column;text-align:center}.slide > div:first-child{zoom:.7667}.slide h3{font-size:21px !important}}
 .slide > div:first-child{width:150px;min-width:150px;flex-shrink:0}
 .promo-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
 @media (max-width:900px){.promo-grid{grid-template-columns:minmax(0,1fr)}.promo-tags{height:300px !important}}
@@ -65,14 +65,16 @@ a{color:#102532}a:hover{color:#0B7F72}
 .logo-img{display:none !important}
 .logo-pig{display:block !important}
 }
-.pv{display:inline-block;position:relative;line-height:0;padding-bottom:6%}
-.pv img{transform-origin:50% 100%;animation:pv-hop 1.9s ease-in-out infinite}
-.pv::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:6%;border-radius:50%;background:#0B1B24;opacity:.22;animation:pv-sh 1.9s ease-in-out infinite}
-.pv::before{content:"";position:absolute;left:-4%;bottom:4%;width:22%;height:16%;border-radius:50%;background:#CFE3EE;box-shadow:-10px 4px 0 -2px #CFE3EE,-20px 6px 0 -4px #CFE3EE;opacity:0;transform-origin:100% 100%;animation:pv-dust 1.9s ease-out infinite}
-@keyframes pv-hop{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}6%{transform:translateY(0) rotate(0) scale(1.1,.88)}16%{transform:translateY(0) rotate(0) scale(.97,1.04)}38%{transform:translateY(-16%) rotate(-5deg) scale(.97,1.04)}58%{transform:translateY(-16%) rotate(4deg) scale(.98,1.03)}84%{transform:translateY(0) rotate(0) scale(1,1)}92%{transform:translateY(0) rotate(0) scale(1.1,.88)}97%{transform:translateY(0) rotate(0) scale(1.03,.97)}}
-@keyframes pv-sh{0%,100%{transform:scaleX(1);opacity:.22}38%,58%{transform:scaleX(.55);opacity:.1}84%,92%{transform:scaleX(1);opacity:.22}}
-@keyframes pv-dust{0%,84%{opacity:0;transform:scale(.4)}90%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.5) translateX(-6px)}}
-@media (prefers-reduced-motion:reduce){.pv img,.pv::after,.pv::before{animation:none}}
+.pv{display:inline-block;position:relative;line-height:0;padding-bottom:3%}
+.pv img{transform-origin:50% 100%;animation:pv-hop 4s linear infinite}
+.pv::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:7%;border-radius:50%;background:#0B1B24;opacity:.22;animation:pv-sh 4s linear infinite}
+@keyframes pv-hop{0%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:ease-out}4%{transform:translateY(0) rotate(0) scale(.97,1.04);animation-timing-function:cubic-bezier(.1,.8,.3,1)}9.5%{transform:translateY(-7%) rotate(2deg) scale(.97,1.04);animation-timing-function:ease-in-out}14.5%{transform:translateY(-7%) rotate(2deg) scale(.98,1.03);animation-timing-function:cubic-bezier(.7,0,.9,.5)}21%{transform:translateY(0) rotate(0) scale(1,1)}23%{transform:translateY(0) rotate(0) scale(1.03,0.96)}24.25%{transform:translateY(0) rotate(0) scale(1.02,.98)}25%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:ease-out}30.2%{transform:translateY(0) rotate(0) scale(.97,1.04);animation-timing-function:cubic-bezier(.1,.8,.3,1)}37.35%{transform:translateY(-15%) rotate(3deg) scale(.97,1.04);animation-timing-function:ease-in-out}43.85%{transform:translateY(-15%) rotate(3deg) scale(.98,1.03);animation-timing-function:cubic-bezier(.7,0,.9,.5)}52.3%{transform:translateY(0) rotate(0) scale(1,1)}54.9%{transform:translateY(0) rotate(0) scale(1.06,0.92)}56.52%{transform:translateY(0) rotate(0) scale(1.02,.98)}57.5%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:ease-out}64.3%{transform:translateY(0) rotate(0) scale(.97,1.04);animation-timing-function:cubic-bezier(.1,.8,.3,1)}73.65%{transform:translateY(-25%) rotate(5deg) scale(.97,1.04);animation-timing-function:ease-in-out}82.15%{transform:translateY(-25%) rotate(5deg) scale(.98,1.03);animation-timing-function:cubic-bezier(.7,0,.9,.5)}93.2%{transform:translateY(0) rotate(0) scale(1,1)}96.6%{transform:translateY(0) rotate(0) scale(1.1,0.88)}98.72%{transform:translateY(0) rotate(0) scale(1.02,.98)}100%{transform:translateY(0) rotate(0) scale(1,1)}}
+@keyframes pv-sh{0%{transform:scaleX(1);opacity:.22}4%{transform:scaleX(1);opacity:.22;animation-timing-function:cubic-bezier(.1,.8,.3,1)}9.5%{transform:scaleX(0.84);opacity:0.18}14.5%{transform:scaleX(0.84);opacity:0.18;animation-timing-function:cubic-bezier(.7,0,.9,.5)}21%{transform:scaleX(1);opacity:.22}25%{transform:scaleX(1);opacity:.22}30.2%{transform:scaleX(1);opacity:.22;animation-timing-function:cubic-bezier(.1,.8,.3,1)}37.35%{transform:scaleX(0.71);opacity:0.14}43.85%{transform:scaleX(0.71);opacity:0.14;animation-timing-function:cubic-bezier(.7,0,.9,.5)}52.3%{transform:scaleX(1);opacity:.22}57.5%{transform:scaleX(1);opacity:.22}64.3%{transform:scaleX(1);opacity:.22;animation-timing-function:cubic-bezier(.1,.8,.3,1)}73.65%{transform:scaleX(0.55);opacity:0.1}82.15%{transform:scaleX(0.55);opacity:0.1;animation-timing-function:cubic-bezier(.7,0,.9,.5)}93.2%{transform:scaleX(1);opacity:.22}100%{transform:scaleX(1);opacity:.22}}
+@media (prefers-reduced-motion:reduce){.pv img,.pv::after{animation:none}}
+svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translateZ(0);backface-visibility:hidden}
+@media (max-width:900px){.pig-rec{width:116px !important;height:96px !important}}
+@media (max-width:900px){.promo-grid{overflow:visible !important}.promo-grid > div[aria-hidden="true"]:first-child{clip-path:inset(0 0 160px 120px round 0 0 0 32px)}}
+@media (max-width:900px){.promo-moeda1{transform:rotate(36deg) scaleX(-1) !important}.promo-moeda2{transform:rotate(68deg) scaleX(-1) !important}}
 @keyframes oc-b0{0%{transform:translate(4.1px,5.6px);stroke-width:.001px}14.14%{transform:translate(4.1px,5.6px)}14.43%{transform:translate(7.5px,0px)}35.57%{transform:translate(7.5px,0px)}35.86%{transform:translate(0px,7.5px)}60.57%{transform:translate(0px,7.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-7.5px,0px)}96.29%{transform:translate(-7.5px,0px)}96.57%{transform:translate(4.1px,5.6px)}100%{transform:translate(4.1px,5.6px);stroke-width:.002px}}.hv-b0{animation:oc-b0 14s linear infinite}
 @keyframes oc-b1{0%{transform:translate(-4px,5.7px);stroke-width:.001px}14.14%{transform:translate(-4px,5.7px)}14.43%{transform:translate(7.5px,0px)}35.57%{transform:translate(7.5px,0px)}35.86%{transform:translate(0px,7.5px)}60.57%{transform:translate(0px,7.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-7.5px,0px)}96.29%{transform:translate(-7.5px,0px)}96.57%{transform:translate(-4px,5.7px)}100%{transform:translate(-4px,5.7px);stroke-width:.002px}}.hv-b1{animation:oc-b1 14s linear infinite}
 @keyframes oc-o0{0%{transform:translate(4.3px,3.1px);stroke-width:.001px}14.14%{transform:translate(4.3px,3.1px)}14.43%{transform:translate(6.5px,0px)}35.57%{transform:translate(6.5px,0px)}35.86%{transform:translate(0px,6.5px)}60.57%{transform:translate(0px,6.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-6.5px,0px)}96.29%{transform:translate(-6.5px,0px)}96.57%{transform:translate(4.3px,3.1px)}100%{transform:translate(4.3px,3.1px);stroke-width:.002px}}.hv-o0{animation:oc-o0 14s linear infinite}
@@ -116,8 +118,8 @@ a{color:#102532}a:hover{color:#0B7F72}
 .promo-tags{height:calc(1.029 * var(--h)) !important;margin-top:-6px;width:330px !important;margin-left:calc((100% - 330px) / 2) !important;margin-right:0 !important}
 .promo-tags > div{box-sizing:border-box;width:150px !important;z-index:2}
 .promo-tags > div:nth-child(1){width:172px !important;left:0 !important;top:0 !important;bottom:auto !important;right:auto !important;transform:rotate(-3deg) !important}
-.promo-tags > div:nth-child(2){width:132px !important;left:7% !important;right:auto !important;top:calc(var(--h) * .5) !important;bottom:auto !important;transform:rotate(3deg) !important}
-.promo-tags > div:nth-child(3){left:4.5% !important;right:auto !important;top:calc(var(--h) * .8) !important;bottom:auto !important;transform:rotate(-2deg) !important}
+.promo-tags > div:nth-child(2){width:132px !important;left:calc(7% + 2px) !important;right:auto !important;top:calc(var(--h) * .5) !important;bottom:auto !important;transform:rotate(3deg) !important}
+.promo-tags > div:nth-child(3){left:calc(4.5% + 2px) !important;right:auto !important;top:calc(var(--h) * .8) !important;bottom:auto !important;transform:rotate(-2deg) !important}
 .pc-lab{padding:8px 10px !important;gap:1px !important}.pc-t{font-size:9.5px !important}.pc-v{font-size:min(28px,6.8vw) !important}.pc-s{font-size:7.5px !important}
 .cz-de{font-size:9px !important}.cz-preco{font-size:29px !important;margin-top:2px !important}
 .promo-tags > div > div:first-child{font-size:8px !important;letter-spacing:.03em !important;padding:5px 7px !important;white-space:nowrap}
@@ -189,7 +191,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 </div></div><div class="hero-text" style="display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 5">
 
 <h1 class="hero-title" style="margin: 0; font-size: 64px; line-height: 1.0; font-weight: 900; letter-spacing: -0.03em; color: #102532; position: relative">Pague o preço<br>da gôndola.<br><span style="color: rgb(255, 255, 255); -webkit-text-stroke: 0px; text-shadow: rgb(16, 37, 50) 0px 3px 0px">Nem um <br>centavo <br>a mais.</span><span class="pig-h1" style="display: block; position: absolute; left: 313px; top: 48px; width: 370px; height: 317px; transform: rotate(-6deg)"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho laranja" style="display: block; width: 100%; height: 100%; object-fit: contain"><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="ho0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo0" cx="148.4" cy="162.6" r="4" fill="#000"/></mask><mask id="ho1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo1" cx="203.3" cy="160.3" r="4.1" fill="#000"/></mask></defs><g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#ho0)"/></g><g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#ho1)"/></g></svg></span><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; left: 508px; top: 466px; width: 160px; height: 115px; z-index: 3; transform: rotate(78deg) scaleX(-1)"></h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #102532; max-width: 500px">O Compara guarda o preço da etiqueta, <br>confere o cupom fiscal e avisa se algo <br>foi cobrado a mais.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #102532; max-width: 500px">O Compara guarda o&nbsp;preço da etiqueta, <br>confere o cupom fiscal e avisa se algo <br>foi cobrado a mais.</p>
 <div class="cta-row" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; position: relative">
 <a class="cta-btn" href="#lista" style="background: #102532; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Quero entrar na lista
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6B003" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
@@ -207,9 +209,9 @@ a{color:#102532}a:hover{color:#0B7F72}
 
 
 <svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px"><path d="M0,26 L40,18 L75,30 L120,14 L160,26 L210,16 L250,32 L300,20 L340,28 L390,12 L440,26 L480,18 L530,34 L580,16 L620,26 L670,14 L720,30 L770,20 L810,28 L860,12 L910,26 L950,18 L1000,32 L1050,16 L1090,28 L1140,14 L1190,26 L1230,20 L1280,32 L1330,16 L1380,26 L1440,18 L1440,46 L0,46 Z" fill="#FFF8E8"></path></svg>
-<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -8vw; bottom: -46px; width: calc(30vw - 8px); height: auto; transform: rotate(-12deg); z-index: 1">
-<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: 4vw; bottom: -110px; width: 24vw; height: auto; transform: rotate(16deg) scaleX(-1); z-index: 1">
-<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -7vw; top: 121px; width: calc(22vw - 8px); height: auto; transform: rotate(-34deg) scaleX(-1); z-index: 1">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -8vw; bottom: -37px; width: calc(30vw - 8px); height: auto; transform: rotate(-12deg); z-index: 1">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: 4vw; bottom: -105px; width: 24vw; height: auto; transform: rotate(-50deg) scaleX(-1); z-index: 1">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: calc(-7vw + 7px); top: 121px; width: calc(22vw - 8px); height: auto; transform: rotate(-34deg) scaleX(-1); z-index: 1">
 <span class="pig-l" style="display: none; position: absolute; left: calc(-13.02vw + 4px); top: 38%; width: 40vw; transform: rotate(6deg); z-index: 1; filter: drop-shadow(0 14px 18px rgba(120,70,0,0.3))"><img src="img/porco-azul-sem-olhos.png" alt="Porquinho azul" style="display: block; width: 100%; height: auto"><svg aria-hidden="true" viewBox="0 0 360 296" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="mb0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b0" cx="153.8" cy="144.2" r="3.7" fill="#000"/></mask><mask id="mb1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296"><rect width="360" height="296" fill="#fff"/><circle class="hv-b1" cx="213.5" cy="147.3" r="3.9" fill="#000"/></mask></defs><g class="eye-g"><circle cx="153.8" cy="144.2" r="9.6" fill="#D2E49B" mask="url(#mb0)"/></g><g class="eye-g"><circle cx="213.5" cy="147.3" r="9.6" fill="#D2E49B" mask="url(#mb1)"/></g></svg></span>
 <span class="pig-r" style="display: none; position: absolute; right: -10.4vw; top: 156px; width: 40vw; transform: rotate(-8deg); z-index: 1; filter: drop-shadow(0 14px 18px rgba(120,70,0,0.3))"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho laranja" style="display: block; width: 100%; height: auto"><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="mo0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo0" cx="148.4" cy="162.6" r="4" fill="#000"/></mask><mask id="mo1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo1" cx="203.3" cy="160.3" r="4.1" fill="#000"/></mask></defs><g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#mo0)"/></g><g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#mo1)"/></g></svg></span>
 <img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 667px; width: 260px; height: 189px; transform: rotate(6deg); z-index: 3; left: 269px"></section>
@@ -228,7 +230,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 8v8M10 8v8M13 8v8M17 8v8"></path></svg>
 </div>
 <h3 style="margin: 0; font-size: 19px; font-weight: 700">Registre a etiqueta</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Código de barras e foto. O app lê o preço e você confirma.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Código de barras e foto.<br>O app lê o preço e você confirma.</p>
 </div>
 <div style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 24px rgba(120,70,0,0.08)">
 <div style="display: flex; justify-content: space-between; align-items: center">
@@ -236,7 +238,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 8H6"></path></svg>
 </div>
 <h3 style="margin: 0; font-size: 19px; font-weight: 700">Pague normalmente</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Passe as compras como sempre. Seus registros ficam guardados.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Passe as compras como sempre.<br>Seus registros ficam guardados.</p>
 </div>
 <div style="background: #102532; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 24px rgba(16,37,50,0.2)">
 <div style="display: flex; justify-content: space-between; align-items: center">
@@ -244,7 +246,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><path d="M9 9l2 2 4-4M9 15h6"></path></svg>
 </div>
 <h3 style="margin: 0; font-size: 19px; font-weight: 700">Confira o cupom</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #D6E2E8">Escaneie o QR Code do cupom fiscal e pronto. O app aponta a divergência.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #D6E2E8">Escaneie o QR Code do cupom fiscal e&nbsp;pronto. O app aponta a divergência.</p>
 </div>
 </div>
 </div>
@@ -255,7 +257,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 
 <div style="display: flex; gap: 8px; justify-content: center; position: relative; z-index: 2">
 
-<span class="pv"><img src="img/porco-azul.png" alt="Porquinho azul" style="display: block; width: 160px; height: 132px"></span>
+<img class="pig-rec" src="img/porco-azul.png" alt="Porquinho azul" style="display: block; width: 160px; height: 132px">
 <img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -57px; width: 187px; height: 134px; z-index: 3; left: 104px; transform: rotate(-115deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 100px; width: 175px; height: 126px; z-index: 3; left: calc(50% + 380px); transform: rotate(-24deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 500px; width: 150px; height: 108px; z-index: 3; left: calc(50% + 569px); transform: rotate(70deg)"></div><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -7vw; top: calc(3vw - 14px); width: 26vw; height: auto; transform: scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -9vw; top: 10vw; width: 20vw; height: auto; transform: rotate(140deg) scaleX(-1); z-index: 1">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 36px; padding-top: 40px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
@@ -295,7 +297,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 <svg width="180" height="140" viewBox="0 0 180 140"><rect x="10" y="10" width="160" height="120" rx="16" fill="#FFFFFF" stroke="#102532" stroke-width="3"></rect><path d="M30 105h120" stroke="#C9D5DB" stroke-width="3"></path><path d="M30 90L60 70L85 80L115 45L150 55" stroke="#19B19B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="115" cy="45" r="7" fill="#F6B003" stroke="#102532" stroke-width="2.5"></circle><circle cx="60" cy="70" r="5" fill="#19B19B"></circle><circle cx="150" cy="55" r="5" fill="#19B19B"></circle><rect x="96" y="18" width="40" height="18" rx="9" fill="#102532"></rect><text x="116" y="31" text-anchor="middle" font-family="Roboto" font-weight="700" font-size="10" fill="#F6B003">promo</text></svg>
 </div>
 <h3 style="margin: 0; font-size: 22px; font-weight: 900">Histórico de preços</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Veja como o preço mudou em 30, 90 ou 180 dias e saiba se o desconto é de verdade.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B5160">Veja como o preço mudou em 30, 90&nbsp;ou&nbsp;180 dias e saiba se o desconto é&nbsp;de&nbsp;verdade.</p>
 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto">
 <span style="font-size: 13px; font-weight: 700; color: #0B7F72">Por loja</span>
 <span style="background: #F6B003; color: #102532; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px">Gráfico</span>
@@ -422,7 +424,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 </div>
 </div>
 </div>
-<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 306px; width: 226px; height: 164px; z-index: 3; left: calc(50% + 160px); transform: rotate(-28deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -22px; top: -358px; width: 15vw; height: auto; transform: rotate(-75deg); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 3.5vw; top: -436px; width: 15vw; height: auto; transform: rotate(-120deg); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: 35.67vw; top: -125px; width: 17.65vw; height: auto; transform: rotate(8deg) scaleX(-1); z-index: 1"></section>
+<img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 306px; width: 226px; height: 164px; z-index: 3; left: calc(50% + 160px); transform: rotate(-28deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -16px; top: -358px; width: calc(15vw + 8px); height: auto; transform: rotate(-75deg); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: calc(3.5vw + 14px); top: -436px; width: calc(15vw + 9px); height: auto; transform: rotate(-120deg); z-index: 1"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: calc(35.67vw - 7px); top: -115px; width: 21.5vw; height: auto; transform: rotate(8deg) scaleX(-1); z-index: 1"></section>
 
 <section id="promocoes" style="background: #FFFFFF; padding: 0 0 88px; height: 641px; position: relative">
 <div class="wrap">
@@ -432,8 +434,8 @@ a{color:#102532}a:hover{color:#0B7F72}
 <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #F6B003; color: #102532; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
 Promoções</span>
-<h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900; color: #FFFFFF">Fique por dentro das promoções das <span style="color: #F6B003">principais marcas</span> e redes de supermercado.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D6E2E8; max-width: 480px">Ofertas da semana, preços de clube e leve mais, pague menos, reunidos num só lugar. E com o histórico do Compara você sabe <span style="white-space:nowrap">se o desconto é de verdade.</span></p>
+<h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900; color: #FFFFFF">Fique por dentro das promoções das <span style="color: #F6B003">principais marcas</span> e redes de&nbsp;supermercado.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D6E2E8; max-width: 480px">Ofertas da semana, preços de clube e leve mais, pague menos, reunidos num só lugar. E com o histórico do Compara você sabe se <span style="white-space:nowrap">o desconto é de verdade.</span></p>
 <a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Quero ficar por dentro
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <div class="promo-prize" style="margin-top: 14px; display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(246,176,3,0.35); border-radius: 20px; padding: 14px 18px 14px 14px; max-width: 520px; width: 500px">
@@ -481,7 +483,7 @@ Promoções</span>
 <div class="wrap" style="width: 100%; z-index: 1; padding-top: 56px; padding-bottom: 56px">
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 480px">
 <h2 style="margin: 0; font-size: 46px; line-height: 1.04; font-weight: 900; color: #FFFFFF">Cada centavo conferido é um centavo <span style="color: #F6B003">guardado</span>.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFFFFF">O que não é cobrado a mais fica com&nbsp;você.<br>De compra em compra, o&nbsp;cofrinho&nbsp;enche.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFFFFF">O que não é cobrado a mais fica&nbsp;com&nbsp;você.<br>De compra em compra, o&nbsp;cofrinho&nbsp;enche.</p>
 <a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Quero entrar na lista</a>
 </div>
 </div>
@@ -489,9 +491,10 @@ Promoções</span>
 
 <section id="porquinhos" style="position: relative; padding: 0 0 80px; background: #FFF8E8; height: 640px">
 <svg class="torn" aria-hidden="true" viewBox="0 0 1440 46" preserveAspectRatio="none" style="transform: translateY(-1px)"><path d="M0 0 L1440 0 L1440 24 L1390 32 L1350 18 L1300 30 L1250 14 C1250 14 1200.78 38.86 1201.82 33.2 C1201.9 32.77 1160 20 1160 20 L1110 34 L1060 16 L1020 26 L970 12 L920 28 L880 20 L830 32 L780 14 L740 26 L690 18 L640 34 L590 16 L550 28 L500 12 L450 26 L410 20 L360 40 L310 16 L270 28 L220 14 L170 30 L130 18 L80 32 L40 16 L0 26 Z" fill="#FFFFFF"></path></svg><span style="display: block; position: relative; width: 100px; height: 100px; margin: 0 auto; z-index: 2"><img src="img/estrela.png" alt="Estrela" style="display: block; width: 100%; height: 100%"><svg aria-hidden="true" viewBox="0 0 360 360" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="se0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><rect width="360" height="360" fill="#fff"/><circle class="hv-s0" cx="142.9" cy="192.5" r="6.48" fill="#000"/></mask><mask id="se1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><rect width="360" height="360" fill="#fff"/><circle class="hv-s1" cx="217.1" cy="195.6" r="6.83" fill="#000"/></mask></defs><g class="eye-g"><circle cx="142.9" cy="192.5" r="16.8" fill="#FFEDB0" mask="url(#se0)"/></g><g class="eye-g"><circle cx="217.1" cy="195.6" r="16.8" fill="#FFEDB0" mask="url(#se1)"/></g></svg></span>
-<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -6vw; top: 2vw; width: 24vw; height: auto; transform: rotate(165deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -7vw; bottom: 3vw; width: 24vw; height: auto; transform: rotate(83deg); z-index: 1">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: calc(-6vw - 5px); top: calc(2vw - 48px); width: calc(19vw + 10px); height: auto; transform: rotate(165deg) scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: calc(-7vw + 30px); bottom: 3vw; width: 24vw; height: auto; transform: rotate(43deg); z-index: 1">
 <div class="wrap duo" style="padding-top: 40px">
-<div style="background: #FFF4D6; border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="background: #FFF4D6; border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 18px; position: relative">
+<img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -8px; top: 54px; width: 66px; height: auto; transform: rotate(-20deg) scaleX(-1); z-index: 2">
 <h3 style="margin: 0; font-size: 28px; font-weight: 900">Mais que um app, companheiros.</h3>
 <div style="display: flex; gap: 14px; align-items: flex-start">
 <span style="flex: 0 0 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7F72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
@@ -505,7 +508,7 @@ Promoções</span>
 <div style="height: 1px; background: #EBD7A4"></div>
 <div style="display: flex; gap: 14px; align-items: flex-start">
 <span style="flex: 0 0 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7F72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="#0B7F72"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">Tema do seu jeito</strong><span style="font-size: 14px; line-height: 1.45; color: rgb(59, 81, 96)">Escolha o porquinho azul ou<br>&nbsp;o laranja para colorir o app.</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">Tema do seu jeito</strong><span style="font-size: 14px; line-height: 1.45; color: rgb(59, 81, 96)">Escolha o porquinho azul ou<br>o laranja para colorir o app.</span></div>
 </div>
 </div>
 
@@ -514,7 +517,7 @@ Promoções</span>
 <div style="display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1">
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8FDCCB">Porquinhos Mágicos</span>
 <h2 class="sec-title" style="margin: 0; font-size: 44px; line-height: 1.0; font-weight: 900; color: #FFFFFF">Cofrinhos<br>com <span style="color: rgb(246, 176, 3)">magia</span>.</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D6E2E8">Eles acompanham cada compra. <br>E acreditam que, para realizar sonhos, é preciso sonhar. Por isso, se transformam <br>em tudo o que você imaginar.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D6E2E8">Eles acompanham cada compra. <br>E acreditam que, para realizar sonhos, é preciso sonhar. Por&nbsp;isso, se transformam <br>em tudo o que você imaginar.</p>
 <a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Conhecer no app</a>
 </div>
 <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px">
