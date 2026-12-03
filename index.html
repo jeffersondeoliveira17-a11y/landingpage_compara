@@ -179,7 +179,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 </span>
 </div></div><div class="hero-text" style="display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 5">
 
-<h1 class="hero-title" style="margin: 0; font-size: 64px; line-height: 1.0; font-weight: 900; letter-spacing: -0.03em; color: #102532; position: relative">Pague o preço<br>da gôndola.<br><span style="color: rgb(255, 255, 255); -webkit-text-stroke: 0px; text-shadow: rgb(16, 37, 50) 0px 3px 0px">Nem um <br>centavo <br>a mais.</span><span class="pig-h1" style="display: block; position: absolute; left: 313px; top: 48px; width: 370px; height: 317px; transform: rotate(-6deg)"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho laranja" style="display: block; width: 100%; height: 100%; object-fit: contain"><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="ho0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo0" cx="148.4" cy="162.6" r="4" fill="#000"/></mask><mask id="ho1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo1" cx="203.3" cy="160.3" r="4.1" fill="#000"/></mask></defs><g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#ho0)"/></g><g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#ho1)"/></g></svg></span><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; left: 553px; top: 433px; width: 160px; height: 115px; z-index: 3; transform: rotate(78deg) scaleX(-1)"></h1>
+<h1 class="hero-title" style="margin: 0; font-size: 64px; line-height: 1.0; font-weight: 900; letter-spacing: -0.03em; color: #102532; position: relative">Pague o preço<br>da gôndola.<br><span style="color: rgb(255, 255, 255); -webkit-text-stroke: 0px; text-shadow: rgb(16, 37, 50) 0px 3px 0px">Nem um <br>centavo <br>a mais.</span><span class="pig-h1" style="display: block; position: absolute; left: 313px; top: 48px; width: 370px; height: 317px; transform: rotate(-6deg)"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho laranja" style="display: block; width: 100%; height: 100%; object-fit: contain"><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs><mask id="ho0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo0" cx="148.4" cy="162.6" r="4" fill="#000"/></mask><mask id="ho1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff"/><circle class="hv-mo1" cx="203.3" cy="160.3" r="4.1" fill="#000"/></mask></defs><g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#ho0)"/></g><g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#ho1)"/></g></svg></span><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; left: 508px; top: 466px; width: 160px; height: 115px; z-index: 3; transform: rotate(78deg) scaleX(-1)"></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #102532; max-width: 500px">O Compara guarda o preço da etiqueta, <br>confere o cupom fiscal e avisa se algo <br>foi cobrado a mais.</p>
 <div class="cta-row" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; position: relative">
 <a class="cta-btn" href="#lista" style="background: #102532; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Quero entrar na lista
@@ -592,18 +592,39 @@ Promoções</span>
 <p id="pp-texto">Avisaremos quando o app chegar.</p>
 <button type="button" id="pp-ok">Fechar</button>
 </div></div>
+<style>
+#chuva{position:fixed;left:0;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none;z-index:2147483000}
+#chuva img{position:absolute;top:-180px;animation:chuva-cai var(--d) cubic-bezier(.45,.05,.8,.6) var(--dl) 1 both}
+@keyframes chuva-cai{0%{transform:translateY(0) rotate(var(--r0))}100%{transform:translateY(calc(100vh + 260px)) rotate(var(--r1))}}
+</style>
 <script>
 (function(){
+function chuvaMoedas(){
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var o=document.querySelector('img[alt="Moeda Compara"]');if(!o)return;
+var old=document.getElementById("chuva");if(old)old.remove();
+var L=document.createElement("div");L.id="chuva";document.body.appendChild(L);
+var n=window.innerWidth<700?14:26,max=0;
+for(var i=0;i<n;i++){
+var im=document.createElement("img");im.src=o.src;im.alt="";
+var d=1.8+Math.random()*1.6,dl=Math.random()*2.2;max=Math.max(max,d+dl);
+im.style.width=(window.innerWidth<700?36+Math.random()*44:48+Math.random()*80)+"px";
+im.style.left=(Math.random()*96)+"%";
+im.style.setProperty("--d",d+"s");im.style.setProperty("--dl",dl+"s");
+im.style.setProperty("--r0",Math.random()*360+"deg");
+im.style.setProperty("--r1",(Math.random()*360+(Math.random()<.5?360:-360))+"deg");
+L.appendChild(im);}
+setTimeout(function(){L.remove();},(max+.5)*1000);}
 var URL="https://ckhaolaprrtvwoadnnty.supabase.co/rest/v1/lista_espera";
 var KEY="sb_publishable_IKeSK1S2R-oF-5NqMvHvgQ_FwX69N1A";
 var fundo=document.getElementById("pp-fundo"),ultimo=null;
-function abrirPopup(v){var c=document.querySelector(".pp-cartao");if(v!=="azul"&&v!=="laranja")v=Math.random()<.5?"azul":"laranja";c.className="pp-cartao v-"+v;ultimo=document.activeElement;fundo.classList.add("aberto");fundo.setAttribute("aria-hidden","false");document.getElementById("pp-ok").focus();}
+function abrirPopup(v){var c=document.querySelector(".pp-cartao");if(v!=="azul"&&v!=="laranja")v=Math.random()<.5?"azul":"laranja";c.className="pp-cartao v-"+v;ultimo=document.activeElement;fundo.classList.add("aberto");fundo.setAttribute("aria-hidden","false");chuvaMoedas();document.getElementById("pp-ok").focus();}
 function fecharPopup(){fundo.classList.remove("aberto");fundo.setAttribute("aria-hidden","true");if(ultimo&&ultimo.focus)ultimo.focus();}
 document.getElementById("pp-ok").addEventListener("click",fecharPopup);
 document.getElementById("pp-x").addEventListener("click",fecharPopup);
 fundo.addEventListener("click",function(e){if(e.target===fundo)fecharPopup();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&fundo.classList.contains("aberto"))fecharPopup();});
-if(location.hash.indexOf("#preview-popup")===0)abrirPopup(location.hash.indexOf("laranja")>0?"laranja":location.hash.indexOf("azul")>0?"azul":null);
+if(location.hash.indexOf("#preview-popup")===0)addEventListener("load",function(){abrirPopup(location.hash.indexOf("laranja")>0?"laranja":location.hash.indexOf("azul")>0?"azul":null);});
 var f=document.getElementById("form-espera"),m=document.getElementById("msg-espera");
 if(!f)return;
 var padrao=m.textContent;
