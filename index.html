@@ -66,11 +66,9 @@ a{color:#102532}a:hover{color:#0B7F72}
 .logo-pig{display:block !important}
 }
 .pv{display:inline-block;position:relative;line-height:0;padding-bottom:3%}
-.pv img{transform-origin:50% 100%;animation:pv-hop 4s linear infinite}
-.pv::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:7%;border-radius:50%;background:#0B1B24;opacity:.22;animation:pv-sh 4s linear infinite}
-@keyframes pv-hop{0%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:ease-out}4%{transform:translateY(0) rotate(0) scale(.97,1.04);animation-timing-function:cubic-bezier(.1,.8,.3,1)}9.5%{transform:translateY(-7%) rotate(2deg) scale(.97,1.04);animation-timing-function:ease-in-out}14.5%{transform:translateY(-7%) rotate(2deg) scale(.98,1.03);animation-timing-function:cubic-bezier(.7,0,.9,.5)}21%{transform:translateY(0) rotate(0) scale(1,1)}23%{transform:translateY(0) rotate(0) scale(1.03,0.96)}24.25%{transform:translateY(0) rotate(0) scale(1.02,.98)}25%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:ease-out}30.2%{transform:translateY(0) rotate(0) scale(.97,1.04);animation-timing-function:cubic-bezier(.1,.8,.3,1)}37.35%{transform:translateY(-15%) rotate(3deg) scale(.97,1.04);animation-timing-function:ease-in-out}43.85%{transform:translateY(-15%) rotate(3deg) scale(.98,1.03);animation-timing-function:cubic-bezier(.7,0,.9,.5)}52.3%{transform:translateY(0) rotate(0) scale(1,1)}54.9%{transform:translateY(0) rotate(0) scale(1.06,0.92)}56.52%{transform:translateY(0) rotate(0) scale(1.02,.98)}57.5%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:ease-out}64.3%{transform:translateY(0) rotate(0) scale(.97,1.04);animation-timing-function:cubic-bezier(.1,.8,.3,1)}73.65%{transform:translateY(-25%) rotate(5deg) scale(.97,1.04);animation-timing-function:ease-in-out}82.15%{transform:translateY(-25%) rotate(5deg) scale(.98,1.03);animation-timing-function:cubic-bezier(.7,0,.9,.5)}93.2%{transform:translateY(0) rotate(0) scale(1,1)}96.6%{transform:translateY(0) rotate(0) scale(1.1,0.88)}98.72%{transform:translateY(0) rotate(0) scale(1.02,.98)}100%{transform:translateY(0) rotate(0) scale(1,1)}}
-@keyframes pv-sh{0%{transform:scaleX(1);opacity:.22}4%{transform:scaleX(1);opacity:.22;animation-timing-function:cubic-bezier(.1,.8,.3,1)}9.5%{transform:scaleX(0.84);opacity:0.18}14.5%{transform:scaleX(0.84);opacity:0.18;animation-timing-function:cubic-bezier(.7,0,.9,.5)}21%{transform:scaleX(1);opacity:.22}25%{transform:scaleX(1);opacity:.22}30.2%{transform:scaleX(1);opacity:.22;animation-timing-function:cubic-bezier(.1,.8,.3,1)}37.35%{transform:scaleX(0.71);opacity:0.14}43.85%{transform:scaleX(0.71);opacity:0.14;animation-timing-function:cubic-bezier(.7,0,.9,.5)}52.3%{transform:scaleX(1);opacity:.22}57.5%{transform:scaleX(1);opacity:.22}64.3%{transform:scaleX(1);opacity:.22;animation-timing-function:cubic-bezier(.1,.8,.3,1)}73.65%{transform:scaleX(0.55);opacity:0.1}82.15%{transform:scaleX(0.55);opacity:0.1;animation-timing-function:cubic-bezier(.7,0,.9,.5)}93.2%{transform:scaleX(1);opacity:.22}100%{transform:scaleX(1);opacity:.22}}
-@media (prefers-reduced-motion:reduce){.pv img,.pv::after{animation:none}}
+.pv{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pv img{transform-origin:50% 100%}
+.pv .pv-s{position:absolute;left:14%;right:14%;bottom:0;height:7%;border-radius:50%;background:#0B1B24;opacity:.22;pointer-events:none}
 svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translateZ(0);backface-visibility:hidden}
 @media (max-width:900px){.pig-rec{width:116px !important;height:96px !important}}
 @media (max-width:900px){.promo-grid{overflow:visible !important}.promo-grid > div[aria-hidden="true"]:first-child{clip-path:inset(0 0 160px 120px round 0 0 0 32px)}}
@@ -169,7 +167,7 @@ svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translat
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
 <span>Cidade Piloto / Barueri · SP</span></span>
 
-</nav><a href="#topo" style="display: flex; align-items: center"><span class="logo-img logo-j" style="position: relative; top: 8px; display: inline-block; height: 48px; width: 235.8px"><img class="lj" src="img/logo.png" alt="Compara" style="--n:0;clip-path:inset(0 89.14% 0 0.00%);transform-origin:5.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:1;clip-path:inset(0 76.77% 0 10.86%);transform-origin:17.0% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:2;clip-path:inset(0 44.19% 0 23.23%);transform-origin:39.5% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:3;clip-path:inset(0 31.06% 0 55.81%);transform-origin:62.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:4;clip-path:inset(0 20.45% 0 68.94%);transform-origin:74.2% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:5;clip-path:inset(0 3.03% 0 79.55%);transform-origin:88.3% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:6;clip-path:inset(0 0.00% 0 96.97%);transform-origin:98.5% 80%"></span><span class="pv logo-pig" style="display: none"><img src="img/porco-azul.png" alt="Compara" style="display: block; height: 52px; width: auto"></span></a>
+</nav><a href="#topo" style="display: flex; align-items: center"><span class="logo-img logo-j" style="position: relative; top: 8px; display: inline-block; height: 48px; width: 235.8px"><img class="lj" src="img/logo.png" alt="Compara" style="--n:0;clip-path:inset(0 89.14% 0 0.00%);transform-origin:5.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:1;clip-path:inset(0 76.77% 0 10.86%);transform-origin:17.0% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:2;clip-path:inset(0 44.19% 0 23.23%);transform-origin:39.5% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:3;clip-path:inset(0 31.06% 0 55.81%);transform-origin:62.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:4;clip-path:inset(0 20.45% 0 68.94%);transform-origin:74.2% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:5;clip-path:inset(0 3.03% 0 79.55%);transform-origin:88.3% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:6;clip-path:inset(0 0.00% 0 96.97%);transform-origin:98.5% 80%"></span><span class="pv logo-pig" style="display: none"><img src="img/porco-azul.png" alt="Compara" style="display: block; height: 52px; width: auto"><i class="pv-s"></i></span></a>
 </div>
 </header><div class="wrap hero-grid" style="padding-top: 40px; padding-bottom: 90px; width: 1210px">
 <div class="hero-art" style="position: relative; height: 520px">
@@ -658,6 +656,54 @@ f.addEventListener("submit",function(e){
     else throw new Error(r.status);
   }).catch(function(){b.disabled=false;m.textContent="Não deu certo agora. Tente de novo em instantes.";m.style.color="#B3261E";});
 });
+})();
+</script>
+<script>
+(function(){
+var pv=document.querySelector('.pv');if(!pv)return;
+var img=pv.querySelector('img'),sh=pv.querySelector('.pv-s');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches||!img.animate)return;
+var HS=[7,15,25,45,70],TILT=[2,3,5,6,8],LS=[1,1.3,1.7,2,2.3],SQ=[[1.03,.96],[1.06,.92],[1.1,.88],[1.13,.85],[1.16,.82]];
+var n=3,away=false,cur=[],timer=0;
+var O=[0,.16,.38,.58,.84,.92,.97,1];
+function P(y,r,x,z){return 'translateY('+(-y)+'%) rotate('+r+'deg) scale('+x+','+z+')'}
+function S(h){return {transform:'scaleX('+Math.max(.2,1-.0186*h).toFixed(3)+')',opacity:Math.max(.03,.22-.0048*h).toFixed(3)}}
+function run(f,sf,ms,done){
+ cur.forEach(function(a){a.cancel()});
+ var a=img.animate(f,{duration:ms,fill:'forwards'}),b=sh.animate(sf,{duration:ms,fill:'forwards'});
+ cur=[a,b];a.onfinish=done;
+}
+function hop(k){
+ var H=HS[k],T=TILT[k],q=SQ[k],E=['ease-out','cubic-bezier(.1,.8,.3,1)','ease-in-out','cubic-bezier(.7,0,.9,.5)','linear','linear','linear',null];
+ var tr=[P(0,0,1,1),P(0,0,.97,1.04),P(H,T,.97,1.04),P(H,T,.98,1.03),P(0,0,1,1),P(0,0,q[0],q[1]),P(0,0,1.02,.98),P(0,0,1,1)];
+ var hs=[0,0,H,H,0,0,0,0];
+ var f=[],sf=[];
+ for(var i=0;i<8;i++){var o={offset:O[i],transform:tr[i]},p=S(hs[i]);p.offset=O[i];if(E[i]){o.easing=E[i];p.easing=E[i]}f.push(o);sf.push(p)}
+ run(f,sf,LS[k]*1000,function(){next(k)});
+}
+function next(k){
+ if(k+1<n){ if(k+1===5)launch(); else hop(k+1); } else hop(0);
+}
+function launch(){
+ away=true;
+ var h=img.getBoundingClientRect().bottom;var up=Math.max(90,h+30);
+ var f=[{offset:0,transform:P(0,0,1,1),easing:'ease-out'},{offset:.18,transform:P(0,0,.95,1.08),easing:'cubic-bezier(.2,.7,.3,1)'},{offset:1,transform:'translateY(-'+up+'px) rotate(10deg) scale(.95,1.08)'}];
+ var sf=[{offset:0,transform:'scaleX(1)',opacity:.22,easing:'ease-out'},{offset:.18,transform:'scaleX(1)',opacity:.22,easing:'cubic-bezier(.2,.7,.3,1)'},{offset:1,transform:'scaleX(.2)',opacity:.03}];
+ run(f,sf,1100,function(){
+  timer=setTimeout(function(){
+   var f2=[{offset:0,transform:'translateY(-'+up+'px) rotate(0deg) scale(.97,1.05)',easing:'cubic-bezier(.7,0,.9,.5)'},{offset:.8,transform:P(0,0,1,1)},{offset:.9,transform:P(0,0,1.16,.82)},{offset:1,transform:P(0,0,1,1)}];
+   var sf2=[{offset:0,transform:'scaleX(.2)',opacity:.03,easing:'cubic-bezier(.7,0,.9,.5)'},{offset:.8,transform:'scaleX(1)',opacity:.22},{offset:1,transform:'scaleX(1)',opacity:.22}];
+   run(f2,sf2,520,function(){away=false;n=3;hop(0)});
+  },900);
+ });
+}
+pv.addEventListener('click',function(e){
+ e.preventDefault();e.stopPropagation();
+ if(away)return;
+ if(n<6)n++;
+ pv.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'});
+});
+hop(0);
 })();
 </script>
 </body>
