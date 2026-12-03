@@ -65,6 +65,14 @@ a{color:#102532}a:hover{color:#0B7F72}
 .logo-img{display:none !important}
 .logo-pig{display:block !important}
 }
+.pv{display:inline-block;position:relative;line-height:0;padding-bottom:6%}
+.pv img{transform-origin:50% 100%;animation:pv-hop 1.9s ease-in-out infinite}
+.pv::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:6%;border-radius:50%;background:#0B1B24;opacity:.22;animation:pv-sh 1.9s ease-in-out infinite}
+.pv::before{content:"";position:absolute;left:-4%;bottom:4%;width:22%;height:16%;border-radius:50%;background:#CFE3EE;box-shadow:-10px 4px 0 -2px #CFE3EE,-20px 6px 0 -4px #CFE3EE;opacity:0;transform-origin:100% 100%;animation:pv-dust 1.9s ease-out infinite}
+@keyframes pv-hop{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}6%{transform:translateY(0) rotate(0) scale(1.1,.88)}16%{transform:translateY(0) rotate(0) scale(.97,1.04)}38%{transform:translateY(-16%) rotate(-5deg) scale(.97,1.04)}58%{transform:translateY(-16%) rotate(4deg) scale(.98,1.03)}84%{transform:translateY(0) rotate(0) scale(1,1)}92%{transform:translateY(0) rotate(0) scale(1.1,.88)}97%{transform:translateY(0) rotate(0) scale(1.03,.97)}}
+@keyframes pv-sh{0%,100%{transform:scaleX(1);opacity:.22}38%,58%{transform:scaleX(.55);opacity:.1}84%,92%{transform:scaleX(1);opacity:.22}}
+@keyframes pv-dust{0%,84%{opacity:0;transform:scale(.4)}90%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.5) translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){.pv img,.pv::after,.pv::before{animation:none}}
 @keyframes oc-b0{0%{transform:translate(4.1px,5.6px);stroke-width:.001px}14.14%{transform:translate(4.1px,5.6px)}14.43%{transform:translate(7.5px,0px)}35.57%{transform:translate(7.5px,0px)}35.86%{transform:translate(0px,7.5px)}60.57%{transform:translate(0px,7.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-7.5px,0px)}96.29%{transform:translate(-7.5px,0px)}96.57%{transform:translate(4.1px,5.6px)}100%{transform:translate(4.1px,5.6px);stroke-width:.002px}}.hv-b0{animation:oc-b0 14s linear infinite}
 @keyframes oc-b1{0%{transform:translate(-4px,5.7px);stroke-width:.001px}14.14%{transform:translate(-4px,5.7px)}14.43%{transform:translate(7.5px,0px)}35.57%{transform:translate(7.5px,0px)}35.86%{transform:translate(0px,7.5px)}60.57%{transform:translate(0px,7.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-7.5px,0px)}96.29%{transform:translate(-7.5px,0px)}96.57%{transform:translate(-4px,5.7px)}100%{transform:translate(-4px,5.7px);stroke-width:.002px}}.hv-b1{animation:oc-b1 14s linear infinite}
 @keyframes oc-o0{0%{transform:translate(4.3px,3.1px);stroke-width:.001px}14.14%{transform:translate(4.3px,3.1px)}14.43%{transform:translate(6.5px,0px)}35.57%{transform:translate(6.5px,0px)}35.86%{transform:translate(0px,6.5px)}60.57%{transform:translate(0px,6.5px)}60.86%{transform:translate(0px,0px)}82%{transform:translate(0px,0px)}82.29%{transform:translate(-6.5px,0px)}96.29%{transform:translate(-6.5px,0px)}96.57%{transform:translate(4.3px,3.1px)}100%{transform:translate(4.3px,3.1px);stroke-width:.002px}}.hv-o0{animation:oc-o0 14s linear infinite}
@@ -155,7 +163,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
 <span>Cidade Piloto / Barueri · SP</span></span>
 
-</nav><a href="#topo" style="display: flex; align-items: center"><img class="logo-img" src="img/logo.png" alt="Compara" style="height: 48px; width: auto; position: relative; top: 8px"><img class="logo-pig" src="img/porco-azul.png" alt="Compara" style="display: none; height: 52px; width: auto"></a>
+</nav><a href="#topo" style="display: flex; align-items: center"><img class="logo-img" src="img/logo.png" alt="Compara" style="height: 48px; width: auto; position: relative; top: 8px"><span class="pv logo-pig" style="display: none"><img src="img/porco-azul.png" alt="Compara" style="display: block; height: 52px; width: auto"></span></a>
 </div>
 </header><div class="wrap hero-grid" style="padding-top: 40px; padding-bottom: 90px; width: 1210px">
 <div class="hero-art" style="position: relative; height: 520px">
@@ -247,7 +255,7 @@ a{color:#102532}a:hover{color:#0B7F72}
 
 <div style="display: flex; gap: 8px; justify-content: center; position: relative; z-index: 2">
 
-<img src="img/porco-azul.png" alt="Porquinho azul" style="display: block; width: 160px; height: 132px">
+<span class="pv"><img src="img/porco-azul.png" alt="Porquinho azul" style="display: block; width: 160px; height: 132px"></span>
 <img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: -57px; width: 187px; height: 134px; z-index: 3; left: 104px; transform: rotate(-115deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 100px; width: 175px; height: 126px; z-index: 3; left: calc(50% + 380px); transform: rotate(-24deg) scaleX(-1)"><img class="deco" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 500px; width: 150px; height: 108px; z-index: 3; left: calc(50% + 569px); transform: rotate(70deg)"></div><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -7vw; top: calc(3vw - 14px); width: 26vw; height: auto; transform: scaleX(-1)"><img class="moeda-m" src="img/moeda.png" alt="" style="display: none; position: absolute; left: -9vw; top: 10vw; width: 20vw; height: auto; transform: rotate(140deg) scaleX(-1); z-index: 1">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 36px; padding-top: 40px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
