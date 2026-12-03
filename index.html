@@ -95,7 +95,8 @@ a{color:#102532}a:hover{color:#0B7F72}
 .pp-laranja{top:-90px;height:172px}
 .pp-cartao .pp-laranja,.pp-cartao .pp-azul{display:none}
 .pp-cartao.v-azul .pp-azul,.pp-cartao.v-laranja .pp-laranja{display:block}
-@media (min-width:901px) and (max-width:1200px){.cz-card{width:178px !important;left:4% !important}.pc-card{width:182px !important;right:0 !important}.promo-tags > div:nth-child(3){width:206px !important;left:35% !important}.promo-tags > div:nth-child(3) > div:first-child{font-size:11px !important;white-space:nowrap}.promo-tags > div:nth-child(3) > div:last-child span:last-child{font-size:22px !important}.promo-cupom{height:225px !important;left:calc(122px + (100% - 136px) * .5122) !important}.cz-preco{font-size:29px !important}.pc-v{font-size:42px !important}}
+.promo-tags > div{z-index:2}
+@media (min-width:901px) and (max-width:1200px){.cz-card{width:178px !important;left:4% !important}.pc-card{width:182px !important;right:0 !important}.promo-tags > div:nth-child(3){width:222px !important;left:4% !important}.promo-tags > div:nth-child(3) > div:first-child{font-size:11px !important;white-space:nowrap}.promo-tags > div:nth-child(3) > div:last-child span:last-child{font-size:22px !important}.promo-cupom{height:330px !important}.cz-preco{font-size:29px !important}.pc-v{font-size:42px !important}}
 @media (max-width:900px){
 .promo-grid{padding:28px 20px 56px !important;gap:20px !important}
 #promocoes{padding-bottom:40px !important}
@@ -443,19 +444,19 @@ Promoções</span>
 </svg>
 <span class="cz-txt" style="position: absolute; left: 14%; right: 14%; top: 32%; bottom: 22%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #102532; line-height: 1; transform: rotate(-4deg)"><span class="cz-de" style="font-size: 11px; font-weight: 600">de <s>R$ 12,90</s> por</span><span class="cz-preco" style="font-size: 33px; font-weight: 900; letter-spacing: -0.02em; margin-top: 3px">R$ 9,90</span></span>
 </div>
-<div class="pc-card" style="position: absolute; right: 2%; top: 90px; width: 210px; filter: drop-shadow(0 14px 18px rgba(0,0,0,0.32)); transform: rotate(6deg)">
+<div class="pc-card" style="position: absolute; left: 0%; top: 285px; width: 200px; filter: drop-shadow(0 14px 18px rgba(0,0,0,0.32)); transform: rotate(-6deg)">
 <span class="pc-lab" style="display: flex; flex-direction: column; gap: 3px; padding: 14px 16px 14px; background: linear-gradient(100deg, #F6DC1C 0%, #F2D414 100%); color: #14110A; font-family: 'Courier New', ui-monospace, monospace; font-weight: 700; text-transform: uppercase; -webkit-mask: radial-gradient(circle 3.4px at 50% 0, #0000 97%, #000) top/9px 52% repeat-x, radial-gradient(circle 3.4px at 50% 100%, #0000 97%, #000) bottom/9px 52% repeat-x; mask: radial-gradient(circle 3.4px at 50% 0, #0000 97%, #000) top/9px 52% repeat-x, radial-gradient(circle 3.4px at 50% 100%, #0000 97%, #000) bottom/9px 52% repeat-x">
 <span class="pc-t" style="font-size: 13px; letter-spacing: 0.04em; line-height: 1.1">Preço de clube</span>
 <span class="pc-v" style="font-size: 50px; line-height: 0.95; letter-spacing: -0.03em; font-weight: 700">–15%</span>
 <span class="pc-s" style="font-size: 10.5px; letter-spacing: 0.04em; line-height: 1.1">Com cadastro na rede</span>
 </span>
 </div>
-<div style="position: absolute; left: 21%; bottom: 10px; width: 220px; background: #FFFFFF; border-radius: 0; overflow: hidden; box-shadow: 0 16px 30px rgba(0,0,0,0.3); transform: rotate(-3deg)">
+<div style="position: absolute; left: 12%; top: 150px; bottom: auto; width: 232px; background: #FFFFFF; border-radius: 0; overflow: hidden; box-shadow: 0 16px 30px rgba(0,0,0,0.3); transform: rotate(-3deg)">
 <div style="background: #E5533D; padding: 8px 14px; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: #FFFFFF">LEVE MAIS, PAGUE MENOS</div>
 <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #3B5160">na compra de 3 unidades</span><span style="font-size: 26px; font-weight: 900; color: #102532; line-height: 1; white-space: nowrap">Leve 3, pague 2</span></div>
 </div>
 </div>
-<img class="deco promo-moeda1" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 444px; width: 208px; height: 150px; z-index: 3; left: 915px; transform: rotate(16deg) scaleX(-1)"><img class="deco promo-moeda2" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 63px; width: 168px; height: 121px; z-index: 3; left: 519px; transform: rotate(78deg) scaleX(-1)"><img class="promo-cupom" src="img/cupom-qr.webp" alt="Cupom fiscal de exemplo com QR Code" style="position: absolute; height: 250px; width: auto; transform: rotate(6deg); left: calc(100px + (100% - 136px) * .5122); top: 322px; z-index: 2"></div>
+<img class="deco promo-moeda1" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 470px; width: 208px; height: 150px; z-index: 3; left: 915px; transform: rotate(16deg) scaleX(-1)"><img class="deco promo-moeda2" src="img/moeda.png" alt="Moeda Compara" style="position: absolute; top: 63px; width: 168px; height: 121px; z-index: 3; left: 519px; transform: rotate(78deg) scaleX(-1)"><img class="promo-cupom" src="img/cupom-qr.webp" alt="Cupom fiscal de exemplo com QR Code" style="position: absolute; height: 390px; width: auto; transform: rotate(9deg); right: 44px; top: 150px; z-index: 1"></div>
 <p style="margin: 14px 0 0; text-align: center; font-size: 12px; color: #5A6B76">Valores ilustrativos.*</p>
 </div>
 <img class="moeda-m promo-mfora" src="img/moeda.png" alt="" style="display: none; position: absolute; right: -6vw; bottom: 6vw; width: 24vw; height: auto; transform: rotate(16deg) scaleX(-1); z-index: 2">
@@ -616,4 +617,3 @@ f.addEventListener("submit",function(e){
 })();
 </script>
 </body>
-</html>
