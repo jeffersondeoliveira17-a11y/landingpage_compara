@@ -83,6 +83,9 @@ a{color:#102532}a:hover{color:#0B7F72}
 @media (prefers-reduced-motion:reduce){.pig-nose .nose{animation:none}}
 .pv{display:inline-block;position:relative;line-height:0;padding-bottom:3%}
 .pv{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pv,.pv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
+.pv img{-webkit-user-drag:none;user-drag:none}
+.pv *::selection,.pv::selection{background:transparent}
 .pv img{transform-origin:50% 100%}
 .pv .pv-s{position:absolute;left:14%;right:14%;bottom:0;height:7%;border-radius:50%;background:#0B1B24;opacity:.22;pointer-events:none}
 svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translateZ(0);backface-visibility:hidden}
@@ -166,6 +169,57 @@ svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translat
 @media (min-width:901px){.promo-moeda1{display:none !important}}@media (max-width:900px){.promo-moeda-out{display:none !important}}
 </style>
 
+<style id="cf-css">
+/* ===== Cofrinho (mini jogo do porquinho) · só celular ===== */
+#cfbar,#cfcream{display:none}
+@media (max-width:900px){
+#topo>header{transition:margin-bottom .6s cubic-bezier(.65,0,.35,1)}
+#topo.gopen>header{margin-bottom:260px;transition:margin-bottom 1s cubic-bezier(.3,1.28,.45,1)}
+#topo.gopen .nav-links{opacity:0;pointer-events:none;transition:opacity .3s}
+#cfcream{display:block;position:absolute;left:0;right:0;top:0;height:108px;z-index:-1;pointer-events:none;background:linear-gradient(#FFF8E8,#FFF8E8) top/100% calc(100% - 18px) no-repeat;transition:height .6s cubic-bezier(.65,0,.35,1)}
+#topo.gopen #cfcream{height:368px;transition:height 1s cubic-bezier(.3,1.28,.45,1)}
+#cfbar{display:block;position:absolute;left:0;right:0;top:0;height:108px;z-index:6;pointer-events:none;touch-action:pan-y;transition:height .6s cubic-bezier(.65,0,.35,1);font-family:Roboto,system-ui,sans-serif;color:#102532;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cfbar.open{height:368px;pointer-events:auto;touch-action:none;transition:height 1s cubic-bezier(.3,1.28,.45,1)}
+#cfbar *{-webkit-tap-highlight-color:transparent}
+#cfhud{position:absolute;left:24px;top:24px;opacity:0;transform:translateY(8px);transition:opacity .4s .5s,transform .4s .5s;pointer-events:none}
+#cfbar.open #cfhud{opacity:1;transform:none}
+#cfbar.ended #cfhud{opacity:0;transition:opacity .25s}
+#cfhud small{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#102532;opacity:.55}
+#cfhud b{display:block;font-size:40px;line-height:1.05;font-weight:900;letter-spacing:-.03em}
+#cflives{display:flex;gap:6px;margin-top:6px}
+#cflives i{width:12px;height:12px;border-radius:50%;background:#F6B003;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);transition:transform .25s,opacity .25s,background .25s}
+#cflives i.off{background:#102532;opacity:.18;transform:scale(.7)}
+#cfpig{display:none;position:absolute;left:0;top:0;width:63px;height:52px;will-change:transform;z-index:3;touch-action:none}
+#cfpig img,.cfghost img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
+#cfpig img{transform-origin:50% 100%}
+.cfghost{position:absolute;left:0;top:0;width:63px;height:52px;pointer-events:none;will-change:transform,opacity;opacity:0;z-index:2}
+#cfsh{position:absolute;left:0;top:0;width:52px;height:8px;border-radius:50%;background:#0B1B24;opacity:.22;pointer-events:none;z-index:1;display:none}
+.cfcoin{position:absolute;left:0;top:0;width:4.4px;height:22px;pointer-events:none;will-change:transform;z-index:4}
+.cfcoin img{display:block;width:100%;height:100%}
+.cfplus{position:absolute;left:0;top:0;font:900 14px/1 Roboto,system-ui,sans-serif;color:#102532;pointer-events:none;z-index:6;opacity:0}
+#cfover{position:absolute;left:0;right:0;top:70px;text-align:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .35s,transform .35s;z-index:7}
+#cfover.on{opacity:1;pointer-events:auto;transform:none}
+#cfover b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em}
+#cfover p{margin:6px 0 14px;font-size:14px;font-weight:500;opacity:.75}
+#cfover button{height:42px;padding:0 20px;margin:0 4px;border:0;border-radius:999px;font:700 15px/42px Roboto,system-ui,sans-serif;cursor:pointer}
+#cfagain{background:#102532;color:#F6B003}
+#cfclose,#cfswap{background:transparent;color:#102532;box-shadow:inset 0 0 0 2px #102532}
+#cfover .row2{margin-top:10px}
+#cfover .row2 button{height:34px;line-height:34px;font-size:14px;padding:0 14px}
+#cfpick{position:absolute;left:0;right:0;top:34px;text-align:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .35s,transform .35s;z-index:8}
+#cfpick.on{opacity:1;pointer-events:auto;transform:none}
+#cfpick b{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em}
+#cfpick p{margin:4px 0 0;font-size:13px;font-weight:500;opacity:.65}
+#cfpick .cfopts{display:flex;justify-content:center;gap:34px;margin-top:22px}
+#cfpick button{position:relative;border:0;background:transparent;padding:0 0 18px;width:104px;font:700 14px Roboto,system-ui,sans-serif;color:#102532;cursor:pointer;transition:transform .15s}
+#cfpick button:active{transform:scale(.94)}
+#cfpick button img{display:block;width:96px;margin:0 auto 16px;pointer-events:none}
+#cfpick button::after{content:"";position:absolute;left:14px;right:14px;top:72px;height:7px;border-radius:50%;background:#0B1B24;opacity:.2;z-index:-1}
+#cfbar.picking #cfhud,#cfbar.picking #cflives{opacity:0}
+#cftip{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:14px;font-weight:700;opacity:0;transition:opacity .4s;pointer-events:none;z-index:7}
+#cftip.on{opacity:.75}
+}
+</style>
 </head>
 <body>
 
@@ -185,7 +239,16 @@ svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translat
 
 </nav><a href="#topo" style="display: flex; align-items: center"><span class="logo-img logo-j" style="position: relative; top: 8px; display: inline-block; height: 48px; width: 235.8px"><img class="lj" src="img/logo.png" alt="Compara" style="--n:0;clip-path:inset(0 89.14% 0 0.00%);transform-origin:5.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:1;clip-path:inset(0 76.77% 0 10.86%);transform-origin:17.0% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:2;clip-path:inset(0 44.19% 0 23.23%);transform-origin:39.5% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:3;clip-path:inset(0 31.06% 0 55.81%);transform-origin:62.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:4;clip-path:inset(0 20.45% 0 68.94%);transform-origin:74.2% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:5;clip-path:inset(0 3.03% 0 79.55%);transform-origin:88.3% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:6;clip-path:inset(0 0.00% 0 96.97%);transform-origin:98.5% 80%"></span><span class="pv logo-pig" style="display: none"><img src="img/porco-azul.png" alt="Compara" style="display: block; height: 52px; width: auto"><i class="pv-s"></i></span></a>
 </div>
-</header><div class="wrap hero-grid" style="padding-top: 40px; padding-bottom: 90px; width: 1210px">
+<div id="cfcream" aria-hidden="true"></div>
+<div id="cfbar" aria-label="Jogo do cofrinho">
+  <div id="cfhud"><small>moedas guardadas</small><b id="cfsc">0</b><div id="cflives"><i></i><i></i><i></i></div></div>
+  <div id="cftip">Arraste o porquinho para pegar as moedas</div>
+  <div id="cfpick"><b>Escolha seu porquinho</b><p>Toque em um para começar</p><div class="cfopts"><button type="button" data-p="azul"><img src="img/porco-azul.png" alt="">Azul</button><button type="button" data-p="laranja"><img src="img/porco-laranja.png" alt="">Laranja</button></div></div>
+  <div id="cfover"><b id="cfov-t">Guardou 0 moedas</b><p id="cfov-p">Cofrinho cheio de vontade.</p><button id="cfagain" type="button">Jogar de novo</button><div class="row2"><button id="cfswap" type="button">Trocar porquinho</button><button id="cfclose" type="button">Fechar</button></div></div>
+  <div id="cfsh"></div>
+  <div id="cfpig"><img id="cfpimg" src="img/porco-azul.png" alt="" draggable="false"></div>
+  <div id="cfassets" style="display:none"><img data-k="azul" src="img/porco-azul.png" alt=""><img data-k="laranja" src="img/porco-laranja.png" alt=""><img data-k="moeda" src="img/moeda-vert.png" alt=""></div>
+</div></header><div class="wrap hero-grid" style="padding-top: 40px; padding-bottom: 90px; width: 1210px">
 <div class="hero-art" style="position: relative; height: 520px">
 
 
@@ -239,7 +302,7 @@ svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translat
 <div class="wrap band-grid">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0B7F72">Como funciona</span>
-<h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900">Da gôndola<br>ao caixa em 3 etapas.</h2>
+<h2 class="sec-title" style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 900">Da gôndola<br>ao caixa em 3&nbsp;etapas.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3B5160">Você está em pé na loja, então tudo foi pensado para&nbsp;ser&nbsp;rápido. Funciona até sem internet.</p>
 </div>
 <div class="steps" style="position: relative">
@@ -676,7 +739,7 @@ f.addEventListener("submit",function(e){
 </script>
 <script>
 (function(){
-var pv=document.querySelector('.pv');if(!pv)return;
+var pv=document.querySelector('.pv');if(!pv)return;pv.addEventListener('selectstart',function(e){e.preventDefault()});pv.addEventListener('contextmenu',function(e){e.preventDefault()});pv.addEventListener('dragstart',function(e){e.preventDefault()});
 var img=pv.querySelector('img'),sh=pv.querySelector('.pv-s');
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches||!img.animate)return;
 var HS=[7,15,25,45,70],TILT=[2,3,5,6,8],LS=[1,1.3,1.7,2,2.3],SQ=[[1.03,.96],[1.06,.92],[1.1,.88],[1.13,.85],[1.16,.82]];
@@ -702,67 +765,4 @@ function next(k){
 }
 function launch(){
  away=true;
- var h=img.getBoundingClientRect().bottom;var up=Math.max(90,h+30);
- var f=[{offset:0,transform:P(0,0,1,1),easing:'ease-out'},{offset:.18,transform:P(0,0,.95,1.08),easing:'cubic-bezier(.2,.7,.3,1)'},{offset:1,transform:'translateY(-'+up+'px) rotate(10deg) scale(.95,1.08)'}];
- var sf=[{offset:0,transform:'scaleX(1)',opacity:.22,easing:'ease-out'},{offset:.18,transform:'scaleX(1)',opacity:.22,easing:'cubic-bezier(.2,.7,.3,1)'},{offset:1,transform:'scaleX(.2)',opacity:.03}];
- run(f,sf,1100,function(){
-  timer=setTimeout(function(){
-   var f2=[{offset:0,transform:'translateY(-'+up+'px) rotate(0deg) scale(.97,1.05)',easing:'cubic-bezier(.7,0,.9,.5)'},{offset:.8,transform:P(0,0,1,1)},{offset:.9,transform:P(0,0,1.16,.82)},{offset:1,transform:P(0,0,1,1)}];
-   var sf2=[{offset:0,transform:'scaleX(.2)',opacity:.03,easing:'cubic-bezier(.7,0,.9,.5)'},{offset:.8,transform:'scaleX(1)',opacity:.22},{offset:1,transform:'scaleX(1)',opacity:.22}];
-   run(f2,sf2,520,function(){away=false;n=3;hop(0)});
-  },900);
- });
-}
-pv.addEventListener('click',function(e){
- e.preventDefault();e.stopPropagation();
- if(away)return;
- if(n<6)n++;
- pv.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'});
-});
-hop(0);
-})();
-</script>
-<style>
-.voltar-topo{position:fixed;right:20px;bottom:20px;z-index:50;width:52px;height:52px;border:0;border-radius:50%;background:#102532;color:#F6B003;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
-.voltar-topo.on{opacity:1;transform:none;pointer-events:auto}
-.voltar-topo:hover{transform:translateY(-3px)}
-.voltar-topo svg{width:30px;height:30px}
-@media(max-width:900px){.voltar-topo{right:14px;bottom:14px;width:48px;height:48px}}
-.compartilhar-btn{position:fixed;right:20px;bottom:20px;z-index:50;width:52px;height:52px;border:0;border-radius:50%;background:#102532;color:#F6B003;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:transform .2s}
-.compartilhar-btn:hover{transform:translateY(-3px)}
-.compartilhar-btn svg{width:28px;height:28px}
-.toast-link{position:fixed;right:84px;bottom:32px;z-index:51;background:#102532;color:#FFF8E8;font:600 14px/1 Roboto,system-ui,sans-serif;padding:12px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.28);opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .2s,transform .2s}
-.toast-link.on{opacity:1;transform:none}
-.voltar-topo{bottom:84px !important}
-@media(max-width:900px){.compartilhar-btn{right:14px;bottom:14px;width:48px;height:48px}.voltar-topo{bottom:74px !important}.toast-link{right:72px;bottom:26px}}
-</style>
-<button class="compartilhar-btn" id="compartilharBtn" type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.6644 5.47875L16.6367 9.00968C18.2053 10.404 18.9896 11.1012 18.9896 11.9993C18.9896 12.8975 18.2053 13.5946 16.6367 14.989L12.6644 18.5199C11.9484 19.1563 11.5903 19.4746 11.2952 19.342C11 19.2095 11 18.7305 11 17.7725V15.4279C7.4 15.4279 3.5 17.1422 2 19.9993C2 10.8565 7.33333 8.57075 11 8.57075V6.22616C11 5.26817 11 4.78917 11.2952 4.65662C11.5903 4.52407 11.9484 4.8423 12.6644 5.47875Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M15.5386 4.5L20.7548 9.34362C21.5489 10.081 22.0001 11.1158 22.0001 12.1994C22.0001 13.3418 21.4989 14.4266 20.629 15.1671L15.5386 19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-<div class="toast-link" id="toastLink" role="status" aria-live="polite">Link copiado!</div>
-<button class="voltar-topo" id="voltarTopo" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.5" d="M2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12" stroke="currentColor" stroke-width="1.5"/><path d="M2 14C2 11.1997 2 9.79961 2.54497 8.73005C3.02433 7.78924 3.78924 7.02433 4.73005 6.54497C5.79961 6 7.19974 6 10 6H14C16.8003 6 18.2004 6 19.27 6.54497C20.2108 7.02433 20.9757 7.78924 21.455 8.73005C22 9.79961 22 11.1997 22 14C22 16.8003 22 18.2004 21.455 19.27C20.9757 20.2108 20.2108 20.9757 19.27 21.455C18.2004 22 16.8003 22 14 22H10C7.19974 22 5.79961 22 4.73005 21.455C3.78924 20.9757 3.02433 20.2108 2.54497 19.27C2 18.2004 2 16.8003 2 14Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 17L12 11M12 11L14.5 13.5M12 11L9.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<script>
-(function(){var b=document.getElementById('voltarTopo'),sc=null;
-function y(){return Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0,sc?sc.scrollTop:0)}
-function t(ev){var el=ev&&ev.target;if(el&&el!==document&&el.scrollTop>0)sc=el;b.classList.toggle('on',y()>400)}
-window.addEventListener('scroll',t,{passive:true,capture:true});t();
-b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});if(sc)sc.scrollTo({top:0,behavior:'smooth'});document.documentElement.scrollTo({top:0,behavior:'smooth'});});
-})();
-</script>
-<script>
-(function(){var b=document.getElementById('compartilharBtn'),t=document.getElementById('toastLink'),h;
-function aviso(m){t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},2200)}
-function copiar(u){if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(u)}
-return new Promise(function(ok,no){try{var a=document.createElement('textarea');a.value=u;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');document.body.removeChild(a);r?ok():no()}catch(e){no(e)}})}
-b.addEventListener('click',function(){var u='https://compara.app.br/';
-var d={title:'Compara',text:'Confira na caixa o preço que você viu na gôndola. Entre na lista de espera da Compara:',url:u};
-if(navigator.share){navigator.share(d).catch(function(e){if(e&&e.name==='AbortError')return;copiar(u).then(function(){aviso('Link copiado!')},function(){aviso('Não foi possível compartilhar')})})}
-else{copiar(u).then(function(){aviso('Link copiado!')},function(){aviso('Não foi possível copiar')})}});})();
-</script>
-<style>
-.moeda-gira{animation:moeda-gira var(--gd,120s) linear infinite;animation-delay:var(--gl,0s);animation-direction:var(--gr,normal)}
-@keyframes moeda-gira{from{rotate:0deg}to{rotate:360deg}}
-@media (prefers-reduced-motion:reduce){.moeda-gira{animation:none}}
-</style>
-<script>
-(function(){var c=document.querySelectorAll('.moeda-gira');for(var i=0;i<c.length;i++){var d=100+Math.random()*80;c[i].style.setProperty('--gd',d.toFixed(0)+'s');c[i].style.setProperty('--gl','-'+(Math.random()*d).toFixed(1)+'s');c[i].style.setProperty('--gr',Math.random()<.5?'normal':'reverse')}})();
-</script>
-</body>
+ var h=
