@@ -869,17 +869,11 @@ function closeBar(){
 }
 function reset(){coins.forEach(function(c){c.el.remove()});coins=[];score=0;miss=0;sc.textContent=0;lives.forEach(function(l){l.classList.remove('off')});spawnIn=1.1;over.classList.remove('on');bar.classList.remove('ended');state='play'}
 // 7 toques no porquinho do topo abrem o jogo (só no celular)
-function contaToque(){
+pv.addEventListener('click',function(){
   if(open||!mq||!mq.matches)return;
-  var n=Date.now();if(n-clickT>3500)clicks=0;clickT=n;clicks++;
+  var n=Date.now();if(n-clickT>2500)clicks=0;clickT=n;clicks++;
   if(clicks>=CLICKS){clicks=0;openBar()}
-}
-// conta o toque em qualquer ponto perto do porquinho (área generosa, mesmo com ele pulando)
-document.addEventListener('click',function(e){
-  if(open||!mq||!mq.matches)return;
-  var r=pv.getBoundingClientRect(),m=22;
-  if(e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m-40&&e.clientY<=r.bottom+m)contaToque();
-},true);
+});
 function px(e){var r=bar.getBoundingClientRect();return e.clientX-r.left}
 bar.addEventListener('pointerdown',function(e){if(!open||state!=='play')return;dragging=true;tx=px(e)-PW/2;try{bar.setPointerCapture(e.pointerId)}catch(_){}});
 bar.addEventListener('pointermove',function(e){if(dragging&&open&&state==='play')tx=px(e)-PW/2});
