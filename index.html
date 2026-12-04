@@ -172,14 +172,21 @@ svg[viewBox="0 0 360 296"]{shape-rendering:geometricPrecision;transform:translat
 <style id="cf-css">
 /* ===== Cofrinho (mini jogo do porquinho) · só celular ===== */
 a:has(>.pv),a:has(>.pv):focus,a:has(>.pv):active{-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cfplay{display:none}
 #cfbar,#cfcream{display:none}
 @media (max-width:900px){
 #topo>header{transition:margin-bottom .6s cubic-bezier(.65,0,.35,1)}
+#cfplay{display:inline-flex;align-items:center;border:2px solid #102532;background:transparent;color:#102532;font:500 14px Roboto,system-ui,sans-serif;padding:0 18px;min-height:44px;box-sizing:border-box;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #topo.gopen>header{margin-bottom:210px;transition:margin-bottom 1s cubic-bezier(.3,1.28,.45,1)}
 #topo.gopen .nav-links{opacity:0;pointer-events:none;transition:opacity .3s}
-#topo.gopen .pig-l,#topo.gopen .moeda-m[style*="top: 350px"]{z-index:11 !important;pointer-events:none}
-#topo.gopen .pig-r{margin-top:210px;transition:margin-top 1s cubic-bezier(.3,1.28,.45,1)}
-#topo.gopen .moeda-m[style*="top: 350px"]{margin-top:-24px;transition:margin-top 1s cubic-bezier(.3,1.28,.45,1)}
+#topo .pig-l,#topo .pig-r,#topo .moeda-m{transition:margin-top .6s cubic-bezier(.65,0,.35,1)}
+#topo .moeda-m[style*="top: 350px"]{top:calc(216px + 34.3vw) !important;width:calc(22vw - 10px) !important}
+#topo .moeda-m[style*="top: 152px"]{left:calc(-7vw + 22px) !important;top:152px !important}
+#topo.gz .moeda-m[style*="top: 152px"]{z-index:11 !important;pointer-events:none}
+#topo.gz .pig-l{z-index:12 !important;pointer-events:none}
+#topo.gopen .moeda-m[style*="top: 152px"]{margin-top:140px;transition:margin-top 1s cubic-bezier(.3,1.28,.45,1)}
+#topo.gopen .pig-l{margin-top:40px;transition:margin-top 1s cubic-bezier(.3,1.28,.45,1)}
+#topo.gopen .pig-r,#topo.gopen .moeda-m[style*="top: 350px"]{margin-top:210px;transition:margin-top 1s cubic-bezier(.3,1.28,.45,1)}
 #cfcream{display:block;position:absolute;left:0;right:0;top:0;height:108px;z-index:-1;pointer-events:none;background:linear-gradient(#FFF8E8,#FFF8E8) top/100% calc(100% - 18px) no-repeat;transition:height .6s cubic-bezier(.65,0,.35,1)}
 #topo.gopen #cfcream{height:318px;transition:height 1s cubic-bezier(.3,1.28,.45,1)}
 #cfbar{display:block;position:absolute;left:0;right:0;top:0;height:108px;z-index:6;pointer-events:none;touch-action:pan-y;transition:height .6s cubic-bezier(.65,0,.35,1);font-family:Roboto,system-ui,sans-serif;color:#102532;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -219,6 +226,9 @@ a:has(>.pv),a:has(>.pv):focus,a:has(>.pv):active{-webkit-tap-highlight-color:tra
 #cfpick button:active{transform:scale(.94)}
 #cfpick button img{display:block;width:96px;margin:0 auto 16px;pointer-events:none}
 #cfpick button::after{content:"";position:absolute;left:14px;right:14px;top:72px;height:7px;border-radius:50%;background:#0B1B24;opacity:.2;z-index:-1}
+#cfx{position:absolute;right:14px;top:14px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px #102532;color:#102532;font:700 22px/40px Roboto,system-ui,sans-serif;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+#cfbar.open #cfx{opacity:1;pointer-events:auto;transition:opacity .4s .5s}
+#cfx:active{transform:scale(.92)}
 #cfbar.picking #cfhud,#cfbar.picking #cflives{opacity:0}
 #cftip{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:14px;font-weight:700;opacity:0;transition:opacity .4s;pointer-events:none;z-index:7}
 #cftip.on{opacity:.75}
@@ -241,6 +251,7 @@ a:has(>.pv),a:has(>.pv):focus,a:has(>.pv):active{-webkit-tap-highlight-color:tra
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#102532" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
 <span>Cidade Piloto / Barueri · SP</span></span>
 
+<button id="cfplay" type="button">Jogar</button>
 </nav><a href="#topo" style="display: flex; align-items: center"><span class="logo-img logo-j" style="position: relative; top: 8px; display: inline-block; height: 48px; width: 235.8px"><img class="lj" src="img/logo.png" alt="Compara" style="--n:0;clip-path:inset(0 89.14% 0 0.00%);transform-origin:5.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:1;clip-path:inset(0 76.77% 0 10.86%);transform-origin:17.0% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:2;clip-path:inset(0 44.19% 0 23.23%);transform-origin:39.5% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:3;clip-path:inset(0 31.06% 0 55.81%);transform-origin:62.4% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:4;clip-path:inset(0 20.45% 0 68.94%);transform-origin:74.2% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:5;clip-path:inset(0 3.03% 0 79.55%);transform-origin:88.3% 80%"><img class="lj" src="img/logo.png" alt="" aria-hidden="true" style="--n:6;clip-path:inset(0 0.00% 0 96.97%);transform-origin:98.5% 80%"></span><span class="pv logo-pig" style="display: none"><img src="img/porco-azul.png" alt="Compara" style="display: block; height: 52px; width: auto"><i class="pv-s"></i></span></a>
 </div>
 <div id="cfcream" aria-hidden="true"></div>
@@ -249,6 +260,7 @@ a:has(>.pv),a:has(>.pv):focus,a:has(>.pv):active{-webkit-tap-highlight-color:tra
   <div id="cftip">Arraste o porquinho para pegar as moedas</div>
   <div id="cfpick"><b>Escolha seu porquinho</b><p>Toque em um para começar</p><div class="cfopts"><button type="button" data-p="azul"><img src="img/porco-azul.png" alt="">Azul</button><button type="button" data-p="laranja"><img src="img/porco-laranja.png" alt="">Laranja</button></div></div>
   <div id="cfover"><b id="cfov-t">Guardou 0 moedas</b><p id="cfov-p">Cofrinho cheio de vontade.</p><button id="cfagain" type="button">Jogar de novo</button><div class="row2"><button id="cfswap" type="button">Trocar porquinho</button><button id="cfclose" type="button">Fechar</button></div></div>
+  <button id="cfx" type="button" aria-label="Fechar o jogo">&times;</button>
   <div id="cfsh"></div>
   <div id="cfpig"><img id="cfpimg" src="img/porco-azul.png" alt="" draggable="false"></div>
   <div id="cfassets" style="display:none"><img data-k="azul" src="img/porco-azul.png" alt=""><img data-k="laranja" src="img/porco-laranja.png" alt=""><img data-k="moeda" src="img/moeda-vert.png" alt=""></div>
@@ -767,6 +779,7 @@ function hop(k){
 function next(k){
  if(k+1<n){ if(k+1===5)launch(); else hop(k+1); } else hop(0);
 }
+function swapSkin(){var k=pv.getAttribute('data-skin')==='laranja'?'azul':'laranja';var a=document.querySelector('#cfassets img[data-k="'+k+'"]');if(a){img.src=a.src;pv.setAttribute('data-skin',k)}}
 function launch(){
  away=true;
  var h=img.getBoundingClientRect().bottom;var up=Math.max(90,h+30);
@@ -774,6 +787,7 @@ function launch(){
  var sf=[{offset:0,transform:'scaleX(1)',opacity:.22,easing:'ease-out'},{offset:.18,transform:'scaleX(1)',opacity:.22,easing:'cubic-bezier(.2,.7,.3,1)'},{offset:1,transform:'scaleX(.2)',opacity:.03}];
  run(f,sf,1100,function(){
   timer=setTimeout(function(){
+   swapSkin();
    var f2=[{offset:0,transform:'translateY(-'+up+'px) rotate(0deg) scale(.97,1.05)',easing:'cubic-bezier(.7,0,.9,.5)'},{offset:.8,transform:P(0,0,1,1)},{offset:.9,transform:P(0,0,1.16,.82)},{offset:1,transform:P(0,0,1,1)}];
    var sf2=[{offset:0,transform:'scaleX(.2)',opacity:.03,easing:'cubic-bezier(.7,0,.9,.5)'},{offset:.8,transform:'scaleX(1)',opacity:.22},{offset:1,transform:'scaleX(1)',opacity:.22}];
    run(f2,sf2,520,function(){away=false;n=3;hop(0)});
@@ -857,23 +871,20 @@ function choose(k){setSkin(k);pickEl.classList.remove('on');bar.classList.remove
 pickEl.addEventListener('pointerdown',function(e){e.stopPropagation()});
 function openBar(){
   if(open)return;clearTimeout(closeTimer);open=true;measure();x=tx=baseX();hist=[];
-  pv.style.visibility='hidden';pig.style.display='block';setSkin('azul');
-  topo.classList.add('gopen');bar.classList.add('open');showPick();
+  pv.style.visibility='hidden';pig.style.display='block';setSkin(pv.getAttribute('data-skin')||'azul');
+  topo.classList.add('gopen','gz');bar.classList.add('open');showPick();
   if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}
 }
 function closeBar(){
-  open=false;pickEl.classList.remove('on');bar.classList.remove('picking');pig.style.opacity=1;sh.style.display='block';
+  open=false;pickEl.classList.remove('on');bar.classList.remove('picking');pig.style.opacity=1;sh.style.display='block';setSkin(pv.getAttribute('data-skin')||'azul');
   topo.classList.remove('gopen');bar.classList.remove('open');state='closed';clicks=0;over.classList.remove('on');bar.classList.remove('ended');dragging=false;
   coins.forEach(function(c){c.el.remove()});coins=[];
+  setTimeout(function(){if(!open)topo.classList.remove('gz')},1200);
   closeTimer=setTimeout(function(){if(open)return;pv.style.visibility='';pig.style.display='none';sh.style.display='none';running=false},760);
 }
 function reset(){coins.forEach(function(c){c.el.remove()});coins=[];score=0;miss=0;sc.textContent=0;lives.forEach(function(l){l.classList.remove('off')});spawnIn=1.1;over.classList.remove('on');bar.classList.remove('ended');state='play'}
 // 7 toques no porquinho do topo abrem o jogo (só no celular)
-pv.addEventListener('click',function(){
-  if(open||!mq||!mq.matches)return;
-  var n=Date.now();if(n-clickT>2500)clicks=0;clickT=n;clicks++;
-  if(clicks>=CLICKS){clicks=0;openBar()}
-});
+document.getElementById('cfplay').addEventListener('click',function(e){e.preventDefault();secreto()});
 function px(e){var r=bar.getBoundingClientRect();return e.clientX-r.left}
 bar.addEventListener('pointerdown',function(e){if(!open||state!=='play')return;dragging=true;tx=px(e)-PW/2;try{bar.setPointerCapture(e.pointerId)}catch(_){}});
 bar.addEventListener('pointermove',function(e){if(dragging&&open&&state==='play')tx=px(e)-PW/2});
@@ -882,6 +893,8 @@ addEventListener('keydown',function(e){if(!open||state!=='play')return;if(e.key=
 document.getElementById('cfagain').addEventListener('click',function(e){e.stopPropagation();reset()});
 document.getElementById('cfswap').addEventListener('click',function(e){e.stopPropagation();showPick();pickEl.classList.add('on')});
 document.getElementById('cfclose').addEventListener('click',function(e){e.stopPropagation();closeBar()});
+var cfx=document.getElementById('cfx');cfx.addEventListener('pointerdown',function(e){e.stopPropagation()});cfx.addEventListener('click',function(e){e.stopPropagation();closeBar()});
+addEventListener('keydown',function(e){if(open&&e.key==='Escape')closeBar()});
 function spawn(){
   var el=document.createElement('div');el.className='cfcoin';el.innerHTML='<img alt="" draggable="false">';el.firstChild.src=src('moeda');bar.appendChild(el);
   var half=PW*SCALE_OPEN/2+22,cx=half+Math.random()*(BW-2*half)-2.2;
@@ -951,16 +964,3 @@ function secreto(){if(open||!mq||!mq.matches)return;try{window.scrollTo({top:0,b
 var KK=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],kp=0,kT=0;
 addEventListener('keydown',function(e){
   if(open)return;var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
-  var now=Date.now();if(now-kT>4000)kp=0;kT=now;
-  var k=e.key.length===1?e.key.toLowerCase():e.key;
-  if(k===KK[kp]){kp++;if(kp===KK.length){kp=0;secreto()}}else kp=(k===KK[0])?1:0;
-});
-var KT=['U','U','D','D','L','R','L','R','T','T'],tp=0,tUlt=0,t0x=0,t0y=0,t0t=0;
-document.addEventListener('touchstart',function(e){if(open||e.touches.length!==1)return;t0x=e.touches[0].clientX;t0y=e.touches[0].clientY;t0t=Date.now()},{passive:true});
-document.addEventListener('touchend',function(e){
-  if(open||!e.changedTouches.length)return;
-  var dx=e.changedTouches[0].clientX-t0x,dy=e.changedTouches[0].clientY-t0y,ax=Math.abs(dx),ay=Math.abs(dy),now=Date.now(),g=null;
-  if(ax<12&&ay<12&&now-t0t<350)g='T';else if(Math.max(ax,ay)>=45)g=ax>ay?(dx>0?'R':'L'):(dy>0?'D':'U');
-  if(!g)return;if(now-tUlt>6000)tp=0;tUlt=now;
-  if(g===KT[tp]){tp++;if(tp===KT.length){tp=0;secreto()}}else tp=(g===KT[0])?1:0;
-},{passive:true});
