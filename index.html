@@ -708,3 +708,22 @@ pv.addEventListener('click',function(e){
 });
 hop(0);
 })();
+</script>
+<style>
+.voltar-topo{position:fixed;right:20px;bottom:20px;z-index:50;width:52px;height:52px;border:0;border-radius:50%;background:#102532;color:#F6B003;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+.voltar-topo.on{opacity:1;transform:none;pointer-events:auto}
+.voltar-topo:hover{transform:translateY(-3px)}
+.voltar-topo svg{width:26px;height:26px}
+@media(max-width:900px){.voltar-topo{right:14px;bottom:14px;width:48px;height:48px}}
+</style>
+<button class="voltar-topo" id="voltarTopo" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 12H21M13 8H21M13 16H21M6 7V17M6 7L3 10M6 7L9 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){var b=document.getElementById('voltarTopo'),sc=null;
+function y(){return Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0,sc?sc.scrollTop:0)}
+function t(ev){var el=ev&&ev.target;if(el&&el!==document&&el.scrollTop>0)sc=el;b.classList.toggle('on',y()>400)}
+window.addEventListener('scroll',t,{passive:true,capture:true});t();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});if(sc)sc.scrollTo({top:0,behavior:'smooth'});document.documentElement.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
