@@ -224,8 +224,10 @@ a:has(>.pv),a:has(>.pv):focus,a:has(>.pv):active{-webkit-tap-highlight-color:tra
 #cfpick .cfopts{display:flex;justify-content:center;gap:34px;margin-top:22px}
 #cfpick button{position:relative;border:0;background:transparent;padding:0 0 18px;width:104px;font:700 14px Roboto,system-ui,sans-serif;color:#102532;cursor:pointer;transition:transform .15s}
 #cfpick button:active{transform:scale(.94)}
-#cfpick button img{display:block;width:96px;margin:0 auto 16px;pointer-events:none}
-#cfpick button::after{content:"";position:absolute;left:14px;right:14px;top:72px;height:7px;border-radius:50%;background:#0B1B24;opacity:.2;z-index:-1}
+#cfpick button{isolation:isolate}
+#cfpick .cfpg{position:relative;display:block;width:96px;margin:0 auto 16px}
+#cfpick .cfpg img{display:block;width:100%;height:auto;pointer-events:none}
+#cfpick .cfpg::after{content:"";position:absolute;left:12%;right:12%;bottom:-4px;height:7px;border-radius:50%;background:#0B1B24;opacity:.2;z-index:-1}
 #cfx{position:absolute;right:14px;top:14px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px #102532;color:#102532;font:700 22px/40px Roboto,system-ui,sans-serif;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
 #cfbar.open #cfx{opacity:1;pointer-events:auto;transition:opacity .4s .5s}
 #cfx:active{transform:scale(.92)}
@@ -258,7 +260,7 @@ a:has(>.pv),a:has(>.pv):focus,a:has(>.pv):active{-webkit-tap-highlight-color:tra
 <div id="cfbar" aria-label="Jogo do cofrinho">
   <div id="cfhud"><small>moedas guardadas</small><b id="cfsc">0</b><div id="cflives"><i></i><i></i><i></i></div></div>
   <div id="cftip">Arraste o porquinho para pegar as moedas</div>
-  <div id="cfpick"><b>Escolha seu porquinho</b><p>Toque em um para começar</p><div class="cfopts"><button type="button" data-p="azul"><img src="img/porco-azul.png" alt="">Azul</button><button type="button" data-p="laranja"><img src="img/porco-laranja.png" alt="">Laranja</button></div></div>
+  <div id="cfpick"><b>Escolha seu porquinho</b><p>Toque em um para começar</p><div class="cfopts"><button type="button" data-p="azul"><span class="cfpg"><img src="img/porco-azul.png" alt=""></span>Azul</button><button type="button" data-p="laranja"><span class="cfpg"><img src="img/porco-laranja.png" alt=""></span>Laranja</button></div></div>
   <div id="cfover"><b id="cfov-t">Guardou 0 moedas</b><p id="cfov-p">Cofrinho cheio de vontade.</p><button id="cfagain" type="button">Jogar de novo</button><div class="row2"><button id="cfswap" type="button">Trocar porquinho</button><button id="cfclose" type="button">Fechar</button></div></div>
   <button id="cfx" type="button" aria-label="Fechar o jogo">&times;</button>
   <div id="cfsh"></div>
@@ -962,5 +964,3 @@ function frame(t){
 // código secreto (igual ao do painel): teclado ↑ ↑ ↓ ↓ ← → ← → B A · toque: deslizar ↑ ↑ ↓ ↓ ← → ← → e tocar 2 vezes
 function secreto(){if(open||!mq||!mq.matches)return;try{window.scrollTo({top:0,behavior:'smooth'})}catch(_){window.scrollTo(0,0)}setTimeout(openBar,open?0:250)}
 var KK=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],kp=0,kT=0;
-addEventListener('keydown',function(e){
-  if(open)return;var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
