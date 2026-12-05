@@ -121,8 +121,8 @@ function introBuild(){var S=INT.S=3,seed=5,R=function(){seed=(seed*16807)%214748
       var edge=[[0,-1],[0,1],[-1,0],[1,0]].some(function(d){var rr=r+d[1],qq=q+d[0];return rr<0||rr>=rows||qq<0||qq>=cols||!g[rr][qq]});
       var dx=(q-cols/2)/cols,dy=(r-rows/2)/rows,c={kind:kind,s:sz,x:x0+q*sz,y:y0+r*sz,col:h,edge:edge,t0:delay+Math.sqrt(dx*dx+dy*dy)*1.7+R()*.35,gl:R()*.3+.2};INT.cells.push(c);INT.cm[c.x+','+c.y]=c}}
   var gg=[],W4='GAME';for(var k=0;k<4;k++){gg.push(GGL[W4[k]].split('|').map(function(l){return l.split('').map(function(ch){return ch==='#'?[255,255,255]:null})}))}
-  for(var k=0;k<4;k++)build(gg[k],Math.round((390-31*4)/2)+k*32,12+7*4,.45+k*.14,'G',4)
-  build(INT.grids.L,Math.round((390-INT.grids.L[0].length*S)/2),92,.2,'L');build(INT.grids.A,34,326,.9,'A');build(INT.grids.B,212,326,1.3,'B')}
+  for(var k=0;k<4;k++)build(gg[k],Math.round((390-31*3)/2)+k*24,38+7*3,.45+k*.14,'G',3)
+  build(INT.grids.L,Math.round((390-INT.grids.L[0].length*S)/2),114,.2,'L')}
 function introGrids(cb){if(INT.grids)return cb();var imgs=[A['azul-pixel'],A['laranja-pixel']],lg=new Image(),n=0;
   function ok(){if(++n<2)return;var ga=gridOf(imgs[0],48),gb=gridOf(imgs[1],48),gl=gridOf(lg,76);if(!ga||!gb||!gl)return;INT.grids={A:ga,B:gb,L:gl};introBuild();cb()}
   lg.onload=ok;lg.src=LOGOPNG;var cs=new Image();cs.onload=ok;cs.src=COINSHEET;INT.coin=cs}
@@ -132,10 +132,20 @@ function showIntro(){state='intro';lvlEl.classList.remove('on');over.classList.r
   INT.ph=1;INT.T0=performance.now();introEl.classList.add('on');introGrids(function(){if(state==='intro'&&!INT.raf)INT.raf=requestAnimationFrame(introFrame)})}
 function introSize(){if(!INT.cv)return;var dpr=Math.min(3,window.devicePixelRatio||1),W=Math.max(300,Math.round(introEl.clientWidth||390));INT.W=W;INT.ox=Math.round((W-390)/2);INT.cv.width=W*dpr;INT.cv.height=340*dpr;INT.x.setTransform(dpr,0,0,dpr,0,0)}
 function introClip(now){if(now-(INT.cq||0)<110)return;INT.cq=now;leafClip(introEl)}
+function introPig(k){var im=A[k];if(!im||!im.naturalWidth)return null;INT.pc=INT.pc||{};var dpr=Math.min(3,window.devicePixelRatio||1),w=140,h=Math.round(w*im.naturalHeight/im.naturalWidth),c=INT.pc[k];
+  if(c&&c.dpr===dpr)return c;var cv=document.createElement('canvas');cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);var x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,cv.width,cv.height);
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.42)';var st=3*dpr,lw=Math.max(1,Math.round(dpr*.9));for(var i=0;i<cv.width;i+=st)x.fillRect(i,0,lw,cv.height);for(var j=0;j<cv.height;j+=st)x.fillRect(0,j,cv.width,lw);
+  return INT.pc[k]={cv:cv,w:w,h:h,dpr:dpr}}
+function introPigs(t){var x=INT.x,L=[['azul',30,.9,0],['laranja',220,1.3,1.6]];L.forEach(function(d){var c=introPig(d[0]);if(!c)return;var st=t-d[2];if(st<0)return;var p=Math.min(1,st/.9),by=252,b=0;
+    if(t>3.4){b=Math.sin(t*5+d[3])>.55?-3:0}
+    var y=by-c.h+b;x.save();x.beginPath();x.rect(d[1]-6,y-4,c.w+12,Math.max(1,(c.h+8)*p));x.clip();
+    if(p<1){x.globalAlpha=.55+.45*p;var jit=((Math.floor(t*30)%3)-1)*(1-p)*4;x.drawImage(c.cv,d[1]+jit,y,c.w,c.h)}else{x.drawImage(c.cv,d[1],y,c.w,c.h)}
+    x.restore();
+    if(p<1){var ly=y-4+(c.h+8)*p;x.fillStyle='rgba(120,220,255,.8)';x.fillRect(d[1]-6,ly,c.w+12,2)}})}
 function introStop(){introEl.classList.remove('on');cancelAnimationFrame(INT.raf);INT.raf=0}
-function introTail(t,now){var x=INT.x,blink=Math.floor(t*2.4)%2===0,cs=INT.coin,YT=128;
+function introTail(t,now){var x=INT.x,blink=Math.floor(t*2.4)%2===0,cs=INT.coin,YT=272;
   if(INT.ph===1&&t>3.6){var tx=pxText('INSERT COIN',1.6,'#ffd54a'),w=tx.width,cx=Math.round((390-(w+22))/2);x.imageSmoothingEnabled=false;x.drawImage(cs,(Math.floor(t*10)%7)*12,0,12,16,cx,YT,15,20);if(blink){x.save();x.shadowColor='#ffd54a';x.shadowBlur=7;x.drawImage(tx,cx+22,YT+5);x.restore()}}
-  else if(INT.ph===1.5){var p=Math.min(1,(now-INT.tIns)/700),sc=1-p*.4,yc=YT-26+p*38;x.imageSmoothingEnabled=false;x.drawImage(cs,(Math.floor(t*14)%7)*12,0,12,16,195-7.5*sc,yc-10*sc,15*sc,20*sc)}
+  else if(INT.ph===1.5){var p=Math.min(1,(now-INT.tIns)/700),sc=1-p*.4,yc=YT-60+p*62;x.imageSmoothingEnabled=false;x.drawImage(cs,(Math.floor(t*14)%7)*12,0,12,16,195-7.5*sc,yc-10*sc,15*sc,20*sc)}
   else if(INT.ph===2&&blink){var tp=pxText('PRESS START',2,'#3dffb0');x.save();x.shadowColor='#3dffb0';x.shadowBlur=8;x.drawImage(tp,Math.round((390-tp.width)/2),YT+3);x.restore()}}
 function introGame(t){var x=INT.x,gs=4,pos=Math.round((390-31*gs)/2),W='GAME';for(var k=0;k<4;k++){var ct=.5+k*.14;if(t>ct){var g=(t>ct+.24?GGL[W[k]]:GGL['GAME'[(Math.floor(t*26)+k*3)%4]]).split('|');
     if(t>ct+.24){x.shadowColor='rgba(255,255,255,.5)';x.shadowBlur=7}x.fillStyle=t>ct+.24?'#fff':'#e23dff';for(var r=0;r<7;r++)for(var q=0;q<7;q++)if(g[r][q]==='#')x.fillRect(pos+q*gs,12+r*gs,gs,gs);x.shadowBlur=0}pos+=8*gs}}
@@ -146,6 +156,7 @@ function introFrame(now){INT.raf=0;if(state!=='intro')return;var x=INT.x,S=INT.S
   x.save();x.translate(ox,0);introClip(now);
   var sweep=((t*150)%620)-100,cm=INT.cm;
   function bob(c){if(t<3.4||c.kind==='G')return 0;if(c.kind==='L')return Math.sin(t*4-c.x*.045)>.8?-S:0;var s=Math.sin(t*5+(c.kind==='A'?0:1.6));return s>.55?-S:0}
+  introPigs(t);
   INT.cells.forEach(function(c){if(t-c.t0<0)return;if(!cm[c.x+','+(c.y+c.s)]){x.fillStyle='rgba(2,3,10,.85)';x.fillRect(c.x,c.y+c.s+bob(c),c.s,c.s)}});
   INT.cells.forEach(function(c){var st=t-c.t0,yb=bob(c);
     if(st<-.5)return;if(st<0){x.strokeStyle=irgb(ic(c.col,[90,140,255],.5),.28);x.strokeRect(c.x+.5,c.y+.5+yb,c.s-1,c.s-1);return}
