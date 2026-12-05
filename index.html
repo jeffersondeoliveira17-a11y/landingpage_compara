@@ -681,6 +681,9 @@ f.addEventListener("submit",function(e){
 (function(){
 var pv=document.querySelector('.pv');if(!pv)return;pv.addEventListener('selectstart',function(e){e.preventDefault()});pv.addEventListener('contextmenu',function(e){e.preventDefault()});pv.addEventListener('dragstart',function(e){e.preventDefault()});
 var img=pv.querySelector('img'),sh=pv.querySelector('.pv-s');
+function saveSkin(k){try{localStorage.setItem('cf_skin',k)}catch(_){}}
+function applySkin(){var k;try{k=localStorage.getItem('cf_skin')}catch(_){}if(k!=='laranja'&&k!=='azul')return true;if(k===pv.getAttribute('data-skin'))return true;var a=document.querySelector('#cfassets img[data-k="'+k+'"]');if(!a)return false;img.src=a.src;pv.setAttribute('data-skin',k);return true}
+if(!applySkin())addEventListener('load',applySkin);
 if(!img.animate)return;
 var HS=[7,15,25,45,70],TILT=[2,3,5,6,8],LS=[1,1.3,1.7,2,2.3],SQ=[[1.03,.96],[1.06,.92],[1.1,.88],[1.13,.85],[1.16,.82]];
 var n=3,away=false,cur=[],timer=0;
@@ -703,7 +706,7 @@ function hop(k){
 function next(k){
  if(k+1<n){ if(k+1===5)launch(); else hop(k+1); } else hop(0);
 }
-function swapSkin(){var k=pv.getAttribute('data-skin')==='laranja'?'azul':'laranja';var a=document.querySelector('#cfassets img[data-k="'+k+'"]');if(a){img.src=a.src;pv.setAttribute('data-skin',k)}}
+function swapSkin(){var k=pv.getAttribute('data-skin')==='laranja'?'azul':'laranja';var a=document.querySelector('#cfassets img[data-k="'+k+'"]');if(a){img.src=a.src;pv.setAttribute('data-skin',k);saveSkin(k)}}
 function launch(){
  away=true;
  var h=img.getBoundingClientRect().bottom;var up=Math.max(90,h+30);
@@ -770,7 +773,7 @@ else{copiar(u).then(function(){aviso('Link copiado!')},function(){aviso('Não fo
 <script>
 (function(){var c=document.querySelectorAll('.moeda-gira');for(var i=0;i<c.length;i++){var d=100+Math.random()*80;c[i].style.setProperty('--gd',d.toFixed(0)+'s');c[i].style.setProperty('--gl','-'+(Math.random()*d).toFixed(1)+'s');c[i].style.setProperty('--gr',Math.random()<.5?'normal':'reverse')}})();
 </script>
-<script src="cofrinho.js?v=24" defer></script>
+<script src="cofrinho.js?v=28" defer></script>
 
 <div class="vd-fundo" id="vd-fundo" aria-hidden="true">
 <div class="vd-caixa" role="dialog" aria-modal="true" aria-label="Conheça o app Compara">
