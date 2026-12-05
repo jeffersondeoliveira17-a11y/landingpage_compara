@@ -774,9 +774,10 @@ else{copiar(u).then(function(){aviso('Link copiado!')},function(){aviso('Não fo
 
 <div class="vd-fundo" id="vd-fundo" aria-hidden="true">
 <div class="vd-caixa" role="dialog" aria-modal="true" aria-label="Conheça o app Compara">
-<button type="button" class="vd-x" id="vd-x" aria-label="Fechar o vídeo">&times;</button>
-<div class="vd-tel" id="vd-tel">
+<button type="button" class="vd-x" id="vd-x" aria-label="Fechar o vídeo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path opacity="0.5" d="M22 10.5V12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M22 2L17 6.99998M17 1.99998L22 6.99996" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+<div class="vd-tel pausado" id="vd-tel">
 <video id="vd-v" playsinline muted preload="none" poster="img/video-poster.jpg"></video>
+<button type="button" class="vd-play" id="vd-play" aria-label="Assistir ao vídeo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle opacity="0.5" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M13.8876 9.9348C14.9625 10.8117 15.5 11.2501 15.5 12C15.5 12.7499 14.9625 13.1883 13.8876 14.0652C13.5909 14.3073 13.2966 14.5352 13.0261 14.7251C12.7888 14.7251 12.5201 15.064 12.2419 15.2332C11.1695 15.8853 10.6333 16.2114 10.1524 15.8504C9.6715 15.4894 9.62779 14.7336 9.54038 13.2222C9.51566 12.7947 9.5 12.3757 9.5 12C9.5 11.6243 9.51566 11.2053 9.54038 10.7778C9.62779 9.26636 9.6715 8.51061 10.1524 8.1496C10.6333 7.78859 11.1695 8.11466 12.2419 8.76679C12.5201 8.93597 12.7888 9.10831 13.0261 9.27492C13.2966 9.46483 13.5909 9.69274 13.8876 9.9348Z" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <span class="vd-bar" aria-hidden="true"><i id="vd-prog"></i></span>
 <p class="vd-erro" id="vd-erro" hidden>O vídeo chega em breve.</p>
 </div>
@@ -790,7 +791,12 @@ else{copiar(u).then(function(){aviso('Link copiado!')},function(){aviso('Não fo
 .vd-tel{--r:.5625;cursor:pointer;position:relative;height:min(78vh,680px);max-width:calc(100vw - 32px);aspect-ratio:var(--r);background:#000;border:6px solid #102532;border-radius:28px;box-shadow:0 0 0 3px #F6B003,0 24px 60px rgba(0,0,0,.5);overflow:hidden}
 .vd-tel.larga{border-radius:20px;height:auto;width:min(92vw,820px);max-height:70vh}
 .vd-tel video{display:block;width:100%;height:100%;object-fit:cover;background:#102532}
-.vd-x{position:absolute;right:-6px;top:-6px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:#F6B003;color:#102532;font:700 26px/40px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.vd-x{position:absolute;right:-8px;top:-8px;z-index:5;width:46px;height:46px;border:0;border-radius:50%;background:#102532;color:#F6B003;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 2px #F6B003,0 8px 20px rgba(0,0,0,.4);padding:0}
+.vd-x svg{width:28px;height:28px}
+.vd-x:hover,.vd-play:hover{transform:translateY(-2px)}
+.vd-play{position:absolute;left:50%;bottom:11%;margin-left:-38px;z-index:3;width:76px;height:76px;border:0;border-radius:50%;background:#102532;color:#F6B003;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
+.vd-play svg{width:48px;height:48px}
+.vd-tel:not(.pausado) .vd-play{opacity:0;pointer-events:none}
 .vd-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.25);z-index:3;pointer-events:none}
 .vd-bar i{display:block;height:100%;width:0;background:#F6B003}
 .vd-erro{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#102532;color:#fff;font:700 16px system-ui,sans-serif;z-index:4}
@@ -813,6 +819,8 @@ v.addEventListener("error",function(){err.hidden=false});
 v.addEventListener("timeupdate",function(){if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+"%"});
 v.addEventListener("click",function(){if(v.paused)v.play();else v.pause()});
 v.addEventListener("ended",function(){prog.style.width="100%"});
+function est(){tel.classList.toggle("pausado",v.paused)}["play","pause","ended","loadeddata"].forEach(function(n){v.addEventListener(n,est)});est();
+document.getElementById("vd-play").addEventListener("click",function(e){e.stopPropagation();if(v.ended)v.currentTime=0;v.play()});
 })();
 </script>
 </body>
