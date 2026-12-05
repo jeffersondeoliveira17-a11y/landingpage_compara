@@ -11,6 +11,12 @@ var mq=window.matchMedia&&matchMedia('(max-width:900px)');
 var topo=document.getElementById('topo'),bar=document.getElementById('cfbar'),pv=document.querySelector('.pv');
 if(!topo||!bar||!pv)return;
 var pig=document.getElementById('cfpig'),pimg=document.getElementById('cfpimg'),sh=document.getElementById('cfsh');
+ (function(){var im=pv.querySelector('img');if(!im)return;
+  function asset(k){return document.querySelector('#cfassets img[data-k="'+k+'"]')}
+  var sv=null;try{sv=localStorage.getItem('cf_skin')}catch(_){}
+  if((sv==='laranja'||sv==='azul')&&pv.getAttribute('data-skin')!==sv){var a=asset(sv);if(a){im.src=a.src;pv.setAttribute('data-skin',sv)}}
+  try{new MutationObserver(function(){var k=pv.getAttribute('data-skin');if(k==='laranja'||k==='azul'){try{localStorage.setItem('cf_skin',k)}catch(_){}}}).observe(pv,{attributes:true,attributeFilter:['data-skin']})}catch(_){}
+ })();
 var sc=document.getElementById('cfsc'),lives=[].slice.call(document.querySelectorAll('#cflives i')),over=document.getElementById('cfover'),tip=document.getElementById('cftip'),pickEl=document.getElementById('cfpick');
 var A={};[].forEach.call(document.querySelectorAll('#cfassets img'),function(i){A[i.getAttribute('data-k')]=i});
 function src(k){return A[(k==='laranja'||k==='azul')?k+'-pixel':k].src}
