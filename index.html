@@ -541,7 +541,7 @@ Promoções</span>
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8FDCCB">Porquinhos Mágicos</span>
 <h2 class="sec-title" style="margin: 0; font-size: 44px; line-height: 1.0; font-weight: 900; color: #FFFFFF">Cofrinhos<br>com <span style="color: rgb(246, 176, 3)">magia</span>.</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D6E2E8">Eles acompanham cada compra. <br>E acreditam que, para realizar sonhos, é preciso sonhar. Por&nbsp;isso, se transformam <br>em tudo o que você imaginar.</p>
-<a href="#lista" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Conhecer no app</a>
+<a href="#lista" id="conhecer-app" style="align-self: flex-start; background: #F6B003; color: #102532; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Conhecer no app</a>
 </div>
 <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px">
 <img src="img/natal.png" alt="Porquinhos com roupa de Natal" style="width: 100%; max-width: 320px; height: auto">
@@ -770,6 +770,50 @@ else{copiar(u).then(function(){aviso('Link copiado!')},function(){aviso('Não fo
 <script>
 (function(){var c=document.querySelectorAll('.moeda-gira');for(var i=0;i<c.length;i++){var d=100+Math.random()*80;c[i].style.setProperty('--gd',d.toFixed(0)+'s');c[i].style.setProperty('--gl','-'+(Math.random()*d).toFixed(1)+'s');c[i].style.setProperty('--gr',Math.random()<.5?'normal':'reverse')}})();
 </script>
-<script src="cofrinho.js?v=15" defer></script>
+<script src="cofrinho.js?v=16" defer></script>
+
+<div class="vd-fundo" id="vd-fundo" aria-hidden="true">
+<div class="vd-caixa" role="dialog" aria-modal="true" aria-label="Conheça o app Compara">
+<button type="button" class="vd-x" id="vd-x" aria-label="Fechar o vídeo">&times;</button>
+<div class="vd-tel" id="vd-tel">
+<video id="vd-v" playsinline muted preload="none" poster="img/video-poster.jpg"></video>
+<span class="vd-bar" aria-hidden="true"><i id="vd-prog"></i></span>
+<p class="vd-erro" id="vd-erro" hidden>O vídeo chega em breve.</p>
+</div>
+<a href="#lista" class="vd-cta" id="vd-cta">Quero entrar na lista</a>
+</div></div>
+<style>
+.vd-fundo{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;background:rgba(10,24,34,.82);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;padding:16px;box-sizing:border-box}
+.vd-fundo.aberto{opacity:1;visibility:visible}
+.vd-caixa{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.vd-fundo.aberto .vd-caixa{transform:none}
+.vd-tel{--r:.5625;cursor:pointer;position:relative;height:min(78vh,680px);max-width:calc(100vw - 32px);aspect-ratio:var(--r);background:#000;border:6px solid #102532;border-radius:28px;box-shadow:0 0 0 3px #F6B003,0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+.vd-tel.larga{border-radius:20px;height:auto;width:min(92vw,820px);max-height:70vh}
+.vd-tel video{display:block;width:100%;height:100%;object-fit:cover;background:#102532}
+.vd-x{position:absolute;right:-6px;top:-6px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:#F6B003;color:#102532;font:700 26px/40px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.vd-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.25);z-index:3;pointer-events:none}
+.vd-bar i{display:block;height:100%;width:0;background:#F6B003}
+.vd-erro{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#102532;color:#fff;font:700 16px system-ui,sans-serif;z-index:4}
+.vd-erro[hidden]{display:none}
+.vd-cta{font-family:Roboto,system-ui,sans-serif;background:#F6B003;color:#102532;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+</style>
+<script>
+(function(){
+var f=document.getElementById("vd-fundo"),v=document.getElementById("vd-v"),tel=document.getElementById("vd-tel"),prog=document.getElementById("vd-prog"),err=document.getElementById("vd-erro"),bt=document.getElementById("conhecer-app"),ult=null,SRC="video/conhecer-app.mp4";
+if(!f||!bt)return;
+function abrir(e){e.preventDefault();e.stopImmediatePropagation();ult=document.activeElement;err.hidden=true;if(!v.getAttribute("src"))v.src=SRC;f.classList.add("aberto");f.setAttribute("aria-hidden","false");var p=v.play();if(p&&p.catch)p.catch(function(){});}
+function fechar(){f.classList.remove("aberto");f.setAttribute("aria-hidden","true");v.pause();try{v.currentTime=0}catch(_){}if(ult&&ult.focus)ult.focus();}
+bt.addEventListener("click",abrir,true);
+document.getElementById("vd-x").addEventListener("click",fechar);
+document.getElementById("vd-cta").addEventListener("click",function(){fechar();});
+f.addEventListener("click",function(e){if(e.target===f)fechar();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&f.classList.contains("aberto"))fechar();});
+v.addEventListener("loadedmetadata",function(){if(v.videoWidth&&v.videoHeight){tel.style.setProperty("--r",v.videoWidth/v.videoHeight);tel.classList.toggle("larga",v.videoWidth>v.videoHeight)}});
+v.addEventListener("error",function(){err.hidden=false});
+v.addEventListener("timeupdate",function(){if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+"%"});
+v.addEventListener("click",function(){if(v.paused)v.play();else v.pause()});
+v.addEventListener("ended",function(){prog.style.width="100%"});
+})();
+</script>
 </body>
 </html>
