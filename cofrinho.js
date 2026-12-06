@@ -314,7 +314,7 @@ function showRank(fromPick){hsFromPick=fromPick===true;state='over';hidePig(true
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')inp.blur()});inp.addEventListener('pointerdown',function(e){e.stopPropagation()});inp.addEventListener('click',function(e){e.stopPropagation()})}
   /* porquinhos pulando um por cima do outro */
   var LW=Math.max(390,rankEl.clientWidth||390),LH=100,GY=90,lane=document.createElement('canvas');lane.width=LW*3;lane.height=LH*3;lane.style.cssText='position:absolute;left:0;top:'+(PY+PH-19-40)+'px;width:'+LW+'px;height:'+LH+'px;pointer-events:none';rankEl.insertBefore(lane,rcol);
-  var lx=lane.getContext('2d'),PA=pigIcon('azul',24),PO=pigIcon('laranja',24),T0=performance.now(),G=36,JD=.7,SPAN=LW+90;
+  var lx=lane.getContext('2d'),PA=pigIcon('azul',39),PO=pigIcon('laranja',39),T0=performance.now(),G=58,JD=.7,SPAN=LW+130;
   function ez(f){return f*f*(3-2*f)}
   (function frame(now){if(tok!==HSTOK||state!=='over'||(!rankEl.classList.contains('on')&&now-T0>600))return;
     if(csI.complete&&csI.naturalWidth){cx2.setTransform(3,0,0,3,0,0);cx2.clearRect(0,0,15,20);cx2.imageSmoothingEnabled=false;cx2.drawImage(csI,(Math.floor((now-T0)/1000*10)%7)*12,0,12,16,0,0,15,20)}
@@ -326,8 +326,8 @@ function showRank(fromPick){hsFromPick=fromPick===true;state='over';hidePig(true
     else if(tt<.46){var u=(tt-.16)/.3,sn=Math.sin(Math.PI*u);mx=8*sm(u);my=9*sn;msy=1+.09*sn;msx=1-.05*sn}
     else if(tt<.6){var e=1-(tt-.46)/.14;mx=8;msx=1+.14*e;msy=1-.16*e}
     else if(tt<.78){var e=sm((tt-.6)/.18);mx=8;msx=1+.17*e;msy=1-.27*e}
-    else if(tt<1.32){var u=(tt-.78)/.54,sn=Math.sin(Math.PI*u);mx=8+64*u;my=40*4*u*(1-u);msy=1+.13*sn;msx=1-.07*sn;mr=-.2*Math.sin(2*Math.PI*u)}
-    else{var e=1-(tt-1.32)/.18;mx=72;msx=1+.22*e*Math.cos((1-e)*2);msy=1-.26*e*Math.cos((1-e)*2)}
+    else if(tt<1.32){var u=(tt-.78)/.54,sn=Math.sin(Math.PI*u);mx=8+(2*G-8)*u;my=56*4*u*(1-u);msy=1+.13*sn;msx=1-.07*sn;mr=-.2*Math.sin(2*Math.PI*u)}
+    else{var e=1-(tt-1.32)/.18;mx=2*G;msx=1+.22*e*Math.cos((1-e)*2);msy=1-.26*e*Math.cos((1-e)*2)}
     lx.setTransform(3,0,0,3,0,0);lx.clearRect(0,0,LW,LH);
     function drw(p,x,y,sx,sy,rot){var px=((x+30)%SPAN+SPAN)%SPAN-45;
       lx.fillStyle='rgba(255,255,255,.12)';var sf=Math.max(.35,1-y/70);lx.beginPath();lx.ellipse(px+p.cssW/2,GY+1,p.cssW*.42*sf,2.5*sf,0,0,7);lx.fill();
