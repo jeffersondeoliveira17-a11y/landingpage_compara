@@ -408,7 +408,7 @@ function addPoints(n,px,py){score+=n;lvScore+=n;setScore(score);squash=1;popup(p
   if(stars>=3)pendingLevel=true}
 function showLevelUp(){tip.classList.remove('on');state='levelup';dragging=false;var nr=saveBest();enviarPartida(score,false);fadeCoins();bar.classList.add('ended');hidePig(true);
   titleSeq('LEVEL UP',1800,function(){if(state!=='levelup')return;hsShow(nr,function(){if(state!=='levelup')return;fillPanel(lvlEl,{t:'LEVEL UP',ts:3,tc:'#F6B003',n:3,small:false,anim:true,chest:true,nr:nr,b:[]});lvlEl.classList.add('on')})})}
-function nextLevel(){bigT=0;bigK=1;lvl++;lvScore=0;stars=0;miss=0;lives.forEach(function(l){l.classList.remove('off')});coins.forEach(function(c){c.el.remove()});coins=[];spawnIn=1.2;
+function nextLevel(){bigT=0;bigK=1;lvl++;if(lvl>=BGFROM-1)bgPre();bgTo(lvl);lvScore=0;stars=0;miss=0;lives.forEach(function(l){l.classList.remove('off')});coins.forEach(function(c){c.el.remove()});coins=[];spawnIn=1.2;
   titHide();lvlEl.classList.remove('on');over.classList.remove('on');bar.classList.remove('ended');hidePig(false);squash=1;hudLevel();hudStars(false);state='play';toast('NIVEL '+lvl)}
 function gameOver(){tip.classList.remove('on');state='over';dragging=false;var nr=saveBest();enviarPartida(score,false);fadeCoins();bar.classList.add('ended');hidePig(true);
   hsShow(nr,function(){if(state!=='over')return;
@@ -439,13 +439,13 @@ function openBar(){
   if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}
 }
 function closeBar(){
-  endFlyNow();clipBurst();open=false;introStop();coinEl.classList.remove('on');rankEl.classList.remove('on');ranked=false;titHide();lvlEl.classList.remove('on');pickEl.classList.remove('on');bar.classList.remove('picking');pig.style.opacity=1;sh.style.display='block';setSkin(pv.getAttribute('data-skin')||'azul');
+  bgTo(1);endFlyNow();clipBurst();open=false;introStop();coinEl.classList.remove('on');rankEl.classList.remove('on');ranked=false;titHide();lvlEl.classList.remove('on');pickEl.classList.remove('on');bar.classList.remove('picking');pig.style.opacity=1;sh.style.display='block';setSkin(pv.getAttribute('data-skin')||'azul');
   topo.classList.remove('gopen');bar.classList.remove('open');state='closed';clicks=0;over.classList.remove('on');bar.classList.remove('ended');dragging=false;
   coins.forEach(function(c){c.el.remove()});coins=[];clearLeaves();
   setTimeout(function(){if(!open)topo.classList.remove('gz')},1200);
   closeTimer=setTimeout(function(){if(open)return;pv.style.visibility='';pig.style.display='none';sh.style.display='none';running=false},760);
 }
-function reset(){endFlyNow();rankEl.classList.remove('on');coins.forEach(function(c){c.el.remove()});coins=[];clearLeaves();score=0;miss=0;lvl=1;lvScore=0;stars=0;pendingLevel=false;bigT=0;bigK=1;specCd=8;setScore(0);hudLevel();hudStars(false);lives.forEach(function(l){l.classList.remove('off')});spawnIn=1.1;over.classList.remove('on');lvlEl.classList.remove('on');bar.classList.remove('ended');hidePig(false);state='play'}
+function reset(){bgTo(1,true);endFlyNow();rankEl.classList.remove('on');coins.forEach(function(c){c.el.remove()});coins=[];clearLeaves();score=0;miss=0;lvl=1;lvScore=0;stars=0;pendingLevel=false;bigT=0;bigK=1;specCd=8;setScore(0);hudLevel();hudStars(false);lives.forEach(function(l){l.classList.remove('off')});spawnIn=1.1;over.classList.remove('on');lvlEl.classList.remove('on');bar.classList.remove('ended');hidePig(false);state='play'}
 // 7 toques no porquinho do topo abrem o jogo (só no celular)
 document.getElementById('cfplay').addEventListener('click',function(e){e.preventDefault();secreto()});
 function px(e){var r=bar.getBoundingClientRect();return e.clientX-r.left}
@@ -489,6 +489,16 @@ function spawn(bag,sp){
 
 // ===== Modo voo: coração dourado com asas -> porquinho voa sobre nuvens coletando moedas =====
 (function(){var gs=document.createElement('style');gs.textContent='#cfgrama{position:absolute;left:0;right:0;bottom:-63px;height:86px;background:url(img/grama.png?v=2) top left/100% auto no-repeat;pointer-events:none;z-index:3}#cfgrama{opacity:0;transition:opacity .4s}#cfbar.gplay #cfgrama{opacity:1}#cfbar:not(.open) #cfgrama,#cfbar.fly #cfgrama{display:none}#cfbar #cfpig{z-index:2}#cfbar #cfsh{z-index:1}';document.head.appendChild(gs);var g=document.createElement('div');g.id='cfgrama';bar.insertBefore(g,bar.firstChild)})();
+/* ===== Fundo de céu a partir do nível 4 (troca suave) ===== */
+var BGF=['img/bg_game_landing_page_1.gif?v=1','img/bg_game_landing_page_3.gif?v=1','img/bg_game_landing_page_4.gif?v=1','img/bg_game_landing_page_5.gif?v=1','img/bg_game_landing_page_6.gif?v=1'],BGL=[],bgCur=-1,bgLay=0,bgTm=0,BGFROM=4,BGPRE=false;
+(function(){var cr=document.getElementById('cfcream');if(!cr)return;var gs=document.createElement('style');gs.textContent='.cfbgl{position:absolute;left:0;right:0;top:0;bottom:18px;background-repeat:no-repeat;opacity:0;transition:opacity 1.8s ease-in-out;pointer-events:none}';document.head.appendChild(gs);for(var i=0;i<2;i++){var d=document.createElement('div');d.className='cfbgl';cr.appendChild(d);BGL.push(d)}})();
+function bgPos(){var W=bar.clientWidth||390,sc=W/640;BGL.forEach(function(e){e.style.backgroundSize=W+'px auto';e.style.backgroundPosition='0 '+Math.round(370-677*sc)+'px'})}
+addEventListener('resize',bgPos);
+function bgPre(){if(BGPRE)return;BGPRE=true;BGF.forEach(function(u){var im=new Image();im.src=u})}
+function bgTo(l,fast){if(!BGL.length)return;var want=l>=BGFROM?(l-BGFROM)%BGF.length:-1;if(want===bgCur)return;clearTimeout(bgTm);
+  if(want<0){BGL.forEach(function(e){e.style.transition=fast?'none':'';e.style.opacity=0});bgCur=-1;return}
+  bgPos();var nx=BGL[1-bgLay],old=BGL[bgLay];nx.style.transition='none';nx.style.opacity=0;nx.style.backgroundImage='url('+BGF[want]+')';nx.style.zIndex=2;old.style.zIndex=1;void nx.offsetWidth;nx.style.transition='';nx.style.opacity=1;
+  bgTm=setTimeout(function(){old.style.transition='none';old.style.opacity=0},2000);bgLay=1-bgLay;bgCur=want}
 var skyEl=null,fly=0,flyT=0,lift=0,ltgt=0,fcoins=[],rowAcc=0,endT=0,fq=[],fblk=0,wfT=0,wfI=-1,wR=null,wL=null,flEl=null,flAn=null,FSP=88,FG=30,FCOLS=11,LMIN=64,WS=46;
 var WSRC=['img/asa-1.svg?v=1','img/asa-2.svg?v=1','img/asa-3.svg?v=1','img/asa-4.svg?v=1'],CLD=[['img/nuvem-1.svg?v=1',24,8],['img/nuvem-2.svg?v=1',15,6],['img/nuvem-3.svg?v=1',26,7],['img/nuvem-4.svg?v=1',18,6]];
 function LMAX(){var H=bar.clientHeight||378;return H-20-PH*SCALE_OPEN-58}
@@ -635,5 +645,5 @@ document.addEventListener('touchend',function(e){
   if(g===KT[tp]){tp++;if(tp===KT.length){tp=0;secreto()}}else tp=(g===KT[0])?1:0;
 },{passive:true});
 (function(){var mq=window.matchMedia('(min-width:901px)');function wide(){if(mq.matches){try{if(open||state!=='closed')closeBar()}catch(_){}clearLeaves();var L=document.getElementById('cfleaves');if(L)L.innerHTML=''}}if(mq.addEventListener)mq.addEventListener('change',wide);else if(mq.addListener)mq.addListener(wide)})();
-window.__g={fly:function(){startFly(x+30,150)},flyInfo:function(){return{fly:fly,t:flyT,lift:lift,n:fcoins.length}},setFlyT:function(v){flyT=v},setLift:function(v){ltgt=v},tomato:function(){tomatoSplash()},rankOld:function(){showRankOld()},rank:function(){showRank()},rankPick:function(){showRank(true)},spawnSp:function(k){spawn(false,k)},lives:function(){return miss},big:function(){return bigK},lose:lose,addPts:function(n){addPoints(n,x,100)},bag:function(){spawn(true)},lvl:function(){return lvl},stars:function(){return stars},next:nextLevel,open:openBar,state:function(){return state},score:function(){return score},coins:function(){return coins},setTx:function(v){tx=v;dragging=false},pig:function(){return x},choose:choose};
+window.__g={setLvl:function(n){lvl=n;hudLevel();bgPre();bgTo(n)},fly:function(){startFly(x+30,150)},flyInfo:function(){return{fly:fly,t:flyT,lift:lift,n:fcoins.length}},setFlyT:function(v){flyT=v},setLift:function(v){ltgt=v},tomato:function(){tomatoSplash()},rankOld:function(){showRankOld()},rank:function(){showRank()},rankPick:function(){showRank(true)},spawnSp:function(k){spawn(false,k)},lives:function(){return miss},big:function(){return bigK},lose:lose,addPts:function(n){addPoints(n,x,100)},bag:function(){spawn(true)},lvl:function(){return lvl},stars:function(){return stars},next:nextLevel,open:openBar,state:function(){return state},score:function(){return score},coins:function(){return coins},setTx:function(v){tx=v;dragging=false},pig:function(){return x},choose:choose};
 })();
