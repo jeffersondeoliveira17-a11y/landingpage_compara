@@ -1239,6 +1239,37 @@
           }
         }
       }
+      @media (min-width: 901px) {
+        /* texto pequeno do hero: coluna estreita para o porquinho não ficar por cima; "Em breve" abaixo do botão */
+        .hero-text p {
+          max-width: 275px !important;
+        }
+        .hero-text p br {
+          display: none;
+        }
+        .hero-text .cta-row {
+          flex-direction: column;
+          align-items: flex-start !important;
+          gap: 14px;
+        }
+        /* título continua por baixo do porquinho laranja (profundidade); texto pequeno e botão ficam por cima dos dois */
+        .hero-text {
+          z-index: auto !important;
+        }
+        .hero-text .hero-title {
+          z-index: 5;
+        }
+        .hero-text p,
+        .hero-text .cta-row {
+          position: relative;
+          z-index: 20;
+        }
+        /* recuo para o texto pequeno não ficar sobre a borda do porquinho azul */
+        .hero-text p,
+        .hero-text .cta-row {
+          margin-left: 30px !important;
+        }
+      }
       @media (max-width: 900px) {
         .hero-title {
           white-space: nowrap;
