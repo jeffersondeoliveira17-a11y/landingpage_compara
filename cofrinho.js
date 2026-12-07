@@ -487,6 +487,7 @@ function spawn(bag,sp){
 }
 
 // ===== Modo voo: coração dourado com asas -> porquinho voa sobre nuvens coletando moedas =====
+(function(){var gs=document.createElement('style');gs.textContent='#cfgrama{position:absolute;left:0;right:0;bottom:-60px;height:86px;background:url(img/grama.png?v=2) top left/100% auto no-repeat;pointer-events:none;z-index:1}';document.head.appendChild(gs);var g=document.createElement('div');g.id='cfgrama';bar.insertBefore(g,bar.firstChild)})();
 var skyEl=null,fly=0,flyT=0,lift=0,ltgt=0,fcoins=[],rowAcc=0,endT=0,fq=[],fblk=0,wfT=0,wfI=-1,wR=null,wL=null,flEl=null,flAn=null,FSP=88,FG=30,FCOLS=11,LMIN=64,WS=46;
 var WSRC=['img/asa-1.svg?v=1','img/asa-2.svg?v=1','img/asa-3.svg?v=1','img/asa-4.svg?v=1'],CLD=[['img/nuvem-1.svg?v=1',24,8],['img/nuvem-2.svg?v=1',15,6],['img/nuvem-3.svg?v=1',26,7],['img/nuvem-4.svg?v=1',18,6]];
 function LMAX(){var H=bar.clientHeight||318;return H-20-PH*SCALE_OPEN-58}
