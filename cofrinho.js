@@ -66,6 +66,12 @@ var SPA={s:[195,155,95],c:[-65,-115,15],r:[-25,25,85]};
 function starsRow(n,small,anim){var r=el('div','cfsr'+(small?' sm':'')),ord=[0,1,2],pos=['s','c','r'];for(var k=0;k<3;k++){var i=ord[k],on=i<n,w=el('span','cfst '+pos[k]+(on&&anim?' pop':''));if(on&&anim)w.style.animationDelay=(.3+i*.28)+'s';var im=document.createElement('img');im.alt='';im.draggable=false;im.src=A[on?'estrela':'estrela-off'].src;w.appendChild(im);if(on){SPA[pos[k]].forEach(function(g){w.appendChild(sparkle(g))})}r.appendChild(w)}return r}
 function scoreRow(v){if(v==null)v=score;var r=el('div','cfsbar'),n=el('div','in'),rw=el('div','cfrow'),cn=el('div','cfci'),nm=pxText(v,3,'#FFF0EA');cn.style.backgroundImage='url('+A.moedas.src+')';cn.style.flex='0 0 25px';nm.className='cfnum';var lb=pxText('SCORE',2,'#FFFFFF');lb.style.margin='0 auto';n.appendChild(lb);rw.appendChild(cn);rw.appendChild(nm);n.appendChild(rw);r.appendChild(n);return r}
 function btn(txt,a,sec){var b=el('button','cfb'+(sec?' s':'')),n=el('span','in');b.type='button';b.setAttribute('data-a',a);n.appendChild(pxText(txt,2,'#FFF0EA'));b.appendChild(n);return b}
+var SBU='https://ckhaolaprrtvwoadnnty.supabase.co/rest/v1/rpc/',SBK='sb_publishable_IKeSK1S2R-oF-5NqMvHvgQ_FwX69N1A',nmT=0;
+function jogId(){var id='';try{id=localStorage.getItem('cf_id')||'';if(!/^[0-9a-f-]{36}$/.test(id)){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});localStorage.setItem('cf_id',id)}}catch(_){}return id}
+function rpc(fn,body,ok){try{fetch(SBU+fn,{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).then(function(r){if(r.ok&&ok)ok()}).catch(function(){})}catch(_){}}
+function enviarPartida(pts,imp,ok){var id=jogId(),nm='';if(!id||pts<0)return;try{nm=(localStorage.getItem('cf_name')||'').slice(0,3)}catch(_){}rpc('registrar_partida',{p_jogador:id,p_nome:nm,p_pontos:Math.min(5000,Math.round(pts)),p_nivel:lvl,p_skin:pv.getAttribute('data-skin')==='laranja'?'laranja':'azul',p_importado:!!imp},ok)}
+function enviarNome(v){clearTimeout(nmT);nmT=setTimeout(function(){var id=jogId();if(id)rpc('definir_nome_jogo',{p_jogador:id,p_nome:v})},900)}
+(function(){var sy='';try{sy=localStorage.getItem('cf_sync')||''}catch(_){}if(!sy&&best>0)setTimeout(function(){enviarPartida(best,true,function(){try{localStorage.setItem('cf_sync','1')}catch(_){}})},2500)})();
 function saveBest(){var prev=best,nr=score>best&&prev>0;if(score>best){best=score;try{localStorage.setItem('cf_best',best)}catch(_){}}return nr}
 
 var CHC={O:'#2B1208',W:'#E8902A',w:'#FFB84A',b:'#C46A14',d:'#A0540E',G:'#FFD83A',g:'#FFF3A6',K:'#2B1208',r:'#8E1E1E'};
@@ -310,7 +316,7 @@ function showRank(fromPick){hsFromPick=fromPick===true;state='over';hidePig(true
   var inp=null;
   if(mine){var nc=nameCv(mine.r.n);rcol.appendChild(nc);mine.cv=nc;
     inp=document.createElement('input');inp.type='text';inp.maxLength=3;inp.autocapitalize='characters';inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');inp.value=mine.r.n;inp.style.cssText='position:absolute;left:'+(mine.bx)+'px;top:'+(mine.by)+'px;width:'+BW+'px;height:'+BH+'px;opacity:0;font-size:16px;border:0;padding:0;z-index:3';rcol.appendChild(inp);
-    inp.addEventListener('input',function(){var v=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);inp.value=v;try{localStorage.setItem('cf_name',v)}catch(_){}var n2=nameCv(v);rcol.replaceChild(n2,mine.cv);mine.cv=n2});
+    inp.addEventListener('input',function(){var v=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);inp.value=v;try{localStorage.setItem('cf_name',v)}catch(_){}enviarNome(v);var n2=nameCv(v);rcol.replaceChild(n2,mine.cv);mine.cv=n2});
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')inp.blur()});inp.addEventListener('pointerdown',function(e){e.stopPropagation()});inp.addEventListener('click',function(e){e.stopPropagation()})}
   /* porquinhos pulando um por cima do outro */
   var LW=Math.max(390,rankEl.clientWidth||390),LH=100,GY=90,lane=document.createElement('canvas');lane.width=LW*3;lane.height=LH*3;lane.style.cssText='position:absolute;left:0;top:'+(PY+PH-19-40)+'px;width:'+LW+'px;height:'+LH+'px;pointer-events:none';rankEl.insertBefore(lane,rcol);
@@ -400,11 +406,11 @@ function addPoints(n,px,py){score+=n;lvScore+=n;setScore(score);squash=1;popup(p
   sc.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:200,easing:'ease-out'});
   while(stars<3&&lvScore>=need(stars)){stars++}
   if(stars>=3)pendingLevel=true}
-function showLevelUp(){tip.classList.remove('on');state='levelup';dragging=false;var nr=saveBest();fadeCoins();bar.classList.add('ended');hidePig(true);
+function showLevelUp(){tip.classList.remove('on');state='levelup';dragging=false;var nr=saveBest();enviarPartida(score,false);fadeCoins();bar.classList.add('ended');hidePig(true);
   titleSeq('LEVEL UP',1800,function(){if(state!=='levelup')return;hsShow(nr,function(){if(state!=='levelup')return;fillPanel(lvlEl,{t:'LEVEL UP',ts:3,tc:'#F6B003',n:3,small:false,anim:true,chest:true,nr:nr,b:[]});lvlEl.classList.add('on')})})}
 function nextLevel(){bigT=0;bigK=1;lvl++;lvScore=0;stars=0;miss=0;lives.forEach(function(l){l.classList.remove('off')});coins.forEach(function(c){c.el.remove()});coins=[];spawnIn=1.2;
   titHide();lvlEl.classList.remove('on');over.classList.remove('on');bar.classList.remove('ended');hidePig(false);squash=1;hudLevel();hudStars(false);state='play';toast('NIVEL '+lvl)}
-function gameOver(){tip.classList.remove('on');state='over';dragging=false;var nr=saveBest();fadeCoins();bar.classList.add('ended');hidePig(true);
+function gameOver(){tip.classList.remove('on');state='over';dragging=false;var nr=saveBest();enviarPartida(score,false);fadeCoins();bar.classList.add('ended');hidePig(true);
   hsShow(nr,function(){if(state!=='over')return;
   if(ranked){titleSeq('GAME OVER',2200,function(){if(state!=='over')return;showRank()});return}
   titleSeq('GAME OVER',0,null,{over:true,score:score})})}
