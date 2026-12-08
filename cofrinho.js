@@ -1375,7 +1375,7 @@
     gt.src = "img/gato.svg?v=5";
     gt.style.cssText =
       "position:absolute;left:" +
-      Math.round(Math.max(lf + 56 * k + 3, 47)) +
+      Math.round(Math.max(lf + 56 * k + 10, 54)) +
       "px;top:" +
       Math.round(Hb + 2 - Hs + (321 - 62.7) * k) +
       "px;width:" +
