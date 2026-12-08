@@ -1372,16 +1372,16 @@
     var gt = new Image();
     gt.alt = "";
     gt.draggable = false;
-    gt.src = "img/gato.svg?v=2";
+    gt.src = "img/gato.svg?v=3";
     gt.style.cssText =
       "position:absolute;left:" +
       Math.round(Math.max(lf + 56 * k + 3, 47)) +
       "px;top:" +
-      Math.round(Hb + 2 - Hs + (321 - 56.1) * k) +
+      Math.round(Hb + 2 - Hs + (321 - 62.7) * k) +
       "px;width:" +
-      Math.round(62.9 * k) +
+      Math.round(70.3 * k) +
       "px;height:" +
-      Math.round(56.1 * k) +
+      Math.round(62.7 * k) +
       "px;pointer-events:none";
     ct.appendChild(gt);
     var cell = (37.5 * k) / 13.2,
@@ -1661,7 +1661,7 @@
     var x = INT.x,
       blink = Math.floor(t * 2.4) % 2 === 0,
       cs = INT.coin,
-      YT = 286;
+      YT = 309;
     if (INT.ph === 1 && t > 3.6) {
       var tx = pxText("INSERT COIN", 1.6, "#ffd54a"),
         w = tx.width,
