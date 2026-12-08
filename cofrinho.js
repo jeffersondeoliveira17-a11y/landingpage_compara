@@ -2530,14 +2530,14 @@
     }
     /* porquinhos pulando um por cima do outro */
     var LW = Math.max(390, rankEl.clientWidth || 390),
-      LH = 100,
-      GY = 90,
+      LH = 110,
+      GY = 100,
       lane = document.createElement("canvas");
     lane.width = LW * 3;
     lane.height = LH * 3;
     lane.style.cssText =
       "position:absolute;left:0;top:" +
-      (PY + PH - 19 - 28) +
+      (PY + PH - 19 - 28 + 10) +
       "px;width:" +
       LW +
       "px;height:" +
@@ -2545,8 +2545,8 @@
       "px;pointer-events:none";
     rankEl.insertBefore(lane, rcol);
     var lx = lane.getContext("2d"),
-      PA = pigIcon("azul", 36),
-      PO = pigIcon("laranja", 36),
+      PA = pigIcon("azul", 44),
+      PO = pigIcon("laranja", 44),
       T0 = performance.now(),
       G = 54,
       JD = 0.7,
