@@ -558,7 +558,7 @@
     } catch (_) {}
     return id;
   }
-  function rpc(fn, body, ok) {
+  function rpc(fn, body, ok, onjson) {
     try {
       fetch(SBU + fn, {
         method: "POST",
@@ -572,11 +572,13 @@
       })
         .then(function (r) {
           if (r.ok && ok) ok();
+          if (r.ok && onjson)
+            r.json().then(onjson).catch(function () {});
         })
         .catch(function () {});
     } catch (_) {}
   }
-  function enviarPartida(pts, imp, ok) {
+  function enviarPartida(pts, imp, ok, onpos) {
     var id = jogId(),
       nm = "";
     if (!id || pts < 0) return;
@@ -594,6 +596,7 @@
         p_importado: !!imp,
       },
       ok,
+      onpos,
     );
   }
   function enviarNome(v) {
@@ -2927,6 +2930,124 @@
     titTok++;
     titEl.classList.remove("on");
   }
+  /* TELA DO NOME: bateu o top 10 -> escolhe 3 letras com as setas (estilo arcade) */
+  function pedirNome(pos, done) {
+    var k = ++titTok,
+      L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+      n0 = "";
+    try {
+      n0 = (localStorage.getItem("cf_name") || "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 3);
+    } catch (_) {}
+    while (n0.length < 3) n0 += "A";
+    var ix = n0.split("").map(function (c) {
+        return Math.max(0, L.indexOf(c));
+      }),
+      cols = [],
+      fim = false;
+    titEl.innerHTML = "";
+    function ab(e, x, y) {
+      e.style.cssText += ";position:absolute;left:" + x + "px;top:" + y + "px;transform:translate(-50%,-50%);margin:0";
+      titEl.appendChild(e);
+      return e;
+    }
+    function seta(up) {
+      var rows = ["...#...", "..###..", ".#####.", "#######"],
+        S = 5,
+        cv = document.createElement("canvas");
+      cv.width = 7 * S;
+      cv.height = 4 * S;
+      var c = cv.getContext("2d");
+      c.fillStyle = "#FFE600";
+      for (var r = 0; r < 4; r++)
+        for (var q = 0; q < 7; q++)
+          if (rows[up ? r : 3 - r].charAt(q) === "#") c.fillRect(q * S, r * S, S, S);
+      cv.style.cssText = "display:block;image-rendering:pixelated;width:" + 7 * S + "px;height:" + 4 * S + "px";
+      return cv;
+    }
+    function tapa(e) {
+      e.addEventListener("pointerdown", function (ev) {
+        ev.stopPropagation();
+      });
+    }
+    ab(pxArc("NOVO RECORDE!", 2, "#FFE600"), 195, 46).style.filter = "drop-shadow(0 0 5px rgba(255,225,0,.5))";
+    ab(pxArc("VOCE ENTROU NO TOP 10", 2, "#FFFFFF"), 195, 80).style.opacity = ".9";
+    ab(pxArc("POSICAO " + pos, 2, "#FFE600"), 195, 110);
+    ab(pxArc("ESCREVA SEU NOME", 2, "#8FA3C8"), 195, 144);
+    [0, 1, 2].forEach(function (i) {
+      var x = 195 + (i - 1) * 64,
+        cell = document.createElement("div");
+      function pinta() {
+        var nv = pxArc(L.charAt(ix[i]), 6, "#FFFFFF");
+        nv.style.filter = "drop-shadow(0 0 6px rgba(255,255,255,.35))";
+        if (cell.firstChild) cell.replaceChild(nv, cell.firstChild);
+        else cell.appendChild(nv);
+      }
+      function botao(up, y) {
+        var b = document.createElement("div");
+        b.style.cssText = "width:60px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation";
+        b.appendChild(seta(up));
+        tapa(b);
+        b.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          ix[i] = (ix[i] + (up ? 1 : L.length - 1)) % L.length;
+          pinta();
+        });
+        ab(b, x, y);
+      }
+      botao(true, 188);
+      cell.style.cssText = "width:50px;height:60px;display:flex;align-items:center;justify-content:center";
+      pinta();
+      ab(cell, x, 238);
+      botao(false, 288);
+      cols.push(cell);
+    });
+    var ok = document.createElement("div");
+    ok.style.cssText = "padding:8px 22px;cursor:pointer;touch-action:manipulation";
+    var okt = pxArc("OK", 4, "#FFE600");
+    okt.className = "cfbl";
+    ok.appendChild(okt);
+    tapa(ok);
+    ab(ok, 195, 334);
+    var pul = document.createElement("div");
+    pul.style.cssText = "padding:6px 14px;cursor:pointer;touch-action:manipulation";
+    pul.appendChild(pxArc("PULAR", 2, "#8FA3C8"));
+    tapa(pul);
+    ab(pul, 195, 368);
+    function sair(salva) {
+      if (fim || k !== titTok) return;
+      fim = true;
+      if (salva) {
+        var v = ix
+          .map(function (j) {
+            return L.charAt(j);
+          })
+          .join("");
+        try {
+          localStorage.setItem("cf_name", v);
+        } catch (_) {}
+        var id = jogId();
+        if (id) rpc("definir_nome_jogo", { p_jogador: id, p_nome: v });
+      }
+      titEl.classList.remove("on");
+      setTimeout(function () {
+        if (k !== titTok) return;
+        done();
+      }, 320);
+    }
+    ok.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      sair(true);
+    });
+    pul.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      sair(false);
+    });
+    leafClip(titEl);
+    titEl.classList.add("on");
+  }
   function hsShow(nr, done) {
     if (!nr) {
       done();
@@ -3204,21 +3325,42 @@
     tip.classList.remove("on");
     state = "over";
     dragging = false;
-    var nr = saveBest();
-    enviarPartida(score, false);
+    var nr = saveBest(),
+      posQ = 0,
+      posOk = false;
+    enviarPartida(score, false, null, function (p) {
+      posQ = +p || 0;
+      posOk = true;
+    });
     fadeCoins();
     bar.classList.add("ended");
     hidePig(true);
+    /* entrou no top 10 do ranking de todo mundo? pede o nome (qualquer partida, com ou sem ficha) */
+    function pedeNomeSeTop10(next) {
+      var t0 = Date.now();
+      (function espera() {
+        if (state !== "over") return;
+        if (!posOk && Date.now() - t0 < 2500) {
+          setTimeout(espera, 120);
+          return;
+        }
+        if (posOk && posQ >= 1 && posQ <= 10 && score > 0 && score >= best) pedirNome(posQ, next);
+        else next();
+      })();
+    }
     hsShow(nr, function () {
       if (state !== "over") return;
-      if (ranked) {
-        titleSeq("GAME OVER", 2200, function () {
-          if (state !== "over") return;
-          showRank();
-        });
-        return;
-      }
-      titleSeq("GAME OVER", 0, null, { over: true, score: score });
+      pedeNomeSeTop10(function () {
+        if (state !== "over") return;
+        if (ranked) {
+          titleSeq("GAME OVER", 2200, function () {
+            if (state !== "over") return;
+            showRank();
+          });
+          return;
+        }
+        titleSeq("GAME OVER", 0, null, { over: true, score: score });
+      });
     });
   }
   var CLICKS = 7,
@@ -3815,8 +3957,8 @@
       w = 29;
       h = 36;
     } else if (sp === "bigorna") {
-      w = 46;
-      h = 26;
+      w = 71;
+      h = 41;
     }
     el2.className = "cfcoin" + (bag ? " cfbag" : "");
     el2.style.backgroundImage =
