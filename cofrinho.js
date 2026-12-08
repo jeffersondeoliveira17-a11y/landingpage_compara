@@ -1360,7 +1360,7 @@
     var im = new Image();
     im.alt = "";
     im.draggable = false;
-    im.src = "img/cidade-noite.svg?v=8";
+    im.src = "img/cidade-noite.svg?v=9";
     var lf = Math.round(Math.min(0, Math.max(W - 736 * k, W / 2 - 322 * k)));
     im.style.cssText =
       "position:absolute;bottom:0;left:" +
@@ -1368,7 +1368,9 @@
       "px;width:" +
       Math.round(736 * k) +
       "px;height:auto;display:block;image-rendering:pixelated;pointer-events:none";
-    /* estrela cadente em SVG próprio (leve), atrás dos prédios */
+    
+    ct.appendChild(im);
+    /* estrela cadente em SVG próprio (leve), na frente do céu da cidade (os retângulos escuros do SVG cortavam o rastro) */
     var sti = new Image();
     sti.alt = "";
     sti.draggable = false;
@@ -1384,7 +1386,6 @@
       Math.round(150 * k) +
       "px";
     ct.appendChild(sti);
-    ct.appendChild(im);
     /* gato na muretinha, só silhueta, olhando a cidade (rabo balança) */
     var gt = new Image();
     gt.alt = "";
@@ -1501,7 +1502,7 @@
   }
   setTimeout(function () {
     var p = new Image();
-    p.src = "img/cidade-noite.svg?v=8";
+    p.src = "img/cidade-noite.svg?v=9";
     var p2 = new Image();
     p2.src = "img/lua-noite.svg";
     ["2", "1", "3", "4"].forEach(function (n) {
