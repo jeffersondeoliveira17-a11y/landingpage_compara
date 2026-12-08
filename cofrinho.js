@@ -1268,7 +1268,8 @@
     if (!document.getElementById("cf-cityc")) {
       var sc = document.createElement("style");
       sc.id = "cf-cityc";
-      sc.textContent = "@keyframes cfcs{0%,100%{opacity:.25}50%{opacity:1}}";
+      sc.textContent =
+        "@keyframes cfcs{0%,100%{opacity:.25}50%{opacity:1}}@keyframes cfnv{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}@media (prefers-reduced-motion:reduce){.cfnv{animation:none!important}}";
       document.head.appendChild(sc);
     }
     if (!cy) {
@@ -1359,7 +1360,7 @@
     var im = new Image();
     im.alt = "";
     im.draggable = false;
-    im.src = "img/cidade-noite.svg?v=5";
+    im.src = "img/cidade-noite.svg?v=6";
     var lf = Math.round(Math.min(0, Math.max(W - 736 * k, W / 2 - 322 * k)));
     im.style.cssText =
       "position:absolute;bottom:0;left:" +
@@ -1384,10 +1385,16 @@
       Math.round(62.7 * k) +
       "px;pointer-events:none";
     ct.appendChild(gt);
+    /* lua: mesma posição relativa no celular e no navegador, sempre com o brilho inteiro na tela.
+       V0 = topo da área visível (em coordenadas do ct); hzn = linha do horizonte */
     var cell = (37.5 * k) / 13.2,
-      mw = Math.round(70 * cell),
-      mx = lf + 0.158 * 736 * k + 7,
-      my = Hb + 2 - Hs + 0.206 * Hs - 11,
+      iT = Hb + 2 - Hs,
+      V0 = Hb - 398,
+      hzn = iT + 0.47 * Hs,
+      skyV = hzn - V0,
+      mw = Math.round(Math.min(70 * cell, (skyV - 14) / 0.68)),
+      mx = Math.round(Math.max(mw / 2 + 4, Math.min(W - mw / 2 - 4, lf + 0.344 * 736 * k))),
+      my = Math.round(Math.max(V0 + 4 + mw / 2, iT + 0.13 * Hs)),
       hz = Math.round(Hb + 2 - Hs + Hs * 0.46),
       mc = document.createElement("div");
     mc.style.cssText =
@@ -1408,15 +1415,49 @@
       "px;top:" +
       Math.round(my - mw / 2) +
       "px;image-rendering:pixelated;pointer-events:none";
-    /* brilho da lua some suavemente antes da borda de cima, sem corte seco */
-    var mtop = Math.round(my - mw / 2),
-      fz = Math.max(0, -mtop),
-      mg = "linear-gradient(to bottom,transparent " + fz + "px,#000 " + (fz + 34) + "px)";
-    if (fz > 0) {
-      ml.style.webkitMaskImage = mg;
-      ml.style.maskImage = mg;
-    }
     mc.appendChild(ml);
+    /* nuvens soltas, na frente da lua, andando devagar para a direita (dão a volta na tela).
+       [arquivo, largura, altura (unidades da cidade), x inicial, y, velocidade px/s] */
+    var cs = (736 * k) / 1472,
+      bw = 310 * cs,
+      CN = [
+        ["img/nuvem-noite-2.png", 310, 66.5, mx - bw * 0.9, my + mw * 0.02 - 33 * cs, 10],
+        ["img/nuvem-noite-1.png", 96, 37, W * 0.6, V0 + skyV * 0.1, 5],
+        ["img/nuvem-noite-4.png", 219, 80, W * 0.66, V0 + skyV * 0.42, 6],
+        ["img/nuvem-noite-3.png", 188, 52, W * 0.04, V0 + skyV * 0.66, 4],
+      ];
+    CN.forEach(function (c) {
+      var cw = Math.round(c[1] * cs),
+        ch = Math.round(c[2] * cs),
+        x0 = Math.round(c[3]),
+        y0 = Math.round(Math.min(c[4], hz - ch - 4)),
+        dur = (W + cw) / c[5],
+        dl = -((x0 + cw) / c[5]),
+        nv = new Image();
+      nv.alt = "";
+      nv.draggable = false;
+      nv.src = c[0];
+      nv.className = "cfnv";
+      nv.style.cssText =
+        "position:absolute;left:0;top:" +
+        y0 +
+        "px;width:" +
+        cw +
+        "px;height:" +
+        ch +
+        "px;image-rendering:pixelated;pointer-events:none;will-change:transform;--a:" +
+        -cw +
+        "px;--b:" +
+        W +
+        "px;transform:translateX(" +
+        x0 +
+        "px);animation:cfnv " +
+        dur.toFixed(1) +
+        "s linear " +
+        dl.toFixed(1) +
+        "s infinite";
+      mc.appendChild(nv);
+    });
     ct.appendChild(mc);
     INT.cityOn = true;
     INT.cT1 = setTimeout(cityPan, 5000);
@@ -1444,9 +1485,12 @@
   }
   setTimeout(function () {
     var p = new Image();
-    p.src = "img/cidade-noite.svg?v=5";
+    p.src = "img/cidade-noite.svg?v=6";
     var p2 = new Image();
     p2.src = "img/lua-noite.svg";
+    ["2", "1", "3", "4"].forEach(function (n) {
+      new Image().src = "img/nuvem-noite-" + n + ".png";
+    });
   }, 2500);
   function introSize() {
     if (!INT.cv) return;
