@@ -1370,8 +1370,8 @@
     ct.appendChild(im);
     var cell = (37.5 * k) / 13.2,
       mw = Math.round(70 * cell),
-      mx = lf + 0.158 * 736 * k + 88 * k,
-      my = Hb + 2 - Hs + 0.206 * Hs - 82 * k,
+      mx = lf + 0.158 * 736 * k + 7,
+      my = Hb + 2 - Hs + 0.206 * Hs - 6,
       hz = Math.round(Hb + 2 - Hs + Hs * 0.46),
       mc = document.createElement("div");
     mc.style.cssText =
