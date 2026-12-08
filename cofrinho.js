@@ -1386,7 +1386,7 @@
     ct.appendChild(gt);
     var cell = (37.5 * k) / 13.2,
       mw = Math.round(70 * cell),
-      mx = lf + 0.158 * 736 * k + 7,
+      mx = lf + 0.158 * 736 * k + 27,
       my = Hb + 2 - Hs + 0.206 * Hs - 11,
       hz = Math.round(Hb + 2 - Hs + Hs * 0.46),
       mc = document.createElement("div");
@@ -3225,6 +3225,10 @@
   }
   function showPick() {
     state = "pick";
+    /* volta ao fundo creme: sem isso o ceu do nivel 4+ (rosa) e as folhas ficavam atras da tela de escolha */
+    bgTo(1, true);
+    endFlyNow();
+    clearLeaves();
     pickHead();
     lvlEl.classList.remove("on");
     hidePig(true);
