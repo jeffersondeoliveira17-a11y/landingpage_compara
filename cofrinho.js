@@ -429,7 +429,8 @@
       "data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2264%22%20height=%2264%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%233B0F73%22%20d=%22M2%200h12v1h1v1h1v12h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z%22/%3E%3Cpath%20fill=%22%238A3FE0%22%20d=%22M2%201h12v1h1v12h-1v1H2v-1H1V2h1z%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M3%205h7V3h1v1h1v1h1v1h-1v1h-1v1h-1V7H3zM13%2010H6v-2h-1v1H4v1H3v1h1v1h1v1h1v-2h7z%22/%3E%3C/svg%3E",
     INVDUR = 6,
     /* cereja dourada (rara): ao pegar, vem uma fileira reta de 15 moedas */
-    CER = "img/cereja-dourada.svg?v=1",
+    CER = "img/cereja-dourada.svg?v=2",
+    BIG_ANV = "img/bigorna.svg?v=1",
     CERN = 15,
     invT = 0,
     MACA =
@@ -3709,8 +3710,11 @@
       w = 30;
       h = 30;
     } else if (sp === "cereja") {
-      w = 27;
+      w = 29;
       h = 36;
+    } else if (sp === "bigorna") {
+      w = 46;
+      h = 26;
     }
     el2.className = "cfcoin" + (bag ? " cfbag" : "");
     el2.style.backgroundImage =
@@ -3725,6 +3729,8 @@
               ? "img/coracao-asas.svg?v=1"
               : sp === "inverter"
                 ? INV
+                : sp === "bigorna"
+                  ? BIG_ANV
                 : sp === "cereja"
                   ? CER
                 : sp === "estrela"
@@ -3759,7 +3765,7 @@
   (function () {
     var gs = document.createElement("style");
     gs.textContent =
-      "#cfgrama{position:absolute;left:0;right:0;bottom:-63px;height:86px;background:url(img/grama.png?v=2) top left/100% auto no-repeat;pointer-events:none;z-index:3}#cfgrama{opacity:0;transition:opacity .4s}#cfbar.gplay #cfgrama{opacity:1}#cfbar:not(.open) #cfgrama,#cfbar.fly #cfgrama{display:none}#cfbar #cfpig{z-index:2}#cfbar #cfsh{z-index:1}";
+      "#cfgrama{position:absolute;left:0;right:0;bottom:-63px;height:86px;background:url(img/grama.png?v=2) top left/100% auto no-repeat;pointer-events:none;z-index:3}#cfgrama{opacity:0;transition:opacity .4s}#cfbar.gplay #cfgrama{opacity:1}#cfbar:not(.open) #cfgrama,#cfbar.fly #cfgrama{display:none}#cfbar #cfpig{z-index:2}#cfbar #cfsh{z-index:1;display:none!important}";
     document.head.appendChild(gs);
     var g = document.createElement("div");
     g.id = "cfgrama";
@@ -4286,7 +4292,22 @@
     for (var n = 0; n < CERN; n++) spawn(false, null, fx, -24 - n * 40);
     spawnIn = Math.max(spawnIn, 3.5);
   }
+  /* bigorna: acertou o porquinho = game over, não importa quantas vidas restam */
+  function anvilHit(px, py) {
+    popup(px - 20, py, "BIGORNA!");
+    while (miss < 3) {
+      var l = lives[miss];
+      if (l) l.classList.add("off");
+      miss++;
+    }
+    hudStars(true);
+    gameOver();
+  }
   function special(k, px, py) {
+    if (k === "bigorna") {
+      anvilHit(px, py);
+      return;
+    }
     if (k === "tomate") {
       tomatoSplash();
       return;
@@ -4402,6 +4423,7 @@
             else if (rr < 0.26 && lvScore >= 8) spk = "coracao";
             else if (rr < 0.33 && lvl >= 2 && invT <= 0) spk = "inverter";
             else if (rr < 0.36 && lvScore >= 10) spk = "cereja";
+            else if (rr < 0.43 && lvl >= 2 && lvScore >= 8) spk = "bigorna";
           }
           if (spk) specCd = 14 + Math.random() * 8;
         }
@@ -4460,8 +4482,10 @@
           c.caught = true;
           c.ct = 0;
           c.el.style.zIndex = 1;
-          if (c.sp) special(c.sp, x + pw / 2 - 14, top - 4);
-          else addPoints(c.bag ? 10 : 1, x + pw / 2 - (c.bag ? 14 : 8), top - 4);
+          if (c.sp) {
+            special(c.sp, x + pw / 2 - 14, top - 4);
+            if (state === "over") break;
+          } else addPoints(c.bag ? 10 : 1, x + pw / 2 - (c.bag ? 14 : 8), top - 4);
         } else if (c.y > by + 6) {
           c.el.remove();
           coins.splice(i, 1);
