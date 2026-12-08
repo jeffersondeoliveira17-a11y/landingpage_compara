@@ -1359,7 +1359,7 @@
     var im = new Image();
     im.alt = "";
     im.draggable = false;
-    im.src = "img/cidade-noite.svg?v=4";
+    im.src = "img/cidade-noite.svg?v=5";
     var lf = Math.round(Math.min(0, Math.max(W - 736 * k, W / 2 - 322 * k)));
     im.style.cssText =
       "position:absolute;bottom:0;left:" +
@@ -1368,10 +1368,26 @@
       Math.round(736 * k) +
       "px;height:auto;display:block;image-rendering:pixelated;pointer-events:none";
     ct.appendChild(im);
+    /* gato na muretinha, só silhueta, olhando a cidade (rabo balança) */
+    var gt = new Image();
+    gt.alt = "";
+    gt.draggable = false;
+    gt.src = "img/gato.svg?v=1";
+    gt.style.cssText =
+      "position:absolute;left:" +
+      Math.round(Math.max(lf + 56 * k, 44)) +
+      "px;top:" +
+      Math.round(Hb + 2 - Hs + (321 - 54.4) * k) +
+      "px;width:" +
+      Math.round(62.9 * k) +
+      "px;height:" +
+      Math.round(54.4 * k) +
+      "px;pointer-events:none";
+    ct.appendChild(gt);
     var cell = (37.5 * k) / 13.2,
       mw = Math.round(70 * cell),
       mx = lf + 0.158 * 736 * k + 7,
-      my = Hb + 2 - Hs + 0.206 * Hs - 6,
+      my = Hb + 2 - Hs + 0.206 * Hs - 11,
       hz = Math.round(Hb + 2 - Hs + Hs * 0.46),
       mc = document.createElement("div");
     mc.style.cssText =
@@ -1420,7 +1436,7 @@
   }
   setTimeout(function () {
     var p = new Image();
-    p.src = "img/cidade-noite.svg?v=4";
+    p.src = "img/cidade-noite.svg?v=5";
     var p2 = new Image();
     p2.src = "img/lua-noite.svg";
   }, 2500);
