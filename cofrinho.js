@@ -1358,7 +1358,7 @@
     var im = new Image();
     im.alt = "";
     im.draggable = false;
-    im.src = "img/cidade-noite.svg?v=2";
+    im.src = "img/cidade-noite.svg?v=4";
     var lf = Math.round(Math.min(0, Math.max(W - 736 * k, W / 2 - 322 * k)));
     im.style.cssText =
       "position:absolute;bottom:0;left:" +
@@ -1369,8 +1369,8 @@
     ct.appendChild(im);
     var cell = (37.5 * k) / 13.2,
       mw = Math.round(70 * cell),
-      mx = lf + 0.158 * 736 * k,
-      my = Hb + 2 - Hs + 0.206 * Hs,
+      mx = lf + 0.158 * 736 * k + 88 * k,
+      my = Hb + 2 - Hs + 0.206 * Hs - 82 * k,
       hz = Math.round(Hb + 2 - Hs + Hs * 0.46),
       mc = document.createElement("div");
     mc.style.cssText =
@@ -1419,7 +1419,7 @@
   }
   setTimeout(function () {
     var p = new Image();
-    p.src = "img/cidade-noite.svg?v=2";
+    p.src = "img/cidade-noite.svg?v=4";
     var p2 = new Image();
     p2.src = "img/lua-noite.svg";
   }, 2500);
