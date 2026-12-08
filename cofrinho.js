@@ -1358,7 +1358,7 @@
     var im = new Image();
     im.alt = "";
     im.draggable = false;
-    im.src = "img/cidade-noite.svg";
+    im.src = "img/cidade-noite.svg?v=2";
     var lf = Math.round(Math.min(0, Math.max(W - 736 * k, W / 2 - 322 * k)));
     im.style.cssText =
       "position:absolute;bottom:0;left:" +
@@ -1419,7 +1419,7 @@
   }
   setTimeout(function () {
     var p = new Image();
-    p.src = "img/cidade-noite.svg";
+    p.src = "img/cidade-noite.svg?v=2";
     var p2 = new Image();
     p2.src = "img/lua-noite.svg";
   }, 2500);
@@ -2201,7 +2201,7 @@
         g = tcache[k] || (tcache[k] = pxArc(t, U, col));
       c.drawImage(g, Math.round(xCss * D), Math.round((yCss - OFY) * D - 8));
     } /* glifo ocupa linhas 2..8 */
-    var COLX = { pig: 6, rank: 38, score: 96, name: 196 };
+    var COLX = { pig: -22, rank: 27, score: 96, name: 196 };
     var hy = PY + 17;
     txt("RANK", PX + BX + COLX.rank, hy, "#FF5FA8");
     txt("SCORE", PX + BX + COLX.score, hy, "#FF5FA8");
@@ -2343,7 +2343,7 @@
       var g = pxArc(t, u, col);
       g.style.cssText +=
         ";position:absolute;top:" +
-        fy +
+        (fy + 79) +
         "px;" +
         css +
         ";width:" +
@@ -2354,8 +2354,8 @@
       rcol.appendChild(g);
       return g;
     }
-    var fA = foot("COMPARA", "left:52px", "#FFFFFF", D),
-      fB = foot("CREDIT 0", "right:52px", "#FFFFFF", D),
+    var fA = foot("COMPARA", "left:50px", "#FFFFFF", D),
+      fB = foot("CREDIT 0", "right:50px", "#FFFFFF", D),
       MIDX = Math.round((52 + fA.width / D + 390 - 52 - fB.width / D) / 2);
     var hintTxt = hsFromPick ? "VOLTAR" : "NOVO RECORDE! ESCREVA SEU NOME",
       hint = pxArc(hintTxt, D, hsFromPick ? "#FFE600" : "#8FA3C8");
@@ -2363,7 +2363,7 @@
       ";position:absolute;left:" +
       (hsFromPick ? MIDX : 195) +
       "px;top:" +
-      (fy + 17) +
+      (fy + 40) +
       "px;transform:translateX(-50%);width:" +
       hint.width / D +
       "px;height:" +
@@ -2376,7 +2376,7 @@
         "position:absolute;left:" +
         MIDX +
         "px;top:" +
-        (fy + 7) +
+        (fy + 30) +
         "px;width:140px;height:34px;margin-left:-70px;cursor:pointer;z-index:4";
       bk.addEventListener("pointerdown", function (e) {
         e.stopPropagation();
@@ -2448,7 +2448,7 @@
     lane.height = LH * 3;
     lane.style.cssText =
       "position:absolute;left:0;top:" +
-      (PY + PH - 19 - 40) +
+      (PY + PH - 19 - 28) +
       "px;width:" +
       LW +
       "px;height:" +
@@ -2754,8 +2754,9 @@
   var titTok = 0;
   /* assinatura da abertura: (c) 2026 COMPARA */
   (function () {
-    var UY = 2,
+    var UY = 3,
       UC = 3,
+      GAPC = 4,
       PAD = 6,
       CP = [
         "..#####..",
@@ -2768,7 +2769,7 @@
         ".#.....#.",
         "..#####..",
       ];
-    function glyphs(c, t, x0, cw, ch, ex, y0) {
+    function glyphs(c, t, x0, cw, ch, ex, y0, gap) {
       var x = x0;
       for (var i = 0; i < t.length; i++) {
         var g = AF[t[i]];
@@ -2776,12 +2777,15 @@
           for (var r = 0; r < 7; r++)
             for (var k = 0; k < 7; k++)
               if (g[r][k] === "#") c.fillRect(x + k * cw, y0 + r * ch, cw + ex, ch);
-        x += 8 * cw;
+        x += 8 * cw + (gap || 0);
       }
       return x;
     }
-    var Ht = 7 * UC + 2,
-      Wt = 9 * UY + UY * 3 + 4 * 8 * UY + UY * 9 + 7 * 8 * 4,
+    var Ht = 9 * UY + 2,
+      Wt = 9 * UY + UY * 3 + 4 * 8 * UY + UY * 9 + 7 * (8 * 4 + GAPC),
+      WtO = 330 /* tamanho antigo: a escala não muda */,
+      OWo = WtO + PAD * 2,
+      OHo = 7 * UC + 2 + PAD * 2,
       T = document.createElement("canvas");
     T.width = Wt + PAD * 2;
     T.height = Ht + PAD * 2;
@@ -2794,7 +2798,7 @@
     var x = PAD + 9 * UY + UY * 3;
     x = glyphs(c, "2026", x, UY, UY, 0, Math.round(cy - 3.5 * UY));
     x += UY * 9;
-    glyphs(c, "COMPARA", x, 4, UC, 1, Math.round(cy - 3.5 * UC));
+    glyphs(c, "COMPARA", x, 4, UC, 1, Math.round(cy - 3.5 * UC), GAPC);
     var D = document.createElement("canvas");
     D.width = T.width;
     D.height = T.height;
@@ -2812,17 +2816,20 @@
     o.drawImage(D, 0, 3);
     o.drawImage(T, 0, 0);
     var tw0 = pxText("INSERT COIN", 1.6, "#ffd54a").width,
-      sc0 = tw0 / (Wt / 3),
+      sc0 = tw0 / (WtO / 3),
       tl = Math.round((390 - tw0) / 2),
-      W0 = (O.width / 3) * sc0,
+      W0 = (OWo / 3) * sc0,
       cen = tl - 2 * sc0 + W0 / 2,
       sc = (sc0 * (W0 - 6)) / W0,
+      TOP = 339 + 18 + (OHo / 2 / 3) * sc - (O.height / 2 / 3) * sc,
       W2 = (O.width / 3) * sc;
     O.id = "cfsign";
     O.style.cssText =
       "position:absolute;left:50%;margin-left:" +
       (cen - W2 / 2 - 195) +
-      "px;top:339px;width:" +
+      "px;top:" +
+      TOP +
+      "px;width:" +
       W2 +
       "px;height:" +
       (O.height / 3) * sc +
