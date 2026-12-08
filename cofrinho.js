@@ -1372,16 +1372,16 @@
     var gt = new Image();
     gt.alt = "";
     gt.draggable = false;
-    gt.src = "img/gato.svg?v=1";
+    gt.src = "img/gato.svg?v=2";
     gt.style.cssText =
       "position:absolute;left:" +
-      Math.round(Math.max(lf + 56 * k, 44)) +
+      Math.round(Math.max(lf + 56 * k + 3, 47)) +
       "px;top:" +
-      Math.round(Hb + 2 - Hs + (321 - 54.4) * k) +
+      Math.round(Hb + 2 - Hs + (321 - 56.1) * k) +
       "px;width:" +
       Math.round(62.9 * k) +
       "px;height:" +
-      Math.round(54.4 * k) +
+      Math.round(56.1 * k) +
       "px;pointer-events:none";
     ct.appendChild(gt);
     var cell = (37.5 * k) / 13.2,
