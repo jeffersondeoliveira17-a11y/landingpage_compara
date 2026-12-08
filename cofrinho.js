@@ -1372,7 +1372,7 @@
     var gt = new Image();
     gt.alt = "";
     gt.draggable = false;
-    gt.src = "img/gato.svg?v=4";
+    gt.src = "img/gato.svg?v=5";
     gt.style.cssText =
       "position:absolute;left:" +
       Math.round(Math.max(lf + 56 * k + 3, 47)) +
@@ -1408,6 +1408,14 @@
       "px;top:" +
       Math.round(my - mw / 2) +
       "px;image-rendering:pixelated;pointer-events:none";
+    /* brilho da lua some suavemente antes da borda de cima, sem corte seco */
+    var mtop = Math.round(my - mw / 2),
+      fz = Math.max(0, -mtop),
+      mg = "linear-gradient(to bottom,transparent " + fz + "px,#000 " + (fz + 34) + "px)";
+    if (fz > 0) {
+      ml.style.webkitMaskImage = mg;
+      ml.style.maskImage = mg;
+    }
     mc.appendChild(ml);
     ct.appendChild(mc);
     INT.cityOn = true;
