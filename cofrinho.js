@@ -3949,23 +3949,23 @@
       w = 34;
       h = 36;
     } else if (sp === "maca") {
-      w = 30;
-      h = 33;
+      w = 36;
+      h = 40;
     } else if (sp === "estrela") {
       w = 28;
       h = 28;
     } else if (sp === "tomate") {
-      w = 30;
-      h = 30;
+      w = 36;
+      h = 36;
     } else if (sp === "coracao") {
-      w = 50;
-      h = 28;
+      w = 56;
+      h = 31;
     } else if (sp === "inverter") {
       w = 30;
       h = 30;
     } else if (sp === "cereja") {
-      w = 29;
-      h = 36;
+      w = 35;
+      h = 43;
     } else if (sp === "bigorna") {
       w = 71;
       h = 41;
