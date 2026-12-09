@@ -1363,7 +1363,7 @@
     var im = new Image();
     im.alt = "";
     im.draggable = false;
-    im.src = "img/cidade-noite.svg?v=9";
+    im.src = "img/cidade-noite.svg?v=10";
     var lf = Math.round(Math.min(0, Math.max(W - 736 * k, W / 2 - 322 * k)));
     im.style.cssText =
       "position:absolute;bottom:0;left:" +
@@ -1463,22 +1463,6 @@
       mc.appendChild(nv);
     });
     ct.appendChild(mc);
-    /* estrela cadente em SVG próprio (leve), na frente do céu e da lua (adicionada depois dela) */
-    var sti = new Image();
-    sti.alt = "";
-    sti.draggable = false;
-    sti.src = "img/estrela-cadente.svg?v=4";
-    sti.style.cssText =
-      "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
-      Math.round(lf + 125 * k) +
-      "px;top:" +
-      Math.round(Hb + 2 - Hs) +
-      "px;width:" +
-      Math.round(555 * k) +
-      "px;height:" +
-      Math.round(200 * k) +
-      "px";
-    ct.appendChild(sti);
     INT.cityOn = true;
     INT.cT1 = setTimeout(cityPan, 5000);
   }
@@ -1505,7 +1489,7 @@
   }
   setTimeout(function () {
     var p = new Image();
-    p.src = "img/cidade-noite.svg?v=9";
+    p.src = "img/cidade-noite.svg?v=10";
     var p2 = new Image();
     p2.src = "img/lua-noite.svg";
     ["2", "1", "3", "4"].forEach(function (n) {
