@@ -2680,13 +2680,13 @@
       cr.draggable = false;
       cr.style.cssText =
         "display:block;flex:none;height:" +
-        (o.over ? Math.round(rs * 14) : 30) +
+        (o.over ? Math.round(rs * 14) : 25) +
         "px;width:auto;image-rendering:pixelated";
       rc = el("div");
       rc.style.cssText =
         "display:flex;align-items:center;justify-content:center;gap:8px;height:" + 7 * rs + "px";
       rc.appendChild(cr);
-      var nb = o.over ? pxText(best, rs, "#BFD2FF") : pxText(best, 3, "#102532", 0, 1);
+      var nb = o.over ? pxText(best, rs, "#BFD2FF") : pxText(best, 2.5, "#102532", 0, 1);
       nb.style.margin = "0";
       rc.appendChild(nb);
     }
@@ -2699,7 +2699,7 @@
       } else {
         /* coroa + recorde no canto superior esquerdo (onde ficava o botão de play) */
         rc.style.cssText +=
-          ";position:absolute;left:14px;top:16px;margin:0;justify-content:flex-start;height:auto;z-index:9";
+          ";position:absolute;left:14px;top:18px;margin:0;justify-content:flex-start;height:auto;z-index:9";
       }
       p.appendChild(rc);
     }
