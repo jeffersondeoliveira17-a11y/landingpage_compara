@@ -5136,6 +5136,10 @@
     '<button id="cfs_rl" style="width:100%;margin-top:6px;padding:6px">Recarregar cena</button>' +
     '<textarea id="cfs_txt" readonly style="width:100%;height:70px;margin-top:8px;font:11px monospace"></textarea>';
   p.innerHTML = h;
+  /* empurra a página para a esquerda, para o painel ficar ao lado do jogo e não por cima */
+  var stl = document.createElement("style");
+  stl.textContent = "html{margin-right:250px !important;background:#0a0f1e}body{position:relative !important}";
+  document.head.appendChild(stl);
   document.body.appendChild(p);
   function show() {
     F.forEach(function (f) {
