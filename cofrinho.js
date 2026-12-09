@@ -441,7 +441,7 @@
   try {
     best = +localStorage.getItem("cf_best") || 0;
   } catch (_) {}
-  var STAR_DEF = { sx: 835, sy: -219, ex: -35, ey: 175, pass: 1.15, fade: 1.4, loop: 9, delay: 2.35, head: 1.1, dot: 2.4, n: 35 };
+  var STAR_DEF = { sx: 695, sy: -140, ex: -300, ey: 175, pass: 1, fade: 1.4, loop: 9, delay: 2.35, head: 1.2, dot: 2.5, n: 35 };
   try {
     if (/[?&]cfstar=1/.test(location.search)) {
       var sv = JSON.parse(localStorage.getItem("cf_star") || "null");
@@ -5094,7 +5094,7 @@
 (function cfStarPanel() {
   if (!/[?&]cfstar=1/.test(location.search)) return;
   var DEF = JSON.parse(JSON.stringify(window.CF_STAR_DEF || {})),
-    BASE = { sx: 835, sy: -219, ex: -35, ey: 175, pass: 1.15, fade: 1.4, loop: 9, delay: 2.35, head: 1.1, dot: 2.4, n: 35 },
+    BASE = { sx: 695, sy: -140, ex: -300, ey: 175, pass: 1, fade: 1.4, loop: 9, delay: 2.35, head: 1.2, dot: 2.5, n: 35 },
     cfg = DEF,
     F = [
       ["sx", "Início X (→ direita)", -300, 1400, 5],
