@@ -1363,7 +1363,7 @@
     var im = new Image();
     im.alt = "";
     im.draggable = false;
-    im.src = "img/cidade-noite.svg?v=11";
+    im.src = "img/cidade-noite.svg?v=13";
     var lf = Math.round(Math.min(0, Math.max(W - 736 * k, W / 2 - 322 * k)));
     im.style.cssText =
       "position:absolute;bottom:0;left:" +
@@ -1505,7 +1505,7 @@
   }
   setTimeout(function () {
     var p = new Image();
-    p.src = "img/cidade-noite.svg?v=11";
+    p.src = "img/cidade-noite.svg?v=13";
     var p2 = new Image();
     p2.src = "img/lua-noite.svg";
     ["2", "1", "3", "4"].forEach(function (n) {
