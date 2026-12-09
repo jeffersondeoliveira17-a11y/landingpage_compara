@@ -1468,7 +1468,7 @@
     var sti = new Image();
     sti.alt = "";
     sti.draggable = false;
-    sti.src = "img/estrela-cadente.svg?v=6";
+    sti.src = "img/estrela-cadente.svg?v=7";
     sti.style.cssText =
       "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
       Math.round(lf + 205 * k) +
@@ -1477,7 +1477,7 @@
       "px;width:" +
       Math.round(475 * k) +
       "px;height:" +
-      Math.round(150 * k) +
+      Math.round(200 * k) +
       "px";
     ct.appendChild(sti);
     INT.cityOn = true;
