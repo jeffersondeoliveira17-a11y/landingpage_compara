@@ -441,6 +441,14 @@
   try {
     best = +localStorage.getItem("cf_best") || 0;
   } catch (_) {}
+  var STAR_DEF = { sx: 900, sy: -219, ex: 127, ey: 149, pass: 1.82, fade: 1.8, loop: 9, delay: 0.45, head: 1, dot: 2.4, n: 30 };
+  try {
+    if (/[?&]cfstar=1/.test(location.search)) {
+      var sv = JSON.parse(localStorage.getItem("cf_star") || "null");
+      if (sv) for (var kk in sv) STAR_DEF[kk] = sv[kk];
+    }
+  } catch (_) {}
+  window.CF_STAR_DEF = STAR_DEF;
   var STAR_AT = [8, 18, 30];
   function need(i) {
     return Math.round(STAR_AT[i] * (1 + 0.2 * (lvl - 1)));
@@ -1468,17 +1476,116 @@
     var sti = new Image();
     sti.alt = "";
     sti.draggable = false;
-    sti.src = "img/estrela-cadente.svg?v=9";
-    sti.style.cssText =
-      "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
-      Math.round(mx + 60 * 0.5 * k) +
-      "px;top:" +
-      Math.round(my - 260 * 0.5 * k) +
-      "px;width:" +
-      Math.round(900 * 0.5 * k) +
-      "px;height:" +
-      Math.round(480 * 0.5 * k) +
-      "px";
+    /* estrela cadente: desenhada por código a partir de STAR (unidades relativas ao centro da lua; 1 unidade = 0,5*k px).
+       ?cfstar=1 abre o painel de ajuste (ver cfStarPanel no fim do arquivo) */
+    function starSvg(c) {
+      var pad = 30,
+        x0 = Math.min(c.sx, c.ex) - pad,
+        x1 = Math.max(c.sx, c.ex) + pad,
+        y0 = Math.min(c.sy, c.ey) - pad,
+        y1 = Math.max(c.sy, c.ey) + pad,
+        L = c.loop,
+        pc = function (t) {
+          return Math.min(100, (t / L) * 100).toFixed(3);
+        },
+        p0 = c.delay,
+        p1 = c.delay + c.pass,
+        dx = c.ex - c.sx,
+        dy = c.ey - c.sy,
+        css =
+          "@keyframes h{0%," +
+          pc(p0 - 0.05) +
+          "%{opacity:0;transform:translate(0px,0px)}" +
+          pc(p0) +
+          "%{opacity:1;transform:translate(0px,0px)}" +
+          pc(p1) +
+          "%{opacity:1;transform:translate(" +
+          dx +
+          "px," +
+          dy +
+          "px)}" +
+          pc(p1 + c.fade * 0.5) +
+          "%,100%{opacity:0;transform:translate(" +
+          dx +
+          "px," +
+          dy +
+          "px)}}.h{animation:h " +
+          L +
+          "s linear infinite;opacity:0}.t{opacity:0}",
+        dots = "";
+      for (var i = 0; i < c.n; i++) {
+        var u = (i + 1) / (c.n + 1),
+          ts = p0 + c.pass * u,
+          sz = c.dot * (i % 3 === 2 ? 1.5 : 1);
+        css +=
+          "@keyframes d" +
+          i +
+          "{0%," +
+          pc(ts - 0.001) +
+          "%{opacity:0}" +
+          pc(ts) +
+          "%{opacity:.95}" +
+          pc(ts + c.fade) +
+          "%,100%{opacity:0}}.t" +
+          i +
+          "{animation:d" +
+          i +
+          " " +
+          L +
+          "s linear infinite}";
+        dots +=
+          '<rect class="t t' +
+          i +
+          '" x="' +
+          (c.sx + dx * u - sz / 2).toFixed(1) +
+          '" y="' +
+          (c.sy + dy * u - sz / 2).toFixed(1) +
+          '" width="' +
+          sz.toFixed(1) +
+          '" height="' +
+          sz.toFixed(1) +
+          '" fill="#fff"/>';
+      }
+      var head =
+        '<g transform="translate(' +
+        c.sx +
+        " " +
+        c.sy +
+        ') scale(' +
+        c.head +
+        ')"><g class="h"><circle r="20" fill="url(#g)"/><rect x="-3" y="-3" width="6" height="6" fill="#fff"/><rect x="-1" y="-10" width="2" height="7" fill="#fff"/><rect x="-1" y="3" width="2" height="7" fill="#fff"/><rect x="-10" y="-1" width="7" height="2" fill="#fff"/><rect x="3" y="-1" width="7" height="2" fill="#fff"/><rect x="-6" y="-6" width="2" height="2" fill="#fff" opacity=".8"/><rect x="4" y="-6" width="2" height="2" fill="#fff" opacity=".8"/><rect x="-6" y="4" width="2" height="2" fill="#fff" opacity=".8"/><rect x="4" y="4" width="2" height="2" fill="#fff" opacity=".8"/></g></g>';
+      return {
+        x0: x0,
+        y0: y0,
+        w: x1 - x0,
+        h: y1 - y0,
+        svg:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+          [x0, y0, x1 - x0, y1 - y0].join(" ") +
+          '" shape-rendering="crispEdges"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#DFE4FF" stop-opacity=".35"/><stop offset="1" stop-color="#9AA6FF" stop-opacity="0"/></radialGradient></defs><style>' +
+          css +
+          "</style>" +
+          dots +
+          head +
+          "</svg>",
+      };
+    }
+    function starApply(c) {
+      var o = starSvg(c);
+      sti.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.svg);
+      sti.style.cssText =
+        "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
+        Math.round(mx + o.x0 * 0.5 * k) +
+        "px;top:" +
+        Math.round(my + o.y0 * 0.5 * k) +
+        "px;width:" +
+        Math.round(o.w * 0.5 * k) +
+        "px;height:" +
+        Math.round(o.h * 0.5 * k) +
+        "px";
+    }
+    window.__cfStarApply = starApply;
+    starApply(window.CF_STAR || STAR_DEF);
     ct.appendChild(sti);
     INT.cityOn = true;
     INT.cT1 = setTimeout(cityPan, 5000);
@@ -4981,4 +5088,102 @@
     },
     choose: choose,
   };
+})();
+
+/* ===== Painel de ajuste da estrela cadente (só com ?cfstar=1 na URL) ===== */
+(function cfStarPanel() {
+  if (!/[?&]cfstar=1/.test(location.search)) return;
+  var DEF = JSON.parse(JSON.stringify(window.CF_STAR_DEF || {})),
+    BASE = { sx: 900, sy: -219, ex: 127, ey: 149, pass: 1.82, fade: 1.8, loop: 9, delay: 0.45, head: 1, dot: 2.4, n: 30 },
+    cfg = DEF,
+    F = [
+      ["sx", "Início X (→ direita)", -300, 1400, 5],
+      ["sy", "Início Y (↓ baixo)", -700, 700, 5],
+      ["ex", "Fim X", -300, 1400, 5],
+      ["ey", "Fim Y", -700, 700, 5],
+      ["pass", "Duração da passada (s)", 0.3, 5, 0.05],
+      ["fade", "Tempo p/ rastro apagar (s)", 0.1, 5, 0.05],
+      ["head", "Tamanho da estrela", 0.3, 3, 0.1],
+      ["dot", "Espessura do rastro", 0.8, 6, 0.1],
+      ["n", "Pontos do rastro", 5, 80, 1],
+      ["delay", "Espera antes de passar (s)", 0, 6, 0.05],
+      ["loop", "Repete a cada (s)", 3, 20, 0.5],
+    ],
+    p = document.createElement("div");
+  p.style.cssText =
+    "position:fixed;right:0;top:0;bottom:0;width:250px;overflow:auto;z-index:2147483000;background:rgba(10,15,30,.94);color:#fff;font:12px/1.3 system-ui,sans-serif;padding:10px;box-sizing:border-box";
+  var h = '<b style="font-size:14px">Estrela cadente</b><div style="opacity:.6;margin:2px 0 8px">1 unidade = 0,5 px × escala. Origem = centro da lua.</div>';
+  F.forEach(function (f) {
+    h +=
+      '<div style="margin:7px 0"><div style="display:flex;justify-content:space-between"><span>' +
+      f[1] +
+      '</span><b id="cfsv_' +
+      f[0] +
+      '"></b></div><input type="range" data-k="' +
+      f[0] +
+      '" min="' +
+      f[2] +
+      '" max="' +
+      f[3] +
+      '" step="' +
+      f[4] +
+      '" style="width:100%"></div>';
+  });
+  h +=
+    '<button id="cfs_play" style="width:100%;margin-top:8px;padding:8px;font-weight:700">▶ Tocar de novo</button>' +
+    '<button id="cfs_copy" style="width:100%;margin-top:6px;padding:8px;font-weight:700">Copiar valores</button>' +
+    '<button id="cfs_rst" style="width:100%;margin-top:6px;padding:6px">Voltar ao padrão</button>' +
+    '<button id="cfs_rl" style="width:100%;margin-top:6px;padding:6px">Recarregar cena</button>' +
+    '<textarea id="cfs_txt" readonly style="width:100%;height:70px;margin-top:8px;font:11px monospace"></textarea>';
+  p.innerHTML = h;
+  document.body.appendChild(p);
+  function show() {
+    F.forEach(function (f) {
+      var el = p.querySelector('input[data-k="' + f[0] + '"]');
+      el.value = cfg[f[0]];
+      p.querySelector("#cfsv_" + f[0]).textContent = cfg[f[0]];
+    });
+    p.querySelector("#cfs_txt").value = JSON.stringify(cfg);
+  }
+  function go() {
+    try {
+      localStorage.setItem("cf_star", JSON.stringify(cfg));
+    } catch (_) {}
+    if (window.__cfStarApply) window.__cfStarApply(cfg);
+    show();
+  }
+  [].forEach.call(p.querySelectorAll("input[type=range]"), function (el) {
+    el.addEventListener("input", function () {
+      cfg[el.getAttribute("data-k")] = +el.value;
+      go();
+    });
+  });
+  p.querySelector("#cfs_play").onclick = go;
+  p.querySelector("#cfs_rst").onclick = function () {
+    for (var k in BASE) cfg[k] = BASE[k];
+    go();
+  };
+  p.querySelector("#cfs_rl").onclick = function () {
+    location.reload();
+  };
+  p.querySelector("#cfs_copy").onclick = function () {
+    var t = JSON.stringify(cfg);
+    try {
+      navigator.clipboard.writeText(t);
+    } catch (_) {}
+    var ta = p.querySelector("#cfs_txt");
+    ta.value = t;
+    ta.select();
+  };
+  ["pointerdown", "pointerup", "click", "touchstart"].forEach(function (ev) {
+    p.addEventListener(ev, function (e) {
+      e.stopPropagation();
+    });
+  });
+  show();
+  /* abre o jogo sozinho (só funciona com a janela < 900px) */
+  setTimeout(function () {
+    var b = document.getElementById("cfplay");
+    if (b && getComputedStyle(b).display !== "none") b.click();
+  }, 700);
 })();
