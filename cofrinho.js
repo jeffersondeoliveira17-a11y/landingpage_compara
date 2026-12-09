@@ -1467,7 +1467,7 @@
     var sti = new Image();
     sti.alt = "";
     sti.draggable = false;
-    sti.src = "img/estrela-cadente.svg?v=3";
+    sti.src = "img/estrela-cadente.svg?v=4";
     sti.style.cssText =
       "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
       Math.round(lf + 125 * k) +
