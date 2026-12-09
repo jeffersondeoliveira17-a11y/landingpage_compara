@@ -141,11 +141,12 @@
     }
     FTT[k] = t;
   });
-  function pxText(t, s, col, sh) {
+  function pxText(t, s, col, sh, gap) {
     t = String(t).toUpperCase();
-    var cv = document.createElement("canvas"),
+    var adv = 7 + (gap || 0),
+      cv = document.createElement("canvas"),
       o = sh ? s : 0,
-      w = Math.max(1, t.length * 7 - 1) * s + o,
+      w = Math.max(1, (t.length - 1) * adv + 6) * s + o,
       h = 7 * s + o;
     cv.width = w;
     cv.height = h;
@@ -157,7 +158,7 @@
         if (!g) continue;
         for (var r = 0; r < 7; r++)
           for (var q = 0; q < 6; q++)
-            if (g[r].charAt(q) === "#") c.fillRect((i * 7 + q) * s + ox, r * s + oy, s, s);
+            if (g[r].charAt(q) === "#") c.fillRect((i * adv + q) * s + ox, r * s + oy, s, s);
       }
     }
     if (sh) dr(sh, o, o);
@@ -2677,21 +2678,27 @@
       cr.draggable = false;
       cr.style.cssText =
         "display:block;flex:none;height:" +
-        Math.round(rs * 14) +
+        (o.over ? Math.round(rs * 14) : 30) +
         "px;width:auto;image-rendering:pixelated";
       rc = el("div");
       rc.style.cssText =
         "display:flex;align-items:center;justify-content:center;gap:8px;height:" + 7 * rs + "px";
       rc.appendChild(cr);
-      var nb = pxText(best, rs, o.over ? "#BFD2FF" : "#102532");
+      var nb = o.over ? pxText(best, rs, "#BFD2FF") : pxText(best, 3, "#102532", 0, 1);
       nb.style.margin = "0";
       rc.appendChild(nb);
     }
     if (o.over) {
     } else {
-      rc.style.margin = "0 auto 6px";
-      rc.style.position = "relative";
-      rc.style.top = "10px";
+      if (o.nr) {
+        rc.style.margin = "0 auto 6px";
+        rc.style.position = "relative";
+        rc.style.top = "10px";
+      } else {
+        /* coroa + recorde no canto superior esquerdo (onde ficava o botão de play) */
+        rc.style.cssText +=
+          ";position:absolute;left:14px;top:16px;margin:0;justify-content:flex-start;height:auto;z-index:9";
+      }
       p.appendChild(rc);
     }
     p.appendChild(starsRow(o.n, o.small, o.anim));
