@@ -1373,22 +1373,6 @@
       "px;height:auto;display:block;image-rendering:pixelated;pointer-events:none";
     
     ct.appendChild(im);
-    /* estrela cadente em SVG próprio (leve), na frente do céu da cidade (os retângulos escuros do SVG cortavam o rastro) */
-    var sti = new Image();
-    sti.alt = "";
-    sti.draggable = false;
-    sti.src = "img/estrela-cadente.svg?v=2";
-    sti.style.cssText =
-      "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
-      Math.round(lf + 205 * k) +
-      "px;top:" +
-      Math.round(Hb + 2 - Hs) +
-      "px;width:" +
-      Math.round(475 * k) +
-      "px;height:" +
-      Math.round(150 * k) +
-      "px";
-    ct.appendChild(sti);
     /* gato na muretinha, só silhueta, olhando a cidade (rabo balança) */
     var gt = new Image();
     gt.alt = "";
@@ -1479,6 +1463,22 @@
       mc.appendChild(nv);
     });
     ct.appendChild(mc);
+    /* estrela cadente em SVG próprio (leve), na frente do céu e da lua (adicionada depois dela) */
+    var sti = new Image();
+    sti.alt = "";
+    sti.draggable = false;
+    sti.src = "img/estrela-cadente.svg?v=3";
+    sti.style.cssText =
+      "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
+      Math.round(lf + 125 * k) +
+      "px;top:" +
+      Math.round(Hb + 2 - Hs) +
+      "px;width:" +
+      Math.round(555 * k) +
+      "px;height:" +
+      Math.round(200 * k) +
+      "px";
+    ct.appendChild(sti);
     INT.cityOn = true;
     INT.cT1 = setTimeout(cityPan, 5000);
   }
