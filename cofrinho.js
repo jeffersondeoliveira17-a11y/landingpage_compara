@@ -1468,16 +1468,16 @@
     var sti = new Image();
     sti.alt = "";
     sti.draggable = false;
-    sti.src = "img/estrela-cadente.svg?v=7";
+    sti.src = "img/estrela-cadente.svg?v=9";
     sti.style.cssText =
       "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
-      Math.round(lf + 205 * k) +
+      Math.round(mx + 60 * 0.5 * k) +
       "px;top:" +
-      Math.round(Hb + 2 - Hs) +
+      Math.round(my - 260 * 0.5 * k) +
       "px;width:" +
-      Math.round(475 * k) +
+      Math.round(900 * 0.5 * k) +
       "px;height:" +
-      Math.round(200 * k) +
+      Math.round(480 * 0.5 * k) +
       "px";
     ct.appendChild(sti);
     INT.cityOn = true;
@@ -4818,6 +4818,8 @@
     } catch (_) {
       window.scrollTo(0, 0);
     }
+    /* o porquinho do topo some na hora do clique (sem esperar a rolagem) */
+    pv.style.visibility = "hidden";
     setTimeout(openBar, open ? 0 : 250);
   }
   var KK = [
