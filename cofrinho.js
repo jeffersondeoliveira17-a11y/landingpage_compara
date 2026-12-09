@@ -1435,7 +1435,7 @@
       bw = 310 * cs,
       CN = [
         ["img/nuvem-pixel-1.svg?v=1", 310, 75, mx - bw * 0.9, my + mw * 0.02 - 37 * cs, 10],
-        ["img/nuvem-pixel-2.svg?v=1", 110, 51, W * 0.6, V0 + skyV * 0.1, 5],
+        ["img/nuvem-noite-1.png", 96, 37, W * 0.6, V0 + skyV * 0.1, 5],
         ["img/nuvem-pixel-2.svg?v=1", 190, 88, W * 0.66, V0 + skyV * 0.42, 6],
         ["img/nuvem-pixel-3.svg?v=1", 188, 88, W * 0.04, V0 + skyV * 0.66, 4],
       ];
