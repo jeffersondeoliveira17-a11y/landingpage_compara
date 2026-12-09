@@ -1383,7 +1383,7 @@
       "position:absolute;left:" +
       Math.round(Math.max(lf + 56 * k + 10, 54)) +
       "px;top:" +
-      Math.round(Hb + 2 - Hs + (321 - 62.7) * k + 2) +
+      Math.round(Hb + 2 - Hs + (321 - 62.7) * k + 3) +
       "px;width:" +
       Math.round(70.3 * k) +
       "px;height:" +
@@ -1468,7 +1468,7 @@
     var sti = new Image();
     sti.alt = "";
     sti.draggable = false;
-    sti.src = "img/estrela-cadente.svg?v=5";
+    sti.src = "img/estrela-cadente.svg?v=6";
     sti.style.cssText =
       "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
       Math.round(lf + 205 * k) +
@@ -4730,6 +4730,10 @@
               c.sp === "cereja"
               ? " rotate(" + Math.round(Math.sin((c.fr += dt * 3)) * 14) + "deg)"
               : "");
+        if (!c.caught && c.z !== 2 && c.y + c.h > by - 6) {
+          c.z = 2;
+          c.el.style.zIndex = 2;
+        }
         var ccx = c.x + c.w / 2,
           ccy = c.y + c.h,
           hw = pw * (c.bag ? 0.38 : c.sp ? 0.36 : 0.3);
