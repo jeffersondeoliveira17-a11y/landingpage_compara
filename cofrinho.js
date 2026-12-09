@@ -1434,10 +1434,10 @@
     var cs = (736 * k) / 1472,
       bw = 310 * cs,
       CN = [
-        ["img/nuvem-noite-2.png", 310, 66.5, mx - bw * 0.9, my + mw * 0.02 - 33 * cs, 10],
-        ["img/nuvem-noite-1.png", 96, 37, W * 0.6, V0 + skyV * 0.1, 5],
-        ["img/nuvem-noite-4.png", 219, 80, W * 0.66, V0 + skyV * 0.42, 6],
-        ["img/nuvem-noite-3.png", 188, 52, W * 0.04, V0 + skyV * 0.66, 4],
+        ["img/nuvem-pixel-1.svg?v=1", 310, 75, mx - bw * 0.9, my + mw * 0.02 - 37 * cs, 10],
+        ["img/nuvem-pixel-2.svg?v=1", 110, 51, W * 0.6, V0 + skyV * 0.1, 5],
+        ["img/nuvem-pixel-2.svg?v=1", 190, 88, W * 0.66, V0 + skyV * 0.42, 6],
+        ["img/nuvem-pixel-3.svg?v=1", 188, 88, W * 0.04, V0 + skyV * 0.66, 4],
       ];
     CN.forEach(function (c) {
       var cw = Math.round(c[1] * cs),
