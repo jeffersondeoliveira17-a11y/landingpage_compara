@@ -2686,8 +2686,9 @@
       rc.style.cssText =
         "display:flex;align-items:center;justify-content:center;gap:8px;height:" + 7 * rs + "px";
       rc.appendChild(cr);
-      var nb = o.over ? pxText(best, rs, "#BFD2FF") : pxText(best, 15.5 / 7, "#102532", 0, 1);
+      var nb = o.over ? pxText(best, rs, "#BFD2FF") : pxText(best, 14.5 / 7, "#102532", 0, 1);
       nb.style.margin = "0";
+      if (!o.over) nb.style.cssText += ";position:relative;top:-1px";
       rc.appendChild(nb);
     }
     if (o.over) {
