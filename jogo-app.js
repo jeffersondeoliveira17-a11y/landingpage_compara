@@ -1251,7 +1251,7 @@
     clearLeaves && clearLeaves();
     if (!INT.cv) {
       var cv = document.createElement("canvas");
-      cv.style.cssText = "display:block;width:100%;height:400px";
+      cv.style.cssText = "display:block;width:100%;height:" + (400 + (window.CF_EXTRA || 0)) + "px";
       introEl.appendChild(cv);
       INT.cv = cv;
       INT.x = cv.getContext("2d");
@@ -1632,7 +1632,7 @@
     INT.W = W;
     INT.ox = Math.round((W - 390) / 2);
     INT.cv.width = W * dpr;
-    INT.cv.height = 400 * dpr;
+    INT.cv.height = (400 + (window.CF_EXTRA || 0)) * dpr;
     INT.x.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function introClip(now) {
@@ -1918,28 +1918,33 @@
     if (INT.ph === 1.5 && now - INT.tIns > 700) INT.ph = 2;
     var W = INT.W || 390,
       ox = INT.ox || 0;
-    x.clearRect(0, 0, W, 400);
+    var E = window.CF_EXTRA || 0,
+      HH = 400 + E,
+      TDY = Math.round(E * 0.1) /* título */,
+      PDY = Math.round(E * 0.4) /* porquinhos */,
+      BDY = E; /* INSERT COIN / PRESS START: rodapé */
+    x.clearRect(0, 0, W, HH);
     x.fillStyle = "#05050f";
-    x.fillRect(0, 0, W, 400);
-    var g = x.createRadialGradient(W / 2, 143, 10, W / 2, 143, Math.max(300, W * 0.7));
+    x.fillRect(0, 0, W, HH);
+    var g = x.createRadialGradient(W / 2, 170 + PDY, 10, W / 2, 170 + PDY, Math.max(300, W * 0.7, HH * 0.55));
     g.addColorStop(0, "rgba(22,52,125,.6)");
     g.addColorStop(1, "rgba(2,2,12,0)");
     x.fillStyle = g;
-    x.fillRect(0, 0, W, 400);
+    x.fillRect(0, 0, W, HH);
     x.strokeStyle = "rgba(60,120,220,.12)";
     x.lineWidth = 1;
     x.beginPath();
     for (var i = ox % (S * 2); i < W; i += S * 2) {
       x.moveTo(i + 0.5, 0);
-      x.lineTo(i + 0.5, 400);
+      x.lineTo(i + 0.5, HH);
     }
-    for (var j = 0; j < 400; j += S * 2) {
+    for (var j = 0; j < HH; j += S * 2) {
       x.moveTo(0, j + 0.5);
       x.lineTo(W, j + 0.5);
     }
     x.stroke();
     x.save();
-    x.translate(ox, 0);
+    x.translate(ox, TDY);
     introClip(now);
     var sweep = ((t * 150) % 620) - 100,
       cm = INT.cm;
@@ -1949,7 +1954,10 @@
       var s = Math.sin(t * 5 + (c.kind === "A" ? 0 : 1.6));
       return s > 0.55 ? -S : 0;
     }
+    x.save();
+    x.translate(0, PDY - TDY);
     introPigs(t);
+    x.restore();
     INT.cells.forEach(function (c) {
       if (t - c.t0 < 0) return;
       if (!cm[c.x + "," + (c.y + c.s)]) {
@@ -1989,7 +1997,10 @@
       x.fillRect(c.x, c.y + yb + c.s - 1, c.s, 1);
       x.fillRect(c.x + c.s - 1, c.y + yb, 1, c.s);
     });
+    x.save();
+    x.translate(0, BDY - TDY);
     introTail(t, now);
+    x.restore();
     x.restore();
     INT.raf = requestAnimationFrame(introFrame);
   }
@@ -3032,7 +3043,7 @@
       W0 = (OWo / 3) * sc0,
       cen = tl - 2 * sc0 + W0 / 2,
       sc = (sc0 * (W0 - 6)) / W0,
-      TOP = 339 + 18 + (OHo / 2 / 3) * sc - (O.height / 2 / 3) * sc,
+      TOP = 339 + 18 + (window.CF_EXTRA || 0) + (OHo / 2 / 3) * sc - (O.height / 2 / 3) * sc,
       W2 = (O.width / 3) * sc;
     O.id = "cfsign";
     O.style.cssText =
