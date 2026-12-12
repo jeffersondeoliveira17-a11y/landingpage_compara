@@ -1274,6 +1274,7 @@
     clearTimeout(INT.cT1);
     clearTimeout(INT.cT2);
     clearTimeout(INT.cT3);
+    var CFX = window.CF_EXTRA || 0; /* altura extra (só no jogo dentro do app): céu mais alto */
     var W = Math.max(300, Math.round(introEl.clientWidth || 390)),
       k = Math.max(Math.min(W / 520, 0.8), W / 736),
       cy = INT.city;
@@ -1287,7 +1288,7 @@
     if (!cy) {
       cy = INT.city = document.createElement("div");
       cy.style.cssText =
-        "position:absolute;left:0;top:0;right:0;height:400px;background:#0B0F1C;z-index:3;overflow:hidden";
+        "position:absolute;left:0;top:0;right:0;height:" + (400 + CFX) + "px;background:#0B0F1C;z-index:3;overflow:hidden";
       introEl.appendChild(cy);
     }
     cy.style.transition = "none";
@@ -1300,7 +1301,7 @@
     var stk = document.createElement("div");
     stk.style.cssText =
       "position:absolute;left:0;right:0;top:0;height:" +
-      (400 + Hb) +
+      (400 + CFX + Hb) +
       "px;will-change:transform;transform:translateY(-" +
       Hb +
       "px)";
@@ -1308,14 +1309,14 @@
     INT.stk = stk;
     var sky = document.createElement("div");
     sky.style.cssText =
-      "position:absolute;left:0;right:0;top:0;height:400px;background:linear-gradient(#05050f,#0B0F1C)";
+      "position:absolute;left:0;right:0;top:0;height:" + (400 + CFX) + "px;background:linear-gradient(#05050f,#0B0F1C)";
     stk.appendChild(sky);
     var sd = 7;
     function R() {
       sd = (sd * 16807) % 2147483647;
       return sd / 2147483647;
     }
-    for (var i = 0; i < 150; i++) {
+    for (var i = 0; i < 150 + Math.round(CFX * 0.4); i++) {
       var d = document.createElement("div"),
         rz = R(),
         sz = rz < 0.68 ? 1 : rz < 0.92 ? 2 : 3;
@@ -1327,7 +1328,7 @@
         "px;left:" +
         Math.round(R() * (W - 4)) +
         "px;top:" +
-        Math.round(R() * 400) +
+        Math.round(R() * (400 + CFX)) +
         "px;animation:cfcs " +
         (2.4 + R() * 3.5).toFixed(1) +
         "s ease-in-out " +
@@ -1337,9 +1338,11 @@
     }
     var ct = document.createElement("div");
     ct.style.cssText =
-      "position:absolute;left:0;right:0;top:398px;height:" +
+      "position:absolute;left:0;right:0;top:" +
+      (398 + CFX) +
+      "px;height:" +
       (Hb + 2) +
-      "px;background:#0B0F1C;overflow:hidden";
+      "px;background:#0B0F1C;overflow:" + (CFX ? "visible" : "hidden");
     stk.appendChild(ct);
     var strip = Hb - Hs;
     if (strip > 4) {
@@ -1402,17 +1405,19 @@
        V0 = topo da área visível (em coordenadas do ct); hzn = linha do horizonte */
     var cell = (37.5 * k) / 13.2,
       iT = Hb + 2 - Hs,
-      V0 = Hb - 398,
+      V0 = Hb - 398 - CFX,
       hzn = iT + 0.47 * Hs,
       skyV = hzn - V0,
       mw = Math.round(Math.min(70 * cell, (skyV - 14) / 0.68)),
       mx = Math.round(Math.max(mw / 2 + 4, Math.min(W - mw / 2 - 4, lf + 0.344 * 736 * k))),
-      my = Math.round(Math.max(V0 + 4 + mw / 2, iT + 0.13 * Hs)),
+      my = Math.round(CFX ? V0 + skyV * 0.3 : Math.max(V0 + 4 + mw / 2, iT + 0.13 * Hs)),
       hz = Math.round(Hb + 2 - Hs + Hs * 0.46),
       mc = document.createElement("div");
     mc.style.cssText =
-      "position:absolute;left:0;right:0;top:0;height:" +
-      hz +
+      "position:absolute;left:0;right:0;top:-" +
+      CFX +
+      "px;height:" +
+      (hz + CFX) +
       "px;overflow:hidden;pointer-events:none";
     var ml = new Image();
     ml.alt = "";
@@ -1426,7 +1431,7 @@
       "px;left:" +
       Math.round(mx - mw / 2) +
       "px;top:" +
-      Math.round(my - mw / 2) +
+      (Math.round(my - mw / 2) + CFX) +
       "px;image-rendering:pixelated;pointer-events:none";
     mc.appendChild(ml);
     /* nuvens soltas, na frente da lua, andando devagar para a direita (dão a volta na tela).
@@ -1443,7 +1448,7 @@
       var cw = Math.round(c[1] * cs),
         ch = Math.round(c[2] * cs),
         x0 = Math.round(c[3]),
-        y0 = Math.round(Math.min(c[4], hz - ch - 4)),
+        y0 = Math.round(Math.min(c[4], hz - ch - 4)) + CFX,
         dur = (W + cw) / c[5],
         dl = -((x0 + cw) / c[5]),
         nv = new Image();

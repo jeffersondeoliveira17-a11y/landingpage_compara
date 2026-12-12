@@ -1322,8 +1322,17 @@
         }
       }
     </style>
-  <style id="jogo-app">
-html,body{width:360px;height:394px;margin:0;overflow:hidden !important;background:#0B0F1C;overscroll-behavior:none}
+  <script>
+/* altura do jogo (em px do jogo, largura fixa 360) vem do app: jogo.html?h=648 */
+(function(){
+  var m=location.search.match(/[?&]h=(\d+)/), h=m?parseInt(m[1],10):394;
+  if(!(h>=394)) h=394; if(h>1200) h=1200;
+  window.CF_EXTRA=h-394;
+  document.write('<style id="jogo-h">html,body{height:'+h+'px !important}body>div:first-child{height:'+h+'px !important;overflow:hidden !important}#cfbar.open{height:'+(378+h-394)+'px !important}#cfcoin{height:'+(378+h-394)+'px !important}#cfintro{height:'+(400+h-394)+'px !important;background:#05050f}#topo.gopen #cfcream{height:'+h+'px !important}#topo.gopen>header{margin-bottom:'+(286+h-394)+'px !important}#topo.gopen .pig-l{margin-top:'+(128+h-394)+'px !important}#topo.gopen .pig-r,#topo.gopen .moeda-m[style*="top: 350px"]{margin-top:'+(286+h-394)+'px !important}#topo.gopen .moeda-m[style*="top: 152px"]{margin-top:'+(228+h-394)+'px !important}#cfintro canvas{transform:translateY('+Math.round((h-394)*0.35)+'px)}#cfpick{top:'+(54+Math.round((h-394)*0.3))+'px !important}</style>');
+})();
+</script>
+<style id="jogo-app">
+html,body{width:360px;margin:0;overflow:hidden !important;background:#0B0F1C;overscroll-behavior:none}
 #cfplay,.nav-links,#compartilharBtn,#toastLink,#voltarTopo,#vd-fundo,#pp-fundo{display:none !important}
 </style>
 </head>
