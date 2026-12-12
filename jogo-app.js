@@ -1920,7 +1920,7 @@
       ox = INT.ox || 0;
     var E = window.CF_EXTRA || 0,
       HH = 400 + E,
-      TDY = Math.round(E * 0.1) /* título */,
+      TDY = Math.round(E * 0.1) + 30 /* título */,
       PDY = Math.round(E * 0.4) /* porquinhos */,
       BDY = E; /* INSERT COIN / PRESS START: rodapé */
     x.clearRect(0, 0, W, HH);
@@ -3043,7 +3043,7 @@
       W0 = (OWo / 3) * sc0,
       cen = tl - 2 * sc0 + W0 / 2,
       sc = (sc0 * (W0 - 6)) / W0,
-      TOP = 339 + 18 + (window.CF_EXTRA || 0) + (OHo / 2 / 3) * sc - (O.height / 2 / 3) * sc,
+      TOP = 339 + 18 + (window.CF_EXTRA || 0) - 20 + (OHo / 2 / 3) * sc - (O.height / 2 / 3) * sc,
       W2 = (O.width / 3) * sc;
     O.id = "cfsign";
     O.style.cssText =
