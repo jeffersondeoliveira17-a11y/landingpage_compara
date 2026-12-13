@@ -614,6 +614,26 @@
       onpos,
     );
   }
+  /* ranking real: top do Supabase (funcao ranking_jogo). Enquanto nao chega, ou se falhar, vale a lista de rivais fixos */
+  var RANKDB = null;
+  function carregaRank(cb) {
+    var id = jogId();
+    rpc("ranking_jogo", { p_jogador: id || null, p_limite: 50 }, null, function (j) {
+      if (!Array.isArray(j) || !j.length) return;
+      var nv = j.map(function (r) {
+        return {
+          n: String(r.nome || "").slice(0, 3) || "JOG",
+          s: r.pontos | 0,
+          k: r.skin === "laranja" || r.skin === "azul" ? r.skin : "",
+          eu: !!r.eu,
+        };
+      });
+      var mudou = JSON.stringify(nv) !== JSON.stringify(RANKDB);
+      RANKDB = nv;
+      if (mudou && cb) cb();
+    });
+  }
+  setTimeout(carregaRank, 1200);
   function enviarNome(v) {
     clearTimeout(nmT);
     nmT = setTimeout(function () {
@@ -2311,8 +2331,22 @@
       myName = (localStorage.getItem("cf_name") || "").slice(0, 3);
     } catch (_) {}
     var mys = hsFromPick ? best : score,
-      all = RIVAIS.map(function (r) {
-        return { n: r[0].slice(0, 3), s: r[1] };
+      db = RANKDB || [],
+      all = db
+        .filter(function (r) {
+          return !r.eu;
+        })
+        .map(function (r) {
+          return { n: r.n, s: r.s, k: r.k };
+        }),
+      own = null;
+    db.forEach(function (r) {
+      if (r.eu) own = { n: r.n, s: r.s, k: r.k, own: true };
+    });
+    /* poucos jogadores reais ainda: completa com os rivais fixos para a lista nao ficar vazia */
+    if (db.length < 20)
+      RIVAIS.forEach(function (r) {
+        all.push({ n: r[0].slice(0, 3), s: r[1] });
       });
     all.push({ n: myName, s: mys, me: true });
     all.sort(function (a, b) {
@@ -2328,10 +2362,21 @@
       all = all.filter(function (r) {
         return !r.me;
       });
+    if (hsFromPick && own) {
+      /* tela do ranking aberta pela selecao: mostra a sua linha de verdade (nome e placar salvos no banco) */
+      all.push(own);
+      all.sort(function (a, b) {
+        return b.s - a.s || (a.own ? 1 : -1);
+      });
+    }
     var mr = 0;
     all.forEach(function (r, i) {
       r.p = i + 1;
       if (r.me) mr = i + 1;
+    });
+    /* quando chegar um ranking novo do banco, redesenha uma vez */
+    carregaRank(function () {
+      if (tok === HSTOK && state === "over" && rankEl.classList.contains("on") && !titEl.classList.contains("on")) showRank(fromPick);
     });
     var SCR = hsFromPick,
       rows = SCR ? all : all.slice(0, 5),
@@ -2483,7 +2528,7 @@
         if (y > LT + VH || y + BH < LT) return;
         var dk = Math.abs(i - hl) < 0.5,
           last = SCR && i === N - 1,
-          pk = r.me ? skin : PK[i + 1] || (i % 2 ? "azul" : "laranja");
+          pk = r.me ? skin : r.k || PK[i + 1] || (i % 2 ? "azul" : "laranja");
         var pi = pigs[pk] || (pigs[pk] = pigIcon(pk, 22));
         if (pi)
           c.drawImage(
@@ -2493,7 +2538,7 @@
             pi.cssW * D,
             pi.cssH * D,
           );
-        var base = last ? RED : r.me ? "#FFE600" : r.p <= 3 ? "#35E0FF" : "#FFFFFF",
+        var base = last ? RED : r.me || r.own ? "#FFE600" : r.p <= 3 ? "#35E0FF" : "#FFFFFF",
           tc = dk ? HTX : base;
         txt(ordn(r.p), PX + BX + COLX.rank, ty, r.p === 1 ? "#FFC624" : base);
         var sc2 = String(r.s);
