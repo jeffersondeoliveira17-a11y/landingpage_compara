@@ -4143,7 +4143,7 @@
   (function () {
     var gs = document.createElement("style");
     gs.textContent =
-      "#cfgrama{position:absolute;left:0;right:0;bottom:-63px;height:86px;background:url(img/grama.png?v=2) top left/100% auto no-repeat;pointer-events:none;z-index:3}#cfgrama{opacity:0;transition:opacity .4s}#cfbar.gplay #cfgrama{opacity:1}#cfbar:not(.open) #cfgrama,#cfbar.fly #cfgrama{display:none}#cfbar #cfpig{z-index:2}#cfbar #cfsh{z-index:1;display:none!important}";
+      "#cfgrama{position:absolute;left:0;right:0;bottom:-28px;height:86px;background:url(img/grama.png?v=2) top left/100% auto no-repeat;pointer-events:none;z-index:3}#cfgrama{opacity:0;transition:opacity .4s}#cfbar.gplay #cfgrama{opacity:1}#cfbar:not(.open) #cfgrama,#cfbar.fly #cfgrama{display:none}#cfbar #cfpig{z-index:2}#cfbar #cfsh{z-index:1;display:none!important}";
     document.head.appendChild(gs);
     var g = document.createElement("div");
     g.id = "cfgrama";
@@ -4255,14 +4255,14 @@
     ];
   function LMAX() {
     var H = bar.clientHeight || 378;
-    return H - 20 - PH * SCALE_OPEN - 58;
+    return H - 55 - PH * SCALE_OPEN - 58;
   }
   function liftPtr(e) {
     var r = bar.getBoundingClientRect(),
       H = r.height || 378,
       ph = PH * SCALE_OPEN,
       topY = e.clientY - r.top - ph / 2 - 34;
-    ltgt = Math.max(LMIN, Math.min(LMAX(), H - 20 - ph - topY));
+    ltgt = Math.max(LMIN, Math.min(LMAX(), H - 55 - ph - topY));
   }
   (function () {
     var s = document.createElement("style");
@@ -4768,7 +4768,7 @@
       sc2 = (open ? SCALE_OPEN : 1) * bigK;
     var pw = PW * sc2,
       ph = PH * sc2,
-      by = H - 20;
+      by = H - 55;
     if (!open) tx = baseX();
     tx = Math.max(22, Math.min(BW - pw - 22, tx));
     var prev = x;
