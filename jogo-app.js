@@ -3041,7 +3041,7 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
   (function () {
     var b = el("div");
     b.id = "cfrkbtn";
-    var t = pxArc("RANKING", 1, "#FFE600"),
+    var t = pxArc("RANKING", 1, "#FF5FA8"),
       cw = t.width + 20,
       ch = t.height + 9,
       g = document.createElement("canvas");
@@ -3050,7 +3050,7 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
     g.style.cssText = "display:block;width:" + cw + "px;height:" + ch + "px";
     var x = g.getContext("2d");
     x.imageSmoothingEnabled = false;
-    x.fillStyle = "#FFE600";
+    x.fillStyle = "#FF5FA8";
     x.fillRect(3, g.height - 3, g.width - 6, 3);
     x.drawImage(
       t,
