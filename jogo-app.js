@@ -2331,7 +2331,7 @@
     });
     var SCR = hsFromPick,
       rows = SCR ? all : all.slice(0, 5),
-      NV = SCR ? 8 : 5;   /* linhas visiveis: a tabela fica mais comprida na tela do ranking */
+      NV = SCR ? 11 : 5;   /* linhas visiveis: a tabela fica mais comprida na tela do ranking */
     var PK = { 1: "laranja", 2: "azul", 3: "azul", 4: "laranja", 5: "azul" };
     rankEl.innerHTML = "";
     rankEl.style.cssText =
@@ -2362,7 +2362,7 @@
     /* (INSERT COIN removido do ranking) */
     /* titulo grande em pixel, no topo */
     var rt = pxText("RANKING", 5, "#FFD54A", "#B3205F");
-    rt.style.cssText += ";position:absolute;left:50%;top:22px;transform:translateX(-50%)";
+    rt.style.cssText += ";position:absolute;left:50%;top:57px;transform:translateX(-50%)";
     rcol.appendChild(rt);
     var cx2 = coinC.getContext("2d"),
       csI = new Image();
@@ -2665,14 +2665,14 @@
     }
     /* porquinhos pulando um por cima do outro */
     var LW = Math.max(390, rankEl.clientWidth || 390),
-      LH = 110,
-      GY = 100,
+      LH = 150,
+      GY = 140,
       lane = document.createElement("canvas");
     lane.width = LW * 3;
     lane.height = LH * 3;
     lane.style.cssText =
       "position:absolute;left:0;top:" +
-      (530 - GY) +   /* chao dos porquinhos */
+      (566 - GY) +   /* chao dos porquinhos */
       "px;width:" +
       LW +
       "px;height:" +
@@ -2680,10 +2680,10 @@
       "px;pointer-events:none";
     rankEl.insertBefore(lane, rcol);
     var lx = lane.getContext("2d"),
-      PA = pigIcon("azul", 44),
-      PO = pigIcon("laranja", 44),
+      PA = pigIcon("azul", 64),
+      PO = pigIcon("laranja", 64),
       T0 = performance.now(),
-      G = 54,
+      G = 78,
       JD = 0.7,
       SPAN = LW + 120;
     function ez(f) {
@@ -2734,25 +2734,25 @@
       } else if (tt < 0.46) {
         var u = (tt - 0.16) / 0.3,
           sn = Math.sin(Math.PI * u);
-        mx = 8 * sm(u);
-        my = 9 * sn;
+        mx = 12 * sm(u);
+        my = 13 * sn;
         msy = 1 + 0.09 * sn;
         msx = 1 - 0.05 * sn;
       } else if (tt < 0.6) {
         var e = 1 - (tt - 0.46) / 0.14;
-        mx = 8;
+        mx = 12;
         msx = 1 + 0.14 * e;
         msy = 1 - 0.16 * e;
       } else if (tt < 0.78) {
         var e = sm((tt - 0.6) / 0.18);
-        mx = 8;
+        mx = 12;
         msx = 1 + 0.17 * e;
         msy = 1 - 0.27 * e;
       } else if (tt < 1.32) {
         var u = (tt - 0.78) / 0.54,
           sn = Math.sin(Math.PI * u);
-        mx = 8 + (2 * G - 8) * u;
-        my = 52 * 4 * u * (1 - u);
+        mx = 12 + (2 * G - 12) * u;
+        my = 62 * 4 * u * (1 - u);
         msy = 1 + 0.13 * sn;
         msx = 1 - 0.07 * sn;
         mr = -0.2 * Math.sin(2 * Math.PI * u);
