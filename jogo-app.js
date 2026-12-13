@@ -37,6 +37,11 @@ function arcade3dSVG(t,cell){
    s+='<rect x="'+xs[i]+'" y="'+r+'" width="'+(xs[j]-xs[i]+1)+'" height="1" fill="'+col+'"/>';i=j+1;}});
  return s+'</svg>';}
 function arcade3dSize(t){var b=build(t);return [b.w,b.h];}
+function arcade3dFlat(t,cell,color){
+ var lay=layout(t),W=lay.w,H=14,s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+(W*cell)+'" height="'+(H*cell)+'" shape-rendering="crispEdges" fill="'+color+'">';
+ lay.cols.forEach(function(o){o.g.forEach(function(row,r){var c=0;while(c<row.length){if(row[c]==="#"){var j=c;while(j+1<row.length&&row[j+1]==="#")j++;s+='<rect x="'+(o.x+c)+'" y="'+r+'" width="'+(j-c+1)+'" height="1"/>';c=j+1}else c++}});});
+ return {svg:s+'</svg>',w:W,h:H};}
+root.arcade3dFlat=arcade3dFlat;
 root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS=GL;
 })(typeof window!=="undefined"?window:globalThis);
 
@@ -3786,15 +3791,15 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
   }
   /* titulos da escolha do porquinho na fonte arcade 3D */
   function arcPickTitles() {
-    function put(box, txt, px, css) {
-      var d = document.createElement("div");
-      d.innerHTML = arcade3dSVG(txt, 6);
-      var sv = d.firstChild,
-        sz = arcade3dSize(txt);
+    function flat(box, txt, px, color, css) {
+      var f = arcade3dFlat(txt, 1, color),
+        d = document.createElement("div");
+      d.innerHTML = f.svg;
+      var sv = d.firstChild;
       sv.removeAttribute("height");
-      sv.setAttribute("width", Math.round(sz[0] * px));
-      sv.style.cssText = "display:block;width:" + Math.round(sz[0] * px) + "px;height:auto";
-      d.style.cssText = "position:absolute;left:50%;transform:translateX(-50%);" + css;
+      sv.setAttribute("width", Math.round(f.w * px));
+      sv.style.cssText = "display:block;width:" + Math.round(f.w * px) + "px;height:auto";
+      d.style.cssText = css;
       d.className = "cfarc";
       box.appendChild(d);
     }
@@ -3802,14 +3807,8 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
     if (b && !b.getAttribute("data-arc")) {
       b.setAttribute("data-arc", "1");
       b.textContent = "";
-      b.style.cssText += ";position:relative;height:54px;font-size:0";
-      put(b, "ESCOLHA SEU", 1.5, "top:0");
-      put(b, "PORQUINHO", 1.5, "top:28px");
-      var oc = pickEl.querySelector(".cfopts");
-      if (oc) {
-        var mt = parseFloat(getComputedStyle(oc).marginTop) || 0;
-        oc.style.setProperty("margin-top", mt - 28 + "px", "important");
-      }
+      b.style.cssText += ";height:26px;font-size:0;display:flex;align-items:center;justify-content:center";
+      flat(b, "ESCOLHA SEU PORQUINHO", 0.78, "#102532", "");
     }
     pickEl.querySelectorAll("button").forEach(function (bt) {
       if (bt.getAttribute("data-arc")) return;
@@ -3818,8 +3817,8 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
       for (var i = bt.childNodes.length - 1; i >= 0; i--)
         if (bt.childNodes[i].nodeType === 3) bt.removeChild(bt.childNodes[i]);
       var w = document.createElement("div");
-      w.style.cssText = "position:relative;height:17px;margin-top:2px";
-      put(w, lab, 1.05, "top:0");
+      w.style.cssText = "display:flex;justify-content:center;align-items:center;height:17px";
+      flat(w, lab, 0.62, "#102532", "");
       bt.appendChild(w);
     });
   }

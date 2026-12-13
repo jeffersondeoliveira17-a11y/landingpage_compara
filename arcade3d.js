@@ -37,5 +37,10 @@ function arcade3dSVG(t,cell){
    s+='<rect x="'+xs[i]+'" y="'+r+'" width="'+(xs[j]-xs[i]+1)+'" height="1" fill="'+col+'"/>';i=j+1;}});
  return s+'</svg>';}
 function arcade3dSize(t){var b=build(t);return [b.w,b.h];}
+function arcade3dFlat(t,cell,color){
+ var lay=layout(t),W=lay.w,H=14,s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+(W*cell)+'" height="'+(H*cell)+'" shape-rendering="crispEdges" fill="'+color+'">';
+ lay.cols.forEach(function(o){o.g.forEach(function(row,r){var c=0;while(c<row.length){if(row[c]==="#"){var j=c;while(j+1<row.length&&row[j+1]==="#")j++;s+='<rect x="'+(o.x+c)+'" y="'+r+'" width="'+(j-c+1)+'" height="1"/>';c=j+1}else c++}});});
+ return {svg:s+'</svg>',w:W,h:H};}
+root.arcade3dFlat=arcade3dFlat;
 root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS=GL;
 })(typeof window!=="undefined"?window:globalThis);
