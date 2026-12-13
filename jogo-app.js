@@ -4185,9 +4185,9 @@
     e.className = "cfleaf";
     e.src = LEAVES[0];
     /* parte das folhas cai na frente da grama (camada dentro do jogo, acima da grama) e some atras do chanfrado amarelo, que ja recorta o jogo todo */
-    var APPM = window.CF_EXTRA != null, /* no app a tela e alta: todas as folhas caem ate o fim e somem por tras da grama */
-      fr = APPM ? false : Math.random() < 0.45,
-      LL = APPM ? leafApp() : fr ? leafFront() : leafLayer();
+    var APPM = window.CF_EXTRA != null, /* no app a tela e alta: as folhas caem ate o fim; parte passa na frente da grama e parte por tras */
+      fr = Math.random() < 0.45,
+      LL = fr ? leafFront() : APPM ? leafApp() : leafLayer();
     if (!fr && !APPM) leafClip(LL);
     LL.appendChild(e);
     var m = Math.floor(Math.random() * 3),
