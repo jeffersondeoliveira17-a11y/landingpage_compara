@@ -2359,10 +2359,10 @@
     ins.className = "cfbl";
     wrap.appendChild(coinC);
     wrap.appendChild(ins);
-    rcol.appendChild(wrap);
+    /* (INSERT COIN removido do ranking) */
     /* titulo grande em pixel, no topo */
-    var rt = pxText("RANKING", 6, "#FFD54A", "#B3205F");
-    rt.style.cssText += ";position:absolute;left:50%;top:18px;transform:translateX(-50%)";
+    var rt = pxText("RANKING", 5, "#FFD54A", "#B3205F");
+    rt.style.cssText += ";position:absolute;left:50%;top:22px;transform:translateX(-50%)";
     rcol.appendChild(rt);
     var cx2 = coinC.getContext("2d"),
       csI = new Image();
@@ -2370,13 +2370,13 @@
     /* quadro: painel vermelho + barras + tabela */
     var CW = 390,
       PX = 58,
-      PY = 98,
+      PY = 116,
       PW = 290,
       BX = 14,
       BW = 262,
       BH = 23,
       ST = 25,
-      RY = 34,
+      RY = 49,
       PH = RY + NV * ST + 8,
       U = 4,
       D = 3;
@@ -2561,8 +2561,8 @@
     }
     /* rodape pequeno */
     var fy = PY + PH + 44,
-      FOOTY = 575,   /* COMPARA e CREDIT 0 la embaixo */
-      VOLY = 550;    /* VOLTAR acima deles */
+      FOOTY = 622,   /* COMPARA e CREDIT 0 la embaixo */
+      VOLY = 586;    /* VOLTAR acima deles */
     function foot(t, css, col, u) {
       var g = pxArc(t, u, col);
       g.style.cssText +=
@@ -2672,7 +2672,7 @@
     lane.height = LH * 3;
     lane.style.cssText =
       "position:absolute;left:0;top:" +
-      (511 - GY) +   /* chao dos porquinhos */
+      (530 - GY) +   /* chao dos porquinhos */
       "px;width:" +
       LW +
       "px;height:" +
