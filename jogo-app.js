@@ -4313,7 +4313,7 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
     if (!F) {
       F = document.createElement("div");
       F.id = "cfleavesf";
-      F.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:4";
+      F.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:8";
       bar.appendChild(F);
     }
     return F;
