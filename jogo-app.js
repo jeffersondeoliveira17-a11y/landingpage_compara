@@ -4516,8 +4516,10 @@
     nx._u = BGF[want];
     nx._c = window.CF_EXTRA != null ? BGC[want] : null; /* acima da imagem (tela alta no app) continua a cor do ceu */
     bgPos();
-    nx.style.zIndex = 2;
-    old.style.zIndex = 1;
+    /* no app as camadas ficam dentro da barra do jogo: z-index negativo = acima do fundo creme, mas abaixo de tudo (placar, vidas, nivel, porquinho) */
+    var zt = window.CF_EXTRA != null ? -1 : 2;
+    nx.style.zIndex = zt;
+    old.style.zIndex = zt - 1;
     void nx.offsetWidth;
     nx.style.transition = "";
     nx.style.opacity = 1;
