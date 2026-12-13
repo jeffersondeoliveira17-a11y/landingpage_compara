@@ -3105,18 +3105,37 @@
         ev.stopPropagation();
       });
     }
-    ab(pxArc("NOVO RECORDE!", 2, "#FFE600"), 195, 46).style.filter = "drop-shadow(0 0 5px rgba(255,225,0,.5))";
-    ab(pxArc("VOCE ENTROU NO TOP 10", 2, "#FFFFFF"), 195, 80).style.opacity = ".9";
-    ab(pxArc("POSICAO " + pos, 2, "#FFE600"), 195, 110);
-    ab(pxArc("ESCREVA SEU NOME", 2, "#8FA3C8"), 195, 144);
+    /* posicoes em px do jogo (y contado do topo da tela do arcade); YO converte para a caixa do titulo */
+    var probe = document.createElement("div");
+    probe.style.cssText = "width:2px;height:2px";
+    ab(probe, 0, 0);
+    var YO = Math.round(probe.getBoundingClientRect().top + 1);
+    titEl.removeChild(probe);
+    var Wn = Math.min(window.innerWidth || 360, 390),
+      cxn = Math.round(Wn / 2) + (390 - Wn) / 2;
+    function fitW(cv, maxW) {
+      if (cv.width > maxW) {
+        cv.style.width = maxW + "px";
+        cv.style.height = "auto";
+      }
+      return cv;
+    }
+    ab(fitW(pxArc("NOVO RECORDE!", 2, "#FFE600"), 300), cxn, 86 - YO).style.filter = "drop-shadow(0 0 5px rgba(255,225,0,.5))";
+    ab(fitW(pxArc("VOCE ENTROU NO TOP 10", 2, "#FFFFFF"), 300), cxn, 122 - YO).style.opacity = ".9";
+    var dica = ab(pxArc("ESCREVA SEU NOME", 2, "#8FA3C8"), cxn, 156 - YO);
+    var stepEdit = true,
+      pinta3 = [];
+    var ups = [],
+      downs = [];
     [0, 1, 2].forEach(function (i) {
-      var x = 195 + (i - 1) * 64,
+      var x = cxn + (i - 1) * 64,
         cell = document.createElement("div");
       function pinta() {
         var nv = pxArc(L.charAt(ix[i]), 6, "#FFFFFF");
         nv.style.filter = "drop-shadow(0 0 6px rgba(255,255,255,.35))";
         if (cell.firstChild) cell.replaceChild(nv, cell.firstChild);
         else cell.appendChild(nv);
+        if (typeof atualizaFila === "function") atualizaFila();
       }
       function botao(up, y) {
         var b = document.createElement("div");
@@ -3125,30 +3144,122 @@
         tapa(b);
         b.addEventListener("click", function (ev) {
           ev.stopPropagation();
+          if (!stepEdit) return;
           ix[i] = (ix[i] + (up ? 1 : L.length - 1)) % L.length;
           pinta();
         });
         ab(b, x, y);
+        (up ? ups : downs).push(b);
       }
-      botao(true, 188);
+      botao(true, 312 - YO);
       cell.style.cssText = "width:50px;height:60px;display:flex;align-items:center;justify-content:center";
+      pinta3.push(pinta);
       pinta();
-      ab(cell, x, 238);
-      botao(false, 288);
+      ab(cell, x, 362 - YO);
+      botao(false, 412 - YO);
       cols.push(cell);
     });
+    /* linha do ranking (porquinho, posicao, score e nome que muda junto com as letras) */
+    var skinN = pv.getAttribute("data-skin") === "laranja" ? "laranja" : "azul",
+      FW = 290,
+      FH = 27,
+      FD = 3,
+      fila = document.createElement("canvas");
+    fila.width = FW * FD;
+    fila.height = FH * FD;
+    fila.style.cssText = "width:" + FW + "px;height:" + FH + "px;image-rendering:pixelated;display:block";
+    function atualizaFila() {
+      if (!fila) return;
+      var c = fila.getContext("2d");
+      c.imageSmoothingEnabled = false;
+      c.clearRect(0, 0, fila.width, fila.height);
+      var OX = 30,
+        hk = "gold",
+        im = RKI && RKI[hk];
+      if (im) {
+        var sw = 55,
+          sh = 17,
+          cL = 10,
+          cR = 22,
+          cT = 6,
+          cB = 5,
+          k = 4,
+          x = (OX + 86) * FD,
+          y = 0,
+          w = (156 + 10) * FD,
+          h = FH * FD,
+          xs = [0, cL, sw - cR, sw],
+          ys = [0, cT, sh - cB, sh],
+          xd = [x, x + cL * k * (FD / 3), x + w - cR * k * (FD / 3), x + w],
+          yd = [y, y + cT * k * (FD / 3), y + h - cB * k * (FD / 3), y + h];
+        for (var j = 0; j < 3; j++)
+          for (var i2 = 0; i2 < 3; i2++) {
+            var dw = xd[i2 + 1] - xd[i2],
+              dh = yd[j + 1] - yd[j];
+            if (dw > 0 && dh > 0)
+              c.drawImage(im, xs[i2], ys[j], xs[i2 + 1] - xs[i2], ys[j + 1] - ys[j], xd[i2], yd[j], dw, dh);
+          }
+      }
+      var pi = pigIcon(skinN, 22);
+      if (pi) c.drawImage(pi, (OX - 22) * FD, ((FH - pi.cssH) / 2) * FD, pi.cssW * FD, pi.cssH * FD);
+      var ty = Math.round(((FH - 9.33) / 2) * FD) - 8,
+        sc2 = String(score);
+      while (sc2.length < 6) sc2 = "0" + sc2;
+      var nm = ix
+        .map(function (j2) {
+          return L.charAt(j2);
+        })
+        .join("");
+      c.drawImage(pxArc(ordn(pos), 4, "#FFE600"), (OX + 27) * FD, ty);
+      c.drawImage(pxArc(sc2, 4, RKOUT), (OX + 96) * FD, ty);
+      c.drawImage(pxArc(nm, 4, RKOUT), (OX + 196) * FD, ty);
+    }
+    var filaBox = document.createElement("div");
+    filaBox.appendChild(fila);
+    ab(filaBox, cxn, 530 - YO);
+    atualizaFila();
+    setTimeout(atualizaFila, 400);
     var ok = document.createElement("div");
-    ok.style.cssText = "padding:8px 22px;cursor:pointer;touch-action:manipulation";
+    ok.style.cssText = "padding:8px 14px;cursor:pointer;touch-action:manipulation";
     var okt = pxArc("OK", 4, "#FFE600");
     okt.className = "cfbl";
     ok.appendChild(okt);
     tapa(ok);
-    ab(ok, 195, 334);
+    ab(ok, cxn + 110, 594 - YO);
+    var ed = document.createElement("div");
+    ed.style.cssText = "padding:8px 14px;cursor:pointer;touch-action:manipulation;display:none";
+    ed.appendChild(pxArc("EDITAR", 3, "#8FA3C8"));
+    tapa(ed);
+    ab(ed, cxn - 100, 594 - YO);
     var pul = document.createElement("div");
-    pul.style.cssText = "padding:6px 14px;cursor:pointer;touch-action:manipulation";
+    pul.style.cssText = "padding:6px 8px;cursor:pointer;touch-action:manipulation";
     pul.appendChild(pxArc("PULAR", 2, "#8FA3C8"));
     tapa(pul);
-    ab(pul, 195, 368);
+    ab(pul, 0, 0);
+    /* PULAR vai para o canto de cima, no mesmo lugar do botao de fechar/continuar */
+    (function () {
+      var b0 = document.getElementById("cfpl") || document.getElementById("cfx"),
+        tr = titEl.getBoundingClientRect();
+      if (b0) {
+        var r = b0.getBoundingClientRect();
+        if (r.width > 0) {
+          pul.style.left = Math.round(r.right - tr.left - pul.getBoundingClientRect().width / 2 - 2) + "px";
+          pul.style.top = Math.round(r.top + r.height / 2 - YO) + "px";
+          return;
+        }
+      }
+      pul.style.left = cxn + 135 + "px";
+      pul.style.top = 22 - YO + "px";
+    })();
+    function modo(editando) {
+      stepEdit = editando;
+      ups.concat(downs).forEach(function (b) {
+        b.style.opacity = editando ? "1" : "0.25";
+        b.style.pointerEvents = editando ? "auto" : "none";
+      });
+      ed.style.display = editando ? "none" : "block";
+      dica.style.opacity = editando ? "1" : ".35";
+    }
     function sair(salva) {
       if (fim || k !== titTok) return;
       fim = true;
@@ -3172,7 +3283,12 @@
     }
     ok.addEventListener("click", function (ev) {
       ev.stopPropagation();
-      sair(true);
+      if (stepEdit) modo(false);
+      else sair(true);
+    });
+    ed.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      modo(true);
     });
     pul.addEventListener("click", function (ev) {
       ev.stopPropagation();
