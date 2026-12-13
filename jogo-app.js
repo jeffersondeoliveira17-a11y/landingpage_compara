@@ -4009,7 +4009,7 @@
     });
   });
 
-  /* saida suave: a tela escurece, o porquinho aparece, vira de costas (desistiu) e some; depois avisa o app */
+  /* saida suave: a tela escurece, aparece "VOCÊ DESISTIU!" e o porquinho dá um pulinho e tomba de lado (decepção); depois avisa o app */
   var adeusOn = false;
   window.__cfAdeus = function (done) {
     if (adeusOn) return;
@@ -4017,31 +4017,54 @@
     var sk = pv.getAttribute("data-skin") === "laranja" ? "laranja" : "azul",
       ov = document.createElement("div"),
       pc = pigIcon(sk, 96),
-      tx = document.createElement("div");
-    ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:auto";
-    tx.textContent = "ATE A PROXIMA!";
-    tx.style.cssText = "font:700 15px 'Press Start 2P',ui-monospace,monospace;letter-spacing:1px;color:#FFE27A;opacity:0;text-shadow:2px 2px 0 #000";
-    if (pc) {
-      pc.style.cssText = "width:" + pc.cssW + "px;height:" + pc.cssH + "px;opacity:0;image-rendering:pixelated;transform-origin:50% 100%";
-      ov.appendChild(pc);
-    }
+      S = 3,
+      t0 = pxText("VOCE DESISTIU!", S, "#FFD54A", "#000"),
+      tx = document.createElement("canvas");
+    /* o texto na mesma fonte do jogo, com o acento circunflexo do Ê desenhado por cima */
+    tx.width = t0.width;
+    tx.height = t0.height + 3 * S;
+    var c = tx.getContext("2d");
+    c.imageSmoothingEnabled = false;
+    c.drawImage(t0, 0, 3 * S);
+    [[2, 0], [1, 1], [3, 1]].forEach(function (p) {
+      c.fillStyle = "#000";
+      c.fillRect((3 * 7 + p[0]) * S + S, p[1] * S + S, S, S);
+      c.fillStyle = "#FFD54A";
+      c.fillRect((3 * 7 + p[0]) * S, p[1] * S, S, S);
+    });
+    tx.style.cssText = "display:block;image-rendering:pixelated;width:" + tx.width + "px;height:" + tx.height + "px;opacity:0";
+    ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;pointer-events:auto";
     ov.appendChild(tx);
+    var wr = document.createElement("div");
+    wr.style.cssText = "width:96px;height:" + (pc ? pc.cssH : 80) + "px;position:relative";
+    if (pc) {
+      pc.style.cssText = "position:absolute;left:0;top:0;width:" + pc.cssW + "px;height:" + pc.cssH + "px;opacity:0;image-rendering:pixelated;transform-origin:0% 100%";
+      wr.appendChild(pc);
+    }
+    ov.appendChild(wr);
     document.body.appendChild(ov);
-    var T = 1700,
-      E = { duration: T, fill: "forwards", easing: "linear" };
-    ov.animate([{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 1, offset: 1 }], E);
-    tx.animate([{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.35 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 1 }], E);
+    var T = 3000,
+      E = { duration: T, fill: "forwards", easing: "linear" },
+      ph = pc ? pc.cssH : 80,
+      lay = 48 + ph / 2;   /* desloca para o porquinho deitado ficar centrado */
+    ov.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 1 }], E);
+    tx.animate([{ opacity: 0 }, { opacity: 0, offset: 0.14 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 1 }], E);
     if (pc)
       pc.animate(
         [
-          { opacity: 0, transform: "translateY(10px) scale(.4,.4)", filter: "brightness(1)", offset: 0 },
-          { opacity: 1, transform: "translateY(0) scale(1.12,.9)", filter: "brightness(1)", offset: 0.2 },
-          { opacity: 1, transform: "translateY(0) scale(1,1)", filter: "brightness(1)", offset: 0.28 },
-          { opacity: 1, transform: "translateY(-16px) scale(.85,1.1)", filter: "brightness(1)", offset: 0.38 },
-          { opacity: 1, transform: "translateY(0) scale(0,1)", filter: "brightness(.8)", offset: 0.46 },
-          { opacity: 1, transform: "translateY(0) scale(-1,1)", filter: "brightness(.5) saturate(.7)", offset: 0.56 },
-          { opacity: 1, transform: "translateY(0) scale(-1,1)", filter: "brightness(.5) saturate(.7)", offset: 0.72 },
-          { opacity: 0, transform: "translateY(-30px) scale(-.35,.35)", filter: "brightness(.4) saturate(.6)", offset: 1 },
+          { opacity: 0, transform: "translate(0,10px) rotate(0deg) scale(.4,.4)", filter: "brightness(1)", offset: 0 },
+          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1.1,.92)", filter: "brightness(1)", offset: 0.14 },
+          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.2 },
+          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.4 },
+          { opacity: 1, transform: "translate(0,6px) rotate(0deg) scale(1.1,.86)", filter: "brightness(1)", offset: 0.45 },
+          { opacity: 1, transform: "translate(0,-20px) rotate(0deg) scale(.92,1.1)", filter: "brightness(1)", offset: 0.53 },
+          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1.06,.94)", filter: "brightness(1)", offset: 0.6 },
+          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.64 },
+          { opacity: 1, transform: "translate(" + lay * 0.12 + "px,0) rotate(-12deg) scale(1,1)", filter: "brightness(.95)", offset: 0.7 },
+          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-96deg) scale(1,1)", filter: "brightness(.75)", offset: 0.77 },
+          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-88deg) scale(1,1)", filter: "brightness(.7)", offset: 0.81 },
+          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-90deg) scale(1,1)", filter: "brightness(.65)", offset: 0.85 },
+          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-90deg) scale(1,1)", filter: "brightness(.65)", offset: 1 },
         ],
         E
       );
