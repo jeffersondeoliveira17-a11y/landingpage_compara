@@ -3678,7 +3678,9 @@
     azul: ["#1C86B0", "#166A8C", "#0F4C64", "#2386AC"],
     laranja: ["#F58A2A", "#D4590A", "#A24106", "#E8761C"],
   };
+  var curSkin = "azul"; /* porquinho que esta jogando agora */
   function setSkin(k) {
+    if (k === "laranja" || k === "azul") curSkin = k;
     var cc = SKINC[k];
     if (cc) {
       bar.style.setProperty("--sbo", cc[0]);
@@ -4030,7 +4032,7 @@
   window.__cfAdeus = function (done) {
     if (adeusOn) return;
     adeusOn = true;
-    var sk = pv.getAttribute("data-skin") === "laranja" ? "laranja" : "azul",
+    var sk = curSkin === "laranja" ? "laranja" : "azul",
       ov = document.createElement("div"),
       PWD = 110,
       pc = pigIcon(sk, PWD),
