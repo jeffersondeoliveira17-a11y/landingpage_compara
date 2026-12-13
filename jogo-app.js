@@ -452,8 +452,12 @@
   } catch (_) {}
   window.CF_STAR_DEF = STAR_DEF;
   var STAR_AT = [8, 18, 30];
+  /* meta de pontos de cada nivel: 30, 45, 50 e depois repete 45, 50, 60 */
+  function goal(l) {
+    return l === 1 ? 30 : l === 2 ? 45 : l === 3 ? 50 : [45, 50, 60][(l - 4) % 3];
+  }
   function need(i) {
-    return Math.round(STAR_AT[i] * (1 + 0.2 * (lvl - 1)));
+    return Math.round((STAR_AT[i] / 30) * goal(lvl));
   }
   function setScore(n) {
     var hc = document.getElementById("cfhc");
@@ -4380,6 +4384,7 @@
       "img/bg_game_landing_page_5.gif?v=1",
       "img/bg_game_landing_page_6.gif?v=1",
     ],
+    BGC = ["#a36f81", "#d37566", "#a08f99", "#9f6eb8", "#9c87b2"],
     BGL = [],
     bgCur = -1,
     bgLay = 0,
@@ -4389,23 +4394,37 @@
   (function () {
     var cr = document.getElementById("cfcream");
     if (!cr) return;
+    /* dentro do app o #cfcream fica escondido: as camadas do ceu vao para dentro da barra do jogo */
+    var APP = window.CF_EXTRA != null,
+      host = APP ? document.getElementById("cfbar") || cr : cr;
     var gs = document.createElement("style");
     gs.textContent =
-      ".cfbgl{position:absolute;left:0;right:0;top:0;bottom:18px;background-repeat:no-repeat;opacity:0;transition:opacity 1.8s ease-in-out;pointer-events:none}";
+      ".cfbgl{position:absolute;left:0;right:0;top:0;bottom:" + (APP ? 0 : 18) + "px;background-repeat:no-repeat;opacity:0;transition:opacity 1.8s ease-in-out;pointer-events:none}";
     document.head.appendChild(gs);
     for (var i = 0; i < 2; i++) {
       var d = document.createElement("div");
       d.className = "cfbgl";
-      cr.appendChild(d);
+      if (APP) host.insertBefore(d, host.firstChild);
+      else host.appendChild(d);
       BGL.push(d);
     }
   })();
   function bgPos() {
     var W = bar.clientWidth || 390,
       sc = W / 640;
+    var iy = Math.round(370 + (window.CF_EXTRA || 0) - 677 * sc);
     BGL.forEach(function (e) {
-      e.style.backgroundSize = W + "px auto";
-      e.style.backgroundPosition = "0 " + Math.round(370 - 677 * sc) + "px";
+      if (iy > 0 && e._c) {
+        /* tela alta (app): acima da imagem fica a cor do ceu, com uma emenda suave */
+        e.style.backgroundColor = e._c;
+        e.style.backgroundImage = "linear-gradient(to bottom," + e._c + " " + iy + "px,rgba(0,0,0,0) " + (iy + 60) + "px),url(" + e._u + ")";
+        e.style.backgroundSize = "100% " + (iy + 60) + "px," + W + "px auto";
+        e.style.backgroundPosition = "0 0,0 " + iy + "px";
+      } else {
+        if (e._u) e.style.backgroundImage = "url(" + e._u + ")";
+        e.style.backgroundSize = W + "px auto";
+        e.style.backgroundPosition = "0 " + iy + "px";
+      }
     });
   }
   addEventListener("resize", bgPos);
@@ -4435,7 +4454,9 @@
       old = BGL[bgLay];
     nx.style.transition = "none";
     nx.style.opacity = 0;
-    nx.style.backgroundImage = "url(" + BGF[want] + ")";
+    nx._u = BGF[want];
+    nx._c = window.CF_EXTRA != null ? BGC[want] : null; /* acima da imagem (tela alta no app) continua a cor do ceu */
+    bgPos();
     nx.style.zIndex = 2;
     old.style.zIndex = 1;
     void nx.offsetWidth;
