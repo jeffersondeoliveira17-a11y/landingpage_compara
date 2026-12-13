@@ -3642,14 +3642,54 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
       g.firstChild.classList.toggle("px", px);
     });
   }
+  /* titulos da escolha do porquinho na fonte arcade 3D */
+  function arcPickTitles() {
+    function put(box, txt, px, css) {
+      var d = document.createElement("div");
+      d.innerHTML = arcade3dSVG(txt, 6);
+      var sv = d.firstChild,
+        sz = arcade3dSize(txt);
+      sv.removeAttribute("height");
+      sv.setAttribute("width", Math.round(sz[0] * px));
+      sv.style.cssText = "display:block;width:" + Math.round(sz[0] * px) + "px;height:auto";
+      d.style.cssText = "position:absolute;left:50%;transform:translateX(-50%);" + css;
+      d.className = "cfarc";
+      box.appendChild(d);
+    }
+    var b = pickEl.querySelector("b");
+    if (b && !b.getAttribute("data-arc")) {
+      b.setAttribute("data-arc", "1");
+      b.textContent = "";
+      b.style.cssText += ";position:relative;height:54px;font-size:0";
+      put(b, "ESCOLHA SEU", 1.5, "top:0");
+      put(b, "PORQUINHO", 1.5, "top:28px");
+      var oc = pickEl.querySelector(".cfopts");
+      if (oc) {
+        var mt = parseFloat(getComputedStyle(oc).marginTop) || 0;
+        oc.style.setProperty("margin-top", mt - 28 + "px", "important");
+      }
+    }
+    pickEl.querySelectorAll("button").forEach(function (bt) {
+      if (bt.getAttribute("data-arc")) return;
+      bt.setAttribute("data-arc", "1");
+      var lab = bt.getAttribute("data-p") === "azul" ? "AZUL" : "LARANJA";
+      for (var i = bt.childNodes.length - 1; i >= 0; i--)
+        if (bt.childNodes[i].nodeType === 3) bt.removeChild(bt.childNodes[i]);
+      var w = document.createElement("div");
+      w.style.cssText = "position:relative;height:17px;margin-top:2px";
+      put(w, lab, 1.05, "top:0");
+      bt.appendChild(w);
+    });
+  }
   function pickHead() {
     var old = pickEl.querySelector(".cfpt");
     if (old) old.remove();
     pickEl._cc = null;
     var p = pickEl.querySelector("p");
     p.textContent = fichaLivre()
-      ? "Ficha " + FICHA + " \u00b7 toque em um para inserir"
-      : "Toque em um para come\u00e7ar";
+      ? "Ficha " + FICHA + " \u00b7 toque para inserir"
+      : "Toque para come\u00e7ar";
+    arcPickTitles();
   }
   function showPick() {
     state = "pick";
