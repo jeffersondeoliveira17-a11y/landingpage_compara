@@ -3112,7 +3112,7 @@
     var YO = Math.round(probe.getBoundingClientRect().top + 1);
     titEl.removeChild(probe);
     var Wn = Math.min(window.innerWidth || 360, 390),
-      cxn = Math.round(Wn / 2) + (390 - Wn) / 2;
+      cxn = Math.round(titEl.getBoundingClientRect().width / 2) || Math.round(Wn / 2);
     function fitW(cv, maxW) {
       if (cv.width > maxW) {
         cv.style.width = maxW + "px";
@@ -3120,9 +3120,9 @@
       }
       return cv;
     }
-    ab(fitW(pxArc("NOVO RECORDE!", 2, "#FFE600"), 300), cxn, 86 - YO).style.filter = "drop-shadow(0 0 5px rgba(255,225,0,.5))";
-    ab(fitW(pxArc("VOCE ENTROU NO TOP 10", 2, "#FFFFFF"), 300), cxn, 122 - YO).style.opacity = ".9";
-    var dica = ab(pxArc("ESCREVA SEU NOME", 2, "#8FA3C8"), cxn, 156 - YO);
+    ab(fitW(pxArc("NOVO RECORDE!", 2, "#FFE600"), 300), cxn, 122 - YO).style.filter = "drop-shadow(0 0 5px rgba(255,225,0,.5))";
+    ab(fitW(pxArc("ENTROU NO TOP 10", 2, "#FFFFFF"), 300), cxn, 206 - YO).style.opacity = ".9";
+    var dica = ab(pxArc("ESCREVA SEU NOME", 2, "#8FA3C8"), cxn, 240 - YO);
     var stepEdit = true,
       pinta3 = [];
     var ups = [],
@@ -3151,29 +3151,29 @@
         ab(b, x, y);
         (up ? ups : downs).push(b);
       }
-      botao(true, 312 - YO);
+      botao(true, 322 - YO);
       cell.style.cssText = "width:50px;height:60px;display:flex;align-items:center;justify-content:center";
       pinta3.push(pinta);
       pinta();
-      ab(cell, x, 362 - YO);
-      botao(false, 412 - YO);
+      ab(cell, x, 372 - YO);
+      botao(false, 422 - YO);
       cols.push(cell);
     });
     /* linha do ranking (porquinho, posicao, score e nome que muda junto com as letras) */
     var skinN = pv.getAttribute("data-skin") === "laranja" ? "laranja" : "azul",
       FW = 290,
-      FH = 27,
+      FH = 38,
       FD = 3,
       fila = document.createElement("canvas");
     fila.width = FW * FD;
     fila.height = FH * FD;
-    fila.style.cssText = "width:" + FW + "px;height:" + FH + "px;image-rendering:pixelated;display:block";
+    fila.style.cssText = "width:300px;height:" + Math.round((FH * 300) / FW) + "px;image-rendering:pixelated;display:block";
     function atualizaFila() {
       if (!fila) return;
       var c = fila.getContext("2d");
       c.imageSmoothingEnabled = false;
       c.clearRect(0, 0, fila.width, fila.height);
-      var OX = 30,
+      var OX = 32,
         hk = "gold",
         im = RKI && RKI[hk];
       if (im) {
@@ -3200,8 +3200,8 @@
               c.drawImage(im, xs[i2], ys[j], xs[i2 + 1] - xs[i2], ys[j + 1] - ys[j], xd[i2], yd[j], dw, dh);
           }
       }
-      var pi = pigIcon(skinN, 22);
-      if (pi) c.drawImage(pi, (OX - 22) * FD, ((FH - pi.cssH) / 2) * FD, pi.cssW * FD, pi.cssH * FD);
+      var pi = pigIcon(skinN, 46);
+      if (pi) c.drawImage(pi, 0, ((FH - pi.cssH) / 2) * FD, pi.cssW * FD, pi.cssH * FD);
       var ty = Math.round(((FH - 9.33) / 2) * FD) - 8,
         sc2 = String(score);
       while (sc2.length < 6) sc2 = "0" + sc2;
@@ -3210,13 +3210,13 @@
           return L.charAt(j2);
         })
         .join("");
-      c.drawImage(pxArc(ordn(pos), 4, "#FFE600"), (OX + 27) * FD, ty);
+      c.drawImage(pxArc(ordn(pos), 4, "#FFE600"), (OX + 22) * FD, ty);
       c.drawImage(pxArc(sc2, 4, RKOUT), (OX + 96) * FD, ty);
       c.drawImage(pxArc(nm, 4, RKOUT), (OX + 196) * FD, ty);
     }
     var filaBox = document.createElement("div");
     filaBox.appendChild(fila);
-    ab(filaBox, cxn, 530 - YO);
+    ab(filaBox, cxn, 548 - YO);
     atualizaFila();
     setTimeout(atualizaFila, 400);
     var ok = document.createElement("div");
@@ -3225,12 +3225,12 @@
     okt.className = "cfbl";
     ok.appendChild(okt);
     tapa(ok);
-    ab(ok, cxn + 110, 594 - YO);
+    ab(ok, cxn, 612 - YO);
     var ed = document.createElement("div");
     ed.style.cssText = "padding:8px 14px;cursor:pointer;touch-action:manipulation;display:none";
     ed.appendChild(pxArc("EDITAR", 3, "#8FA3C8"));
     tapa(ed);
-    ab(ed, cxn - 100, 594 - YO);
+    ab(ed, cxn - 110, 612 - YO);
     var pul = document.createElement("div");
     pul.style.cssText = "padding:6px 8px;cursor:pointer;touch-action:manipulation";
     pul.appendChild(pxArc("PULAR", 2, "#8FA3C8"));
@@ -3258,6 +3258,7 @@
         b.style.pointerEvents = editando ? "auto" : "none";
       });
       ed.style.display = editando ? "none" : "block";
+      ok.style.left = (editando ? cxn : cxn + 110) + "px";
       dica.style.opacity = editando ? "1" : ".35";
     }
     function sair(salva) {
