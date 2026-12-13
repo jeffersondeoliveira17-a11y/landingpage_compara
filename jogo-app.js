@@ -3451,10 +3451,13 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
         ";position:absolute;left:50%;top:" + y + "px;transform:translate(-50%,-50%);margin:0";
       return e;
     }
-    var cv = pxTitle3D(t, 8);
+    var cv = document.createElement("div");
+    cv.innerHTML = arcade3dSVG(t, 6);
+    var csv = cv.firstChild;
+    csv.removeAttribute("height");
+    csv.setAttribute("width", tw);
+    csv.style.cssText = "display:block;width:" + tw + "px;height:auto";
     cv.style.width = tw + "px";
-    cv.style.height = "auto";
-    cv.style.imageRendering = "auto";
     cv.style.filter = "drop-shadow(0 0 7px rgba(255,225,0,.45))";
     ab(cv, 195);
     cv.style.marginLeft = "3px";
