@@ -3225,14 +3225,19 @@
     ok.style.cssText = "padding:8px 14px;cursor:pointer;touch-action:manipulation";
     var okt = pxArc("OK", 4, "#FFE600");
     okt.className = "cfbl";
+    okt.style.width = Math.round(okt.width * 0.89) + "px";   /* 10 px menor (na tela do celular) */
+    okt.style.height = Math.round(okt.height * 0.89) + "px";
+    var okW = Math.round(okt.width * 0.89);
     ok.appendChild(okt);
     tapa(ok);
     ab(ok, cxn, 612 - YO);
     var ed = document.createElement("div");
     ed.style.cssText = "padding:8px 14px;cursor:pointer;touch-action:manipulation;display:none";
-    ed.appendChild(pxArc("EDITAR", 3, "#8FA3C8"));
+    var edt = pxArc("EDITAR", 2, "#8FA3C8");   /* 25 px menor: era escala 3 */
+    ed.appendChild(edt);
     tapa(ed);
-    ab(ed, cxn - 110, 612 - YO);
+    /* EDITAR alinhado a esquerda do porquinho da linha do ranking (a linha comeca em cxn - 150) */
+    ab(ed, cxn - 150 - 14 + (edt.width + 28) / 2, 612 - YO);
     var pul = document.createElement("div");
     pul.style.cssText = "padding:6px 8px;cursor:pointer;touch-action:manipulation";
     pul.appendChild(pxArc("PULAR", 2, "#8FA3C8"));
@@ -3260,7 +3265,7 @@
         b.style.pointerEvents = editando ? "auto" : "none";
       });
       ed.style.display = editando ? "none" : "block";
-      ok.style.left = (editando ? cxn : cxn + 110) + "px";
+      ok.style.left = (editando ? cxn : cxn + 144 - okW / 2) + "px";   /* OK alinhado a direita da barra amarela */
       dica.style.opacity = editando ? "1" : ".35";
     }
     function sair(salva) {
