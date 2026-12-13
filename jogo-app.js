@@ -2362,6 +2362,7 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
     );
   }
   function showRank(fromPick) {
+    clearLeaves();
     hsFromPick = fromPick === true;
     state = "over";
     hidePig(true);
@@ -4382,6 +4383,11 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
   }
   var barClipT = 0;
   function stepLeaves(dt, H) {
+    /* na tela do ranking nao ha folhas: limpa as que sobraram e nao cria novas */
+    if (rankEl.classList.contains("on")) {
+      if (leaves.length) clearLeaves();
+      return;
+    }
     var nw = performance.now();
     if (nw - barClipT > 110) {
       barClipT = nw;
@@ -5132,6 +5138,7 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
     }
   }
   function lose() {
+    clearLeaves();
     miss++;
     var l = lives[miss - 1];
     if (l) l.classList.add("off");
