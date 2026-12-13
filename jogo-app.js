@@ -2330,7 +2330,8 @@
       if (r.me) mr = i + 1;
     });
     var SCR = hsFromPick,
-      rows = SCR ? all : all.slice(0, 5);
+      rows = SCR ? all : all.slice(0, 5),
+      NV = SCR ? 8 : 5;   /* linhas visiveis: a tabela fica mais comprida na tela do ranking */
     var PK = { 1: "laranja", 2: "azul", 3: "azul", 4: "laranja", 5: "azul" };
     rankEl.innerHTML = "";
     rankEl.style.cssText =
@@ -2344,7 +2345,7 @@
       ww = ins.width + 22,
       wrap = el("div");
     wrap.style.cssText =
-      "position:absolute;left:50%;top:22px;width:" +
+      "position:absolute;left:50%;top:76px;width:" +
       ww +
       "px;margin-left:-" +
       Math.round(ww / 2) +
@@ -2359,20 +2360,24 @@
     wrap.appendChild(coinC);
     wrap.appendChild(ins);
     rcol.appendChild(wrap);
+    /* titulo grande em pixel, no topo */
+    var rt = pxText("RANKING", 6, "#FFD54A", "#B3205F");
+    rt.style.cssText += ";position:absolute;left:50%;top:18px;transform:translateX(-50%)";
+    rcol.appendChild(rt);
     var cx2 = coinC.getContext("2d"),
       csI = new Image();
     csI.src = COINSHEET;
     /* quadro: painel vermelho + barras + tabela */
     var CW = 390,
       PX = 58,
-      PY = 56,
+      PY = 98,
       PW = 290,
       BX = 14,
       BW = 262,
       BH = 23,
       ST = 25,
       RY = 34,
-      PH = RY + 5 * ST + 8,
+      PH = RY + NV * ST + 8,
       U = 4,
       D = 3;
     var pc = document.createElement("canvas");
@@ -2426,7 +2431,7 @@
     var mine = null,
       pigs = {},
       LT = PY + RY - 3,
-      VH = 5 * ST + 5,
+      VH = NV * ST + 5,
       N = rows.length,
       pcx = c;
     var lc = document.createElement("canvas");
@@ -2492,11 +2497,11 @@
         txt(sc2, PX + BX + COLX.score, ty, tc);
         if (!r.me) txt(r.n, PX + BX + COLX.name, ty, tc);
       });
-      if (SCR && N > 5) {
+      if (SCR && N > NV) {
         var bx = PX + PW - 12,
           th = VH - 4,
-          tb = Math.max(18, Math.round((th * 5) / N)),
-          ty2 = 2 + Math.round((th - tb) * (sc / ((N - 5) * ST)));
+          tb = Math.max(18, Math.round((th * NV) / N)),
+          ty2 = 2 + Math.round((th - tb) * (sc / ((N - NV) * ST)));
         c.fillStyle = "#2a3a7a";
         c.fillRect(bx * D, 2 * D, 6 * D, th * D);
         c.fillStyle = "#0b1030";
@@ -2530,7 +2535,7 @@
           HS.wait = now + (HS.b === 0 ? 1600 : 1000);
         }
       }
-      drawRows(Math.max(0, Math.min(N - 5, hlv - 2)) * ST, hlv);
+      drawRows(Math.max(0, Math.min(N - NV, hlv - (NV - 1) / 2)) * ST, hlv);
     }
     rcol.appendChild(pc);
     rcol.appendChild(lc);
@@ -2555,12 +2560,14 @@
       return cv;
     }
     /* rodape pequeno */
-    var fy = PY + PH + 44;
+    var fy = PY + PH + 44,
+      FOOTY = 575,   /* COMPARA e CREDIT 0 la embaixo */
+      VOLY = 550;    /* VOLTAR acima deles */
     function foot(t, css, col, u) {
       var g = pxArc(t, u, col);
       g.style.cssText +=
         ";position:absolute;top:" +
-        (fy + 79) +
+        FOOTY +
         "px;" +
         css +
         ";width:" +
@@ -2580,7 +2587,7 @@
       ";position:absolute;left:" +
       (hsFromPick ? MIDX : 195) +
       "px;top:" +
-      (fy + 40) +
+      VOLY +
       "px;transform:translateX(-50%);width:" +
       hint.width / D +
       "px;height:" +
@@ -2593,7 +2600,7 @@
         "position:absolute;left:" +
         MIDX +
         "px;top:" +
-        (fy + 30) +
+        (VOLY - 12) +
         "px;width:140px;height:34px;margin-left:-70px;cursor:pointer;z-index:4";
       bk.addEventListener("pointerdown", function (e) {
         e.stopPropagation();
@@ -2665,7 +2672,7 @@
     lane.height = LH * 3;
     lane.style.cssText =
       "position:absolute;left:0;top:" +
-      (PY + PH - 19 - 28 + 10) +
+      (511 - GY) +   /* chao dos porquinhos */
       "px;width:" +
       LW +
       "px;height:" +
