@@ -4021,27 +4021,37 @@
     adeusOn = true;
     var sk = pv.getAttribute("data-skin") === "laranja" ? "laranja" : "azul",
       ov = document.createElement("div"),
-      pc = pigIcon(sk, 96),
-      S = 3,
-      t0 = pxText("VOCE DESISTIU!", S, "#FFD54A", "#000"),
-      tx = document.createElement("canvas");
-    /* o texto na mesma fonte do jogo, com o acento circunflexo do Ê desenhado por cima */
-    tx.width = t0.width;
-    tx.height = t0.height + 3 * S;
-    var c = tx.getContext("2d");
-    c.imageSmoothingEnabled = false;
-    c.drawImage(t0, 0, 3 * S);
-    [[2, 0], [1, 1], [3, 1]].forEach(function (p) {
-      c.fillStyle = "#000";
-      c.fillRect((3 * 7 + p[0]) * S + S, p[1] * S + S, S, S);
-      c.fillStyle = "#FFD54A";
-      c.fillRect((3 * 7 + p[0]) * S, p[1] * S, S, S);
-    });
-    tx.style.cssText = "display:block;image-rendering:pixelated;width:" + tx.width + "px;height:" + tx.height + "px;opacity:0";
-    ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;pointer-events:auto";
+      PWD = 110,
+      pc = pigIcon(sk, PWD),
+      S = 5;
+    /* "VOCÊ" e "DESISTIU!" em duas linhas, grandes, na fonte do jogo; o circunflexo do Ê é desenhado por cima */
+    function linha(txt, acento) {
+      var t0 = pxText(txt, S, "#FFD54A", "#000"),
+        cv = document.createElement("canvas");
+      cv.width = t0.width;
+      cv.height = t0.height + 3 * S;
+      var c = cv.getContext("2d");
+      c.imageSmoothingEnabled = false;
+      c.drawImage(t0, 0, 3 * S);
+      if (acento)
+        [[2, 0], [1, 1], [3, 1]].forEach(function (p) {
+          c.fillStyle = "#000";
+          c.fillRect((acento * 7 + p[0]) * S + S, p[1] * S + S, S, S);
+          c.fillStyle = "#FFD54A";
+          c.fillRect((acento * 7 + p[0]) * S, p[1] * S, S, S);
+        });
+      cv.style.cssText = "display:block;image-rendering:pixelated;width:" + cv.width + "px;height:" + cv.height + "px";
+      return cv;
+    }
+    var tx = document.createElement("div");
+    tx.style.cssText = "position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0";
+    tx.appendChild(linha("VOCE", 3));
+    tx.appendChild(linha("DESISTIU!", 0));
+    ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;pointer-events:auto";
     ov.appendChild(tx);
-    var wr = document.createElement("div");
-    wr.style.cssText = "width:96px;height:" + (pc ? pc.cssH : 80) + "px;position:relative";
+    var ph = pc ? pc.cssH : 90,
+      wr = document.createElement("div");
+    wr.style.cssText = "position:absolute;left:50%;margin-left:-" + PWD / 2 + "px;bottom:15%;width:" + PWD + "px;height:" + ph + "px";
     if (pc) {
       pc.style.cssText = "position:absolute;left:0;top:0;width:" + pc.cssW + "px;height:" + pc.cssH + "px;opacity:0;image-rendering:pixelated;transform-origin:0% 100%";
       wr.appendChild(pc);
@@ -4050,10 +4060,9 @@
     document.body.appendChild(ov);
     var T = 3000,
       E = { duration: T, fill: "forwards", easing: "linear" },
-      ph = pc ? pc.cssH : 80,
-      lay = 48 + ph / 2;   /* desloca para o porquinho deitado ficar centrado */
+      lay = PWD / 2 + ph / 2;   /* desloca para o porquinho deitado ficar centrado */
     ov.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 1 }], E);
-    tx.animate([{ opacity: 0 }, { opacity: 0, offset: 0.14 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 1 }], E);
+    tx.animate([{ opacity: 0 }, { opacity: 0, offset: 0.12 }, { opacity: 1, offset: 0.18 }, { opacity: 1, offset: 1 }], E);
     if (pc)
       pc.animate(
         [
@@ -4062,7 +4071,7 @@
           { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.2 },
           { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.4 },
           { opacity: 1, transform: "translate(0,6px) rotate(0deg) scale(1.1,.86)", filter: "brightness(1)", offset: 0.45 },
-          { opacity: 1, transform: "translate(0,-20px) rotate(0deg) scale(.92,1.1)", filter: "brightness(1)", offset: 0.53 },
+          { opacity: 1, transform: "translate(0,-26px) rotate(0deg) scale(.92,1.1)", filter: "brightness(1)", offset: 0.53 },
           { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1.06,.94)", filter: "brightness(1)", offset: 0.6 },
           { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.64 },
           { opacity: 1, transform: "translate(" + lay * 0.12 + "px,0) rotate(-12deg) scale(1,1)", filter: "brightness(.95)", offset: 0.7 },
