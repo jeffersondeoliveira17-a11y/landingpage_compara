@@ -1922,7 +1922,7 @@
       HH = 400 + E,
       TDY = Math.round(E * 0.1) + 30 /* título */,
       PDY = Math.round(E * 0.4) /* porquinhos */,
-      BDY = E; /* INSERT COIN / PRESS START: rodapé */
+      BDY = E - 40; /* INSERT COIN / PRESS START: rodapé, 40 acima */
     x.clearRect(0, 0, W, HH);
     x.fillStyle = "#05050f";
     x.fillRect(0, 0, W, HH);
