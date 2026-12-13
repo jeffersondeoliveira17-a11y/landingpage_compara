@@ -421,9 +421,9 @@
     bigT = 0,
     bigK = 1,
     specCd = 8,
-    BIG = 2.87,
+    BIG = 2.66,   /* 63 x 1,18 x 2,66 = 198 px (eram 213) */
     SMALL = 0.5,
-    sizeF = 2.87,
+    sizeF = 2.66,
     BIGDUR = 8,
     /* punicao "controle invertido": ícone provisório (trocar depois pelo definitivo) */
     INV =
@@ -432,6 +432,8 @@
     /* cereja dourada (rara): ao pegar, vem uma fileira reta de 15 moedas */
     CER = "img/cereja-dourada.svg?v=2",
     BIG_ANV = "img/bigorna.svg?v=1",
+    /* melancia: no lugar da laranja (a laranja continua guardada em LARANJA, é só voltar a sortear "laranja") */
+    MELANCIA = "img/melancia.svg?v=1",
     CERN = 15,
     invT = 0,
     MACA =
@@ -3952,6 +3954,7 @@
     return e.clientX - r.left;
   }
   /* posição do dedo; com o controle invertido o espelho é feito em torno do centro da barra */
+  var fingerX = 0;   // ultima posicao do dedo: o porquinho segue o dedo mesmo enquanto cresce ou encolhe
   function ctlX(e) {
     var v = px(e);
     return invT > 0 ? BW - v : v;
@@ -3959,7 +3962,8 @@
   bar.addEventListener("pointerdown", function (e) {
     if (!open || state !== "play") return;
     dragging = true;
-    tx = ctlX(e) - PW / 2;
+    fingerX = ctlX(e);
+    tx = fingerX - PW / 2;
     if (fly === 1) liftPtr(e);
     try {
       bar.setPointerCapture(e.pointerId);
@@ -3967,7 +3971,8 @@
   });
   bar.addEventListener("pointermove", function (e) {
     if (dragging && open && state === "play") {
-      tx = ctlX(e) - PW / 2;
+      fingerX = ctlX(e);
+      tx = fingerX - PW / 2;
       if (fly === 1) liftPtr(e);
     }
   });
@@ -4228,7 +4233,10 @@
     var el2 = document.createElement("div"),
       w = bag ? 38 : 25,
       h = bag ? 39 : 24;
-    if (sp === "laranja") {
+    if (sp === "melancia") {
+      w = 34;
+      h = 39;
+    } else if (sp === "laranja") {
       w = 34;
       h = 36;
     } else if (sp === "maca") {
@@ -4256,7 +4264,9 @@
     el2.className = "cfcoin" + (bag ? " cfbag" : "");
     el2.style.backgroundImage =
       "url(" +
-      (sp === "laranja"
+      (sp === "melancia"
+        ? MELANCIA
+        : sp === "laranja"
         ? LARANJA
         : sp === "maca"
           ? MACA
@@ -4863,7 +4873,7 @@
       popup(px - 22, py, "INVERTIDO!");
       return;
     }
-    if (k === "laranja") {
+    if (k === "melancia" || k === "laranja") {
       sizeF = BIG;
       bigT = BIGDUR;
       popup(px - 14, py, "GIGANTE!");
@@ -4929,7 +4939,9 @@
       ph = PH * sc2,
       by = H - 55;
     if (!open) tx = baseX();
-    tx = Math.max(22, Math.min(BW - pw - 22, tx));
+    if (dragging && open && state === "play") tx = fingerX - pw / 2;   /* centro do porquinho (do tamanho que ele estiver) sob o dedo */
+    var mg = Math.max(4, 22 - (bigK - 1) * 9);   /* porquinho grande chega perto das bordas */
+    tx = Math.max(mg, Math.min(BW - pw - mg, tx));
     var prev = x;
     x += (tx - x) * Math.min(1, dt * (open ? 16 : 30));
     vx = (x - prev) / Math.max(dt, 0.001);
@@ -4954,7 +4966,7 @@
           if (miss > 0 && Math.random() < 0.22) spk = "estrela";
           else if (bigT <= 0 && lvScore >= 6) {
             var rr = Math.random();
-            if (rr < 0.07) spk = "laranja";
+            if (rr < 0.07) spk = "melancia";
             else if (rr < 0.14) spk = "maca";
             else if (rr < 0.2) spk = "tomate";
             else if (rr < 0.26 && lvScore >= 8) spk = "coracao";
@@ -5005,6 +5017,7 @@
           (c.sp === "estrela"
             ? " scaleX(" + Math.cos((c.fr += dt * 6)).toFixed(2) + ")"
             : c.sp === "laranja" ||
+              c.sp === "melancia" ||
               c.sp === "maca" ||
               c.sp === "tomate" ||
               c.sp === "coracao" ||
