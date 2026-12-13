@@ -4185,9 +4185,10 @@
     e.className = "cfleaf";
     e.src = LEAVES[0];
     /* parte das folhas cai na frente da grama (camada dentro do jogo, acima da grama) e some atras do chanfrado amarelo, que ja recorta o jogo todo */
-    var fr = Math.random() < 0.45,
-      LL = fr ? leafFront() : leafLayer();
-    if (!fr) leafClip(LL);
+    var APPM = window.CF_EXTRA != null, /* no app a tela e alta: todas as folhas caem ate o fim e somem por tras da grama */
+      fr = APPM ? false : Math.random() < 0.45,
+      LL = APPM ? leafApp() : fr ? leafFront() : leafLayer();
+    if (!fr && !APPM) leafClip(LL);
     LL.appendChild(e);
     var m = Math.floor(Math.random() * 3),
       d = Math.random() < 0.5 ? -1 : 1,
@@ -4213,6 +4214,17 @@
       rot: Math.random() * 360,
       vr: m == 1 ? d * (150 + Math.random() * 130) : 0,
     });
+  }
+  function leafApp() {
+    var F = document.getElementById("cfleavesa");
+    if (!F) {
+      F = document.createElement("div");
+      F.id = "cfleavesa";
+      /* z-index 2: acima do ceu, abaixo da grama (3) e do porquinho */
+      F.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:2";
+      bar.appendChild(F);
+    }
+    return F;
   }
   function leafFront() {
     var F = document.getElementById("cfleavesf");
@@ -4328,7 +4340,7 @@
         "px) rotate(" +
         Math.round(rt) +
         "deg)";
-      if (l.y > (l.fr ? 480 : 400)) {
+      if (l.y > (window.CF_EXTRA != null ? H + 24 : l.fr ? 480 : 400)) {
         l.el.remove();
         leaves.splice(i, 1);
       }
