@@ -1582,7 +1582,7 @@
         "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
         Math.round(mx + o.x0 * 0.5 * k) +
         "px;top:" +
-        Math.round(my + o.y0 * 0.5 * k) +
+        Math.round(my + o.y0 * 0.5 * k + 40) +
         "px;width:" +
         Math.round(o.w * 0.5 * k) +
         "px;height:" +
