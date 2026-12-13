@@ -1582,7 +1582,7 @@
         "position:absolute;pointer-events:none;image-rendering:pixelated;left:" +
         Math.round(mx + o.x0 * 0.5 * k) +
         "px;top:" +
-        Math.round(my + o.y0 * 0.5 * k + 40) +
+        Math.round(my + o.y0 * 0.5 * k + 100) +
         "px;width:" +
         Math.round(o.w * 0.5 * k) +
         "px;height:" +
@@ -1920,8 +1920,8 @@
       ox = INT.ox || 0;
     var E = window.CF_EXTRA || 0,
       HH = 400 + E,
-      TDY = Math.round(E * 0.1) + 30 /* título */,
-      PDY = Math.round(E * 0.4) /* porquinhos */,
+      TDY = Math.round(E * 0.1) + 70 /* título */,
+      PDY = Math.round(E * 0.4) + 80 /* porquinhos */,
       BDY = E - 40; /* INSERT COIN / PRESS START: rodapé, 40 acima */
     x.clearRect(0, 0, W, HH);
     x.fillStyle = "#05050f";
