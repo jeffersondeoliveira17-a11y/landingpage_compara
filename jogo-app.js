@@ -4003,6 +4003,48 @@
       else if (a === "next") nextLevel();
     });
   });
+
+  /* saida suave: a tela escurece, o porquinho aparece, vira de costas (desistiu) e some; depois avisa o app */
+  var adeusOn = false;
+  window.__cfAdeus = function (done) {
+    if (adeusOn) return;
+    adeusOn = true;
+    var sk = pv.getAttribute("data-skin") === "laranja" ? "laranja" : "azul",
+      ov = document.createElement("div"),
+      pc = pigIcon(sk, 96),
+      tx = document.createElement("div");
+    ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:auto";
+    tx.textContent = "ATE A PROXIMA!";
+    tx.style.cssText = "font:700 15px 'Press Start 2P',ui-monospace,monospace;letter-spacing:1px;color:#FFE27A;opacity:0;text-shadow:2px 2px 0 #000";
+    if (pc) {
+      pc.style.cssText = "width:" + pc.cssW + "px;height:" + pc.cssH + "px;opacity:0;image-rendering:pixelated;transform-origin:50% 100%";
+      ov.appendChild(pc);
+    }
+    ov.appendChild(tx);
+    document.body.appendChild(ov);
+    var T = 1700,
+      E = { duration: T, fill: "forwards", easing: "linear" };
+    ov.animate([{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 1, offset: 1 }], E);
+    tx.animate([{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.35 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 1 }], E);
+    if (pc)
+      pc.animate(
+        [
+          { opacity: 0, transform: "translateY(10px) scale(.4,.4)", filter: "brightness(1)", offset: 0 },
+          { opacity: 1, transform: "translateY(0) scale(1.12,.9)", filter: "brightness(1)", offset: 0.2 },
+          { opacity: 1, transform: "translateY(0) scale(1,1)", filter: "brightness(1)", offset: 0.28 },
+          { opacity: 1, transform: "translateY(-16px) scale(.85,1.1)", filter: "brightness(1)", offset: 0.38 },
+          { opacity: 1, transform: "translateY(0) scale(0,1)", filter: "brightness(.8)", offset: 0.46 },
+          { opacity: 1, transform: "translateY(0) scale(-1,1)", filter: "brightness(.5) saturate(.7)", offset: 0.56 },
+          { opacity: 1, transform: "translateY(0) scale(-1,1)", filter: "brightness(.5) saturate(.7)", offset: 0.72 },
+          { opacity: 0, transform: "translateY(-30px) scale(-.35,.35)", filter: "brightness(.4) saturate(.6)", offset: 1 },
+        ],
+        E
+      );
+    setTimeout(function () {
+      adeusOn = false;
+      if (done) done();
+    }, T);
+  };
   var cfx = document.getElementById("cfx");
   cfx.addEventListener("pointerdown", function (e) {
     e.stopPropagation();
