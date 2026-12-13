@@ -2109,7 +2109,7 @@
     insertCoin();
   });
   var RIVAIS = [
-    ["PAULO", 482],
+    ["CRIS", 482],
     ["MARTA", 455],
     ["RUI", 431],
     ["LUCIA", 398],
