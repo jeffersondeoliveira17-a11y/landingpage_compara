@@ -4032,7 +4032,7 @@
       pc = pigIcon(sk, PWD),
       S = 5;
     /* "VOCÊ" e "DESISTIU!" em duas linhas, grandes, na fonte do jogo; o circunflexo do Ê é desenhado por cima */
-    function linha(txt, acento) {
+    function linha(txt, acento, S) {
       var t0 = pxText(txt, S, "#FFD54A", "#000"),
         cv = document.createElement("canvas");
       cv.width = t0.width;
@@ -4052,40 +4052,50 @@
     }
     var tx = document.createElement("div");
     tx.style.cssText = "position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0";
-    tx.appendChild(linha("VOCE", 3));
-    tx.appendChild(linha("DESISTIU!", 0));
+    tx.appendChild(linha("VOCE", 3, 5));
+    tx.appendChild(linha("DESISTIU!", 0, 4));
     ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;pointer-events:auto";
     ov.appendChild(tx);
     var ph = pc ? pc.cssH : 90,
       wr = document.createElement("div");
-    wr.style.cssText = "position:absolute;left:50%;margin-left:-" + PWD / 2 + "px;bottom:15%;width:" + PWD + "px;height:" + ph + "px";
+    wr.style.cssText = "position:absolute;left:50%;margin-left:-" + PWD / 2 + "px;bottom:21%;width:" + PWD + "px;height:" + ph + "px";
     if (pc) {
       pc.style.cssText = "position:absolute;left:0;top:0;width:" + pc.cssW + "px;height:" + pc.cssH + "px;opacity:0;image-rendering:pixelated;transform-origin:0% 100%";
       wr.appendChild(pc);
     }
     ov.appendChild(wr);
     document.body.appendChild(ov);
-    var T = 3000,
+    var T = 3600,
       E = { duration: T, fill: "forwards", easing: "linear" },
       lay = PWD / 2 + ph / 2;   /* desloca para o porquinho deitado ficar centrado */
-    ov.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 1 }], E);
-    tx.animate([{ opacity: 0 }, { opacity: 0, offset: 0.12 }, { opacity: 1, offset: 0.18 }, { opacity: 1, offset: 1 }], E);
+    ov.animate([{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1, offset: 1 }], E);
+    tx.animate([{ opacity: 0 }, { opacity: 0, offset: 0.1 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 1 }], E);
+    function K(o, x, y, r, sx, sy, br, ez) {
+      return { opacity: o === 0 ? 0 : 1, transform: "translate(" + x + "px," + y + "px) rotate(" + r + "deg) scale(" + sx + "," + sy + ")", filter: "brightness(" + br + ")", offset: o === 0 ? 0 : o, easing: ez || "ease-out" };
+    }
     if (pc)
       pc.animate(
         [
-          { opacity: 0, transform: "translate(0,10px) rotate(0deg) scale(.4,.4)", filter: "brightness(1)", offset: 0 },
-          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1.1,.92)", filter: "brightness(1)", offset: 0.14 },
-          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.2 },
-          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.4 },
-          { opacity: 1, transform: "translate(0,6px) rotate(0deg) scale(1.1,.86)", filter: "brightness(1)", offset: 0.45 },
-          { opacity: 1, transform: "translate(0,-26px) rotate(0deg) scale(.92,1.1)", filter: "brightness(1)", offset: 0.53 },
-          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1.06,.94)", filter: "brightness(1)", offset: 0.6 },
-          { opacity: 1, transform: "translate(0,0) rotate(0deg) scale(1,1)", filter: "brightness(1)", offset: 0.64 },
-          { opacity: 1, transform: "translate(" + lay * 0.12 + "px,0) rotate(-12deg) scale(1,1)", filter: "brightness(.95)", offset: 0.7 },
-          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-96deg) scale(1,1)", filter: "brightness(.75)", offset: 0.77 },
-          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-88deg) scale(1,1)", filter: "brightness(.7)", offset: 0.81 },
-          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-90deg) scale(1,1)", filter: "brightness(.65)", offset: 0.85 },
-          { opacity: 1, transform: "translate(" + lay + "px,0) rotate(-90deg) scale(1,1)", filter: "brightness(.65)", offset: 1 },
+          K(0, 0, 10, 0, 0.4, 0.4, 1),
+          K(0.09, 0, 0, 0, 1.1, 0.92, 1),
+          K(0.13, 0, 0, 0, 1, 1, 1, "ease-in-out"),
+          K(0.3, 0, 0, 0, 1, 1, 1, "ease-in"),
+          /* agacha, toma o susto e pula pra tras */
+          K(0.35, 0, 6, 0, 1.12, 0.84, 1),
+          K(0.41, lay * 0.04, -38, 5, 0.92, 1.12, 1, "ease-in-out"),
+          K(0.45, lay * 0.12, -34, -8, 0.96, 1.04, 0.97, "ease-in"),
+          /* cai tombando de lado */
+          K(0.5, lay * 0.55, -10, -62, 1, 1, 0.88, "ease-in"),
+          K(0.535, lay, 0, -99, 1.03, 0.96, 0.78, "ease-out"),
+          /* quica um pouquinho e assenta */
+          K(0.58, lay, -11, -82, 1, 1, 0.72, "ease-in"),
+          K(0.62, lay, 0, -92, 1.02, 0.98, 0.68, "ease-out"),
+          K(0.66, lay, -2, -89, 1, 1, 0.65, "ease-in-out"),
+          K(0.7, lay, 0, -90, 1, 1, 0.65, "ease-in-out"),
+          /* ufa: respira fundo */
+          K(0.8, lay, 0, -90, 1.035, 1.035, 0.65, "ease-in-out"),
+          K(0.9, lay, 0, -90, 1, 1, 0.65, "ease-in-out"),
+          K(1, lay, 0, -90, 1, 1, 0.65),
         ],
         E
       );
