@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apagar conta · Compara</title>
+    <meta name="description" content="Peça a exclusão da sua conta e dos seus dados no app Compara." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="img/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Roboto, system-ui, sans-serif;
+        color: #102532;
+        background: #f4f6f7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header { padding: 22px 20px 0; text-align: center; }
+      header img { height: 44px; width: auto; }
+      main { flex: 1; display: flex; justify-content: center; padding: 28px 16px 48px; }
+      .cartao {
+        width: 100%;
+        max-width: 520px;
+        background: #fff;
+        border: 1.5px solid #e6ebee;
+        border-radius: 22px;
+        padding: 30px 26px;
+        align-self: flex-start;
+        box-shadow: 0 18px 50px rgba(16, 37, 50, 0.08);
+      }
+      h1 { margin: 0 0 10px; font-size: 26px; font-weight: 900; letter-spacing: -0.01em; }
+      p { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: #3c4f5a; }
+      ul { margin: 0 0 16px; padding-left: 20px; color: #3c4f5a; font-size: 15px; line-height: 1.55; }
+      label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; margin: 18px 0 6px; }
+      input[type="email"] {
+        width: 100%;
+        min-height: 52px;
+        border: 1.5px solid #cfd8dd;
+        border-radius: 14px;
+        padding: 0 14px;
+        font: inherit;
+        font-size: 16px;
+        color: #102532;
+      }
+      input[type="email"]:focus { outline: 3px solid #bfe3da; border-color: #16a085; }
+      button {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 14px;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        background: #102532;
+        color: #fff;
+      }
+      button.perigo { background: #d8473f; }
+      button.claro { background: #fff; color: #102532; border: 1.5px solid #cfd8dd; }
+      button:disabled { opacity: 0.55; cursor: default; }
+      .aviso {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #f4f6f7;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #3c4f5a;
+      }
+      .ok { background: #e4f5f1; color: #0d5c4d; }
+      .erro { background: #fceae9; color: #8f2a24; }
+      .email-grande { font-weight: 700; color: #102532; word-break: break-all; }
+      .rodape { text-align: center; padding: 0 16px 28px; font-size: 13px; color: #7a8a94; }
+      .rodape a { color: #7a8a94; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/"><img src="img/logo.webp" alt="Compara" /></a>
+    </header>
+
+    <main>
+      <div class="cartao">
+        <!-- passo 1: pedir o e-mail -->
+        <section id="passo-pedir">
+          <h1>Apagar minha conta</h1>
+          <p>
+            Digite o e-mail da sua conta. Enviamos para ele uma mensagem com um link para você
+            confirmar a exclusão.
+          </p>
+          <ul>
+            <li>Apagamos o seu login, perfil, conferências, listas, despensa e produtos seguidos.</li>
+            <li>Não dá para desfazer.</li>
+          </ul>
+          <form id="form-pedir" novalidate>
+            <label for="email">E-MAIL DA CONTA</label>
+            <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com" required />
+            <button id="btn-pedir" type="submit">Enviar link de confirmação</button>
+          </form>
+          <div id="msg-pedir" class="aviso" hidden></div>
+        </section>
+
+        <!-- passo 2: confirmar (a pessoa chegou pelo link do e-mail) -->
+        <section id="passo-confirmar" hidden>
+          <h1>Confirmar exclusão</h1>
+          <p>Você vai apagar a conta <span id="email-conta" class="email-grande"></span>.</p>
+          <p>
+            Vamos apagar o seu login e tudo o que está ligado a ele: perfil, conferências, listas, despensa e
+            produtos seguidos. Isso não pode ser desfeito.
+          </p>
+          <button id="btn-apagar" class="perigo" type="button">Apagar minha conta definitivamente</button>
+          <button id="btn-cancelar" class="claro" type="button">Cancelar</button>
+          <div id="msg-confirmar" class="aviso" hidden></div>
+        </section>
+
+        <!-- passo 3: pronto -->
+        <section id="passo-pronto" hidden>
+          <h1>Conta apagada</h1>
+          <p>Sua conta e os dados ligados a ela foram apagados. Obrigado por ter usado o Compara.</p>
+          <p><a href="/">Voltar ao site</a></p>
+        </section>
+
+        <div class="aviso">
+          O Compara não solicita dados sensíveis, como CPF, RG ou documentos. Para apagar a conta, só usamos o
+          e-mail que você cadastrou.
+        </div>
+      </div>
+    </main>
+
+    <div class="rodape">Compara · <a href="/">compara.app.br</a></div>
+
+    <script>
+      (function () {
+        var BASE = "https://ckhaolaprrtvwoadnnty.supabase.co";
+        var KEY = "sb_publishable_IKeSK1S2R-oF-5NqMvHvgQ_FwX69N1A";
+        var VOLTA = "https://compara.app.br/apagar-conta.html";
+        function $(id) { return document.getElementById(id); }
+        function mostra(id) {
+          ["passo-pedir", "passo-confirmar", "passo-pronto"].forEach(function (p) { $(p).hidden = p !== id; });
+        }
+        function msg(el, texto, tipo) {
+          el.hidden = false;
+          el.className = "aviso" + (tipo ? " " + tipo : "");
+          el.textContent = texto;
+        }
+
+        // 1) a pessoa chegou pelo link do e-mail? (o Supabase devolve o login no endereço, depois do #)
+        var hash = location.hash ? location.hash.slice(1) : "";
+        var p = {};
+        hash.split("&").forEach(function (kv) {
+          var i = kv.indexOf("=");
+          if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+        });
+        var token = p.access_token || null;
+        if (hash) history.replaceState(null, "", location.pathname); // tira o login do endereço
+
+        if (token) {
+          var email = "";
+          try {
+            var corpo = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+            email = corpo.email || "";
+          } catch (e) { /* sem e-mail para mostrar */ }
+          $("email-conta").textContent = email || "ligada a este link";
+          mostra("passo-confirmar");
+        } else if (p.error) {
+          mostra("passo-pedir");
+          msg($("msg-pedir"), "Esse link venceu ou já foi usado. Peça um novo abaixo.", "erro");
+        }
+
+        // 2) pedir o link
+        $("form-pedir").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var e = $("email").value.trim().toLowerCase();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) {
+            msg($("msg-pedir"), "Digite um e-mail válido, como nome@email.com.", "erro");
+            return;
+          }
+          var b = $("btn-pedir");
+          b.disabled = true;
+          b.textContent = "Enviando…";
+          fetch(BASE + "/auth/v1/otp?redirect_to=" + encodeURIComponent(VOLTA), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", apikey: KEY },
+            body: JSON.stringify({ email: e, create_user: false }),
+          })
+            .then(function (r) {
+              b.disabled = false;
+              b.textContent = "Enviar link de confirmação";
+              if (r.status === 429) {
+                msg($("msg-pedir"), "Muitas tentativas. Espere alguns minutos e tente de novo.", "erro");
+                return;
+              }
+              if (r.status >= 500) {
+                msg($("msg-pedir"), "Não deu certo agora. Tente de novo em instantes.", "erro");
+                return;
+              }
+              // mesma resposta exista a conta ou não, para não revelar quem usa o app
+              msg(
+                $("msg-pedir"),
+                "Se esse e-mail tiver uma conta, enviamos um link para confirmar a exclusão. Olhe também o spam. O link vale por pouco tempo.",
+                "ok",
+              );
+            })
+            .catch(function () {
+              b.disabled = false;
+              b.textContent = "Enviar link de confirmação";
+              msg($("msg-pedir"), "Sem conexão com a internet. Tente de novo.", "erro");
+            });
+        });
+
+        // 3) confirmar e apagar
+        $("btn-cancelar").addEventListener("click", function () { location.href = "/"; });
+        $("btn-apagar").addEventListener("click", function () {
+          var b = $("btn-apagar");
+          b.disabled = true;
+          b.textContent = "Apagando…";
+          fetch(BASE + "/functions/v1/apagar-conta", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + token },
+            body: JSON.stringify({ confirmar: true }),
+          })
+            .then(function (r) {
+              if (r.ok) { token = null; mostra("passo-pronto"); return; }
+              b.disabled = false;
+              b.textContent = "Apagar minha conta definitivamente";
+              msg(
+                $("msg-confirmar"),
+                r.status === 401
+                  ? "Esse link venceu. Volte e peça um novo."
+                  : "Não deu certo agora. Tente de novo em instantes.",
+                "erro",
+              );
+            })
+            .catch(function () {
+              b.disabled = false;
+              b.textContent = "Apagar minha conta definitivamente";
+              msg($("msg-confirmar"), "Sem conexão com a internet. Tente de novo.", "erro");
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>
