@@ -98,10 +98,10 @@
       }
       .lagrima { animation: lagrima 3.6s ease-in infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
       @keyframes lagrima {
-        0%, 30% { opacity: 0; transform: translateY(0) scale(0.6); }
-        42% { opacity: 0.95; transform: translateY(2px) scale(1); }
-        85% { opacity: 0.9; transform: translateY(26px) scale(1); }
-        100% { opacity: 0; transform: translateY(32px) scale(0.9); }
+        0%, 25% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+        40% { opacity: 0.95; transform: translate(0, 1px) scale(1); }
+        85% { opacity: 0.85; transform: translate(-1px, 7px) scale(1); }
+        100% { opacity: 0; transform: translate(-1px, 9px) scale(0.9); }
       }
       @media (prefers-reduced-motion: reduce) { .pupila, .lagrima { animation: none; } .lagrima { opacity: 0.9; } }
       [hidden] { display: none !important; }
@@ -169,7 +169,7 @@
               <g>
                 <circle cx="213.5" cy="153.3" r="9.6" fill="#D2E49B" clip-path="url(#tri-d)" mask="url(#pm-d)" />
               </g>
-              <path class="lagrima" d="M150 160 C145 169 145 175 150 178 C155 175 155 169 150 160 Z" fill="#CFEFFF" />
+              <path class="lagrima" d="M144 155 C140.5 161 140.5 165 144 167 C147.5 165 147.5 161 144 155 Z" fill="#CFEFFF" />
             </svg>
           </div>
           <h1>Conta apagada</h1>
