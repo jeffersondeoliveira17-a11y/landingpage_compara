@@ -82,6 +82,28 @@
       .email-grande { font-weight: 700; color: #102532; word-break: break-all; }
       .rodape { text-align: center; padding: 0 16px 28px; font-size: 13px; color: #7a8a94; }
       .rodape a { color: #7a8a94; }
+      /* tela "Conta apagada": porquinho triste no lugar do logotipo, cartão mais centralizado */
+      body.pronto header { display: none; }
+      body.pronto main { align-items: center; padding-top: 8vh; padding-bottom: 12vh; }
+      body.pronto .cartao { align-self: center; text-align: center; }
+      .porco-triste { position: relative; width: 190px; margin: 4px auto 14px; }
+      .porco-triste img { display: block; width: 100%; height: auto; }
+      .porco-triste svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .pupila { animation: olhar 5.2s ease-in-out infinite; }
+      @keyframes olhar {
+        0%, 12% { transform: translate(0, 1.2px); }
+        30%, 44% { transform: translate(-3.2px, 2.2px); }
+        62%, 76% { transform: translate(3.2px, 2.2px); }
+        92%, 100% { transform: translate(0, 1.2px); }
+      }
+      .lagrima { animation: lagrima 3.6s ease-in infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+      @keyframes lagrima {
+        0%, 30% { opacity: 0; transform: translateY(0) scale(0.6); }
+        42% { opacity: 0.95; transform: translateY(2px) scale(1); }
+        85% { opacity: 0.9; transform: translateY(26px) scale(1); }
+        100% { opacity: 0; transform: translateY(32px) scale(0.9); }
+      }
+      @media (prefers-reduced-motion: reduce) { .pupila, .lagrima { animation: none; } .lagrima { opacity: 0.9; } }
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -126,6 +148,24 @@
 
         <!-- passo 3: pronto -->
         <section id="passo-pronto" hidden>
+          <div class="porco-triste" aria-hidden="true">
+            <img src="img/porco-azul-sem-olhos.png?v=2" alt="" />
+            <svg viewBox="0 0 360 296" preserveAspectRatio="none">
+              <defs>
+                <clipPath id="tri-e"><polygon points="140,153 166,141 166,175 140,175" /></clipPath>
+                <clipPath id="tri-d"><polygon points="200,144 228,157 228,178 200,178" /></clipPath>
+              </defs>
+              <g>
+                <circle cx="153.8" cy="150.2" r="9.6" fill="#D2E49B" clip-path="url(#tri-e)" />
+                <circle class="pupila" cx="153.8" cy="152" r="3.9" fill="#0F4A57" clip-path="url(#tri-e)" />
+              </g>
+              <g>
+                <circle cx="213.5" cy="153.3" r="9.6" fill="#D2E49B" clip-path="url(#tri-d)" />
+                <circle class="pupila" cx="213.5" cy="155" r="3.9" fill="#0F4A57" clip-path="url(#tri-d)" />
+              </g>
+              <path class="lagrima" d="M150 160 C145 169 145 175 150 178 C155 175 155 169 150 160 Z" fill="#CFEFFF" />
+            </svg>
+          </div>
           <h1>Conta apagada</h1>
           <p>Sua conta e os dados ligados a ela foram apagados. Obrigado por ter usado o Compara.</p>
           <p><a href="/">Voltar ao site</a></p>
@@ -231,7 +271,7 @@
             body: JSON.stringify({ confirmar: true }),
           })
             .then(function (r) {
-              if (r.ok) { token = null; mostra("passo-pronto"); return; }
+              if (r.ok) { token = null; document.body.classList.add("pronto"); mostra("passo-pronto"); return; }
               b.disabled = false;
               b.textContent = "Apagar minha conta definitivamente";
               msg(
