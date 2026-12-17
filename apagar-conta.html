@@ -153,15 +153,21 @@
             <svg viewBox="0 0 360 296" preserveAspectRatio="none">
               <defs>
                 <clipPath id="tri-e"><polygon points="140,153 166,141 166,175 140,175" /></clipPath>
+                <mask id="pm-e" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296">
+                  <rect width="360" height="296" fill="#fff" />
+                  <circle class="pupila" cx="153.8" cy="151.4" r="3.7" fill="#000" />
+                </mask>
+                <mask id="pm-d" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="296">
+                  <rect width="360" height="296" fill="#fff" />
+                  <circle class="pupila" cx="213.5" cy="154.5" r="3.9" fill="#000" />
+                </mask>
                 <clipPath id="tri-d"><polygon points="200,144 228,157 228,178 200,178" /></clipPath>
               </defs>
               <g>
-                <circle cx="153.8" cy="150.2" r="9.6" fill="#D2E49B" clip-path="url(#tri-e)" />
-                <circle class="pupila" cx="153.8" cy="152" r="3.9" fill="#0F4A57" clip-path="url(#tri-e)" />
+                <circle cx="153.8" cy="150.2" r="9.6" fill="#D2E49B" clip-path="url(#tri-e)" mask="url(#pm-e)" />
               </g>
               <g>
-                <circle cx="213.5" cy="153.3" r="9.6" fill="#D2E49B" clip-path="url(#tri-d)" />
-                <circle class="pupila" cx="213.5" cy="155" r="3.9" fill="#0F4A57" clip-path="url(#tri-d)" />
+                <circle cx="213.5" cy="153.3" r="9.6" fill="#D2E49B" clip-path="url(#tri-d)" mask="url(#pm-d)" />
               </g>
               <path class="lagrima" d="M150 160 C145 169 145 175 150 178 C155 175 155 169 150 160 Z" fill="#CFEFFF" />
             </svg>
