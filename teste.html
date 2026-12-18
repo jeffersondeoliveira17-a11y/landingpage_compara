@@ -37,7 +37,7 @@
   .aviso{background:#fff7dd;border:2px solid #102532;border-radius:14px;padding:14px 16px;margin-top:14px}
   .aviso .tit{display:block;margin-bottom:4px;font-size:17px}
   a{color:#102532;font-weight:700}
-  .peq{font-size:14px;margin-top:14px;text-align:center}
+  .peq{font-size:17px;margin-top:14px;text-align:center}
 @keyframes pisca {
         0% {
           transform: scaleY(1);
@@ -186,18 +186,112 @@
 .pig img{display:block;width:100%;height:auto}
 .pig svg{position:absolute;left:0;top:0;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.pig,.hv-mo0,.hv-mo1,.eye-g{animation:none}}
+@keyframes oc-b0 {
+        0% {
+          transform: translate(4.1px, 5.6px);
+          stroke-width: 0.001px;
+        }
+        14.14% {
+          transform: translate(4.1px, 5.6px);
+        }
+        14.43% {
+          transform: translate(7.5px, 0px);
+        }
+        35.57% {
+          transform: translate(7.5px, 0px);
+        }
+        35.86% {
+          transform: translate(0px, 7.5px);
+        }
+        60.57% {
+          transform: translate(0px, 7.5px);
+        }
+        60.86% {
+          transform: translate(0px, 0px);
+        }
+        82% {
+          transform: translate(0px, 0px);
+        }
+        82.29% {
+          transform: translate(-7.5px, 0px);
+        }
+        96.29% {
+          transform: translate(-7.5px, 0px);
+        }
+        96.57% {
+          transform: translate(4.1px, 5.6px);
+        }
+        100% {
+          transform: translate(4.1px, 5.6px);
+          stroke-width: 0.002px;
+        }
+      }
+@keyframes oc-b1 {
+        0% {
+          transform: translate(-4px, 5.7px);
+          stroke-width: 0.001px;
+        }
+        14.14% {
+          transform: translate(-4px, 5.7px);
+        }
+        14.43% {
+          transform: translate(7.5px, 0px);
+        }
+        35.57% {
+          transform: translate(7.5px, 0px);
+        }
+        35.86% {
+          transform: translate(0px, 7.5px);
+        }
+        60.57% {
+          transform: translate(0px, 7.5px);
+        }
+        60.86% {
+          transform: translate(0px, 0px);
+        }
+        82% {
+          transform: translate(0px, 0px);
+        }
+        82.29% {
+          transform: translate(-7.5px, 0px);
+        }
+        96.29% {
+          transform: translate(-7.5px, 0px);
+        }
+        96.57% {
+          transform: translate(-4px, 5.7px);
+        }
+        100% {
+          transform: translate(-4px, 5.7px);
+          stroke-width: 0.002px;
+        }
+      }
+.hv-b0{animation:oc-b0 14s linear infinite}
+.hv-b1{animation:oc-b1 14s linear infinite}
+@media (prefers-reduced-motion:reduce){.hv-b0,.hv-b1{animation:none}}
+.pig.b{display:none}
+.pig.b.on{display:block}
+.pig.o.off{display:none}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="pig"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho do Compara" /><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet">
+    <div class="pig o"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho do Compara" /><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet">
         <defs>
           <mask id="ho0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff" /><circle class="hv-mo0" cx="148.4" cy="162.6" r="4" fill="#000" /></mask>
           <mask id="ho1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff" /><circle class="hv-mo1" cx="203.3" cy="160.3" r="4.1" fill="#000" /></mask>
         </defs>
         <g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#ho0)" /></g>
         <g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#ho1)" /></g>
+      </svg></div>
+    <div class="pig b"><img src="img/porco-azul-sem-olhos.png?v=3" alt="Porquinho do Compara" /><svg aria-hidden="true" viewBox="0 0 360 302" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <mask id="hb0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="302"><rect width="360" height="302" fill="#fff" /><circle class="hv-b0" cx="153.8" cy="150.2" r="3.7" fill="#000" /></mask>
+          <mask id="hb1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="302"><rect width="360" height="302" fill="#fff" /><circle class="hv-b1" cx="213.5" cy="153.3" r="3.9" fill="#000" /></mask>
+        </defs>
+        <g class="eye-g"><circle cx="153.8" cy="150.2" r="9.6" fill="#D2E49B" mask="url(#hb0)" /></g>
+        <g class="eye-g"><circle cx="213.5" cy="153.3" r="9.6" fill="#D2E49B" mask="url(#hb1)" /></g>
       </svg></div>
     <h1>Teste o Compara</h1>
     <p class="sub">Obrigado por ajudar! É rápido.</p>
@@ -207,19 +301,21 @@
     <h2>Como instalar</h2>
     <ol>
       <li>Use um <b>celular Android</b> e entre na Play Store com o <b>mesmo Gmail</b> que você nos passou.</li>
-      <li>Toque no botão abaixo e depois em <b>“Tornar-se testador”</b>.</li>
+      <li>Toque em <b>“Seguir”</b>, no fim desta página, e depois em <b>“Tornar-se testador”</b>.</li>
       <li>Toque em <b>“Baixar na Google Play”</b> e instale.</li>
     </ol>
-    <a class="btn" href="https://play.google.com/apps/testing/compara.app">Quero testar</a>
   </section>
 
   <section class="aviso">
     <b class="tit">Vai comprar fora de Barueri e Taubaté?</b>
     Hoje só temos os mercados dessas duas cidades cadastrados. Se você for testar em outro lugar, <b>antes de ir</b> nos mande por e-mail o <b>nome do mercado, o endereço (ou o bairro) e a cidade</b>. A gente cadastra a rede para o app reconhecer a loja.
-    <div class="peq" style="text-align:left;margin-top:8px">Envie para <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></div>
+    <div class="peq" style="text-align:left;margin-top:8px;font-size:17px">Envie para <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></div>
   </section>
+
+  <a class="btn" href="https://play.google.com/apps/testing/compara.app">Seguir</a>
 
   <p class="peq">Dica: faça uma compra pequena primeiro, para conhecer o app com calma.<br />Qualquer dúvida: <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></p>
 </main>
+<script>try{if(Math.random()<0.5){document.querySelector('.pig.o').classList.add('off');document.querySelector('.pig.b').classList.add('on')}}catch(e){}</script>
 </body>
 </html>
