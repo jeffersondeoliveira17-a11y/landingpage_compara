@@ -176,16 +176,9 @@
 .hv-mo0{animation:oc-mo0 14s linear infinite}
 .hv-mo1{animation:oc-mo1 14s linear infinite}
 .eye-g{transform-box:fill-box;transform-origin:center;animation:pisca 14s linear infinite}
-@keyframes pulinho{0%,62%,100%{transform:translateY(0) scale(1,1)}
-  66%{transform:translateY(0) scale(1.06,.92)}
-  74%{transform:translateY(-16px) scale(.97,1.04)}
-  82%{transform:translateY(0) scale(1.05,.94)}
-  88%{transform:translateY(-7px) scale(1,1)}
-  94%{transform:translateY(0) scale(1.02,.98)}}
-.pig{width:150px;margin:0 auto;position:relative;transform-origin:50% 100%;animation:pulinho 3.6s ease-in-out infinite}
 .pig img{display:block;width:100%;height:auto}
 .pig svg{position:absolute;left:0;top:0;width:100%;height:100%}
-@media (prefers-reduced-motion:reduce){.pig,.hv-mo0,.hv-mo1,.eye-g{animation:none}}
+@media (prefers-reduced-motion:reduce){.hv-mo0,.hv-mo1,.eye-g{animation:none}}
 @keyframes oc-b0 {
         0% {
           transform: translate(4.1px, 5.6px);
@@ -269,17 +262,23 @@
 .hv-b0{animation:oc-b0 14s linear infinite}
 .hv-b1{animation:oc-b1 14s linear infinite}
 @media (prefers-reduced-motion:reduce){.hv-b0,.hv-b1{animation:none}}
-.pig.b{display:none}
-.pig.b.on{display:block}
-.pig.o.off{display:none}
 .btn .setas{margin-left:8px;font-size:22px;line-height:1;letter-spacing:-2px}
 body.azul .btn{background:#E67E22;color:#102532}
+
+.stage{display:flex;justify-content:center;padding-top:34px}
+.pv{display:inline-block;position:relative;line-height:0;padding-bottom:3%;width:150px}
+.pigwrap{display:block;transform-origin:50% 100%;will-change:transform}
+.pig{width:150px;position:relative}
+.pigwrap .b{display:none}
+.pigwrap.azulOn .b{display:block}
+.pigwrap.azulOn .o{display:none}
+.pv-s{position:absolute;left:14%;right:14%;bottom:0;height:7%;border-radius:50%;background:#0b1b24;opacity:.22;pointer-events:none}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="pig o"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho do Compara" /><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet">
+    <div class="stage"><div class="pv"><div class="pigwrap" id="pigwrap"><div class="pig o"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho do Compara" /><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet">
         <defs>
           <mask id="ho0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff" /><circle class="hv-mo0" cx="148.4" cy="162.6" r="4" fill="#000" /></mask>
           <mask id="ho1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff" /><circle class="hv-mo1" cx="203.3" cy="160.3" r="4.1" fill="#000" /></mask>
@@ -294,7 +293,7 @@ body.azul .btn{background:#E67E22;color:#102532}
         </defs>
         <g class="eye-g"><circle cx="153.8" cy="150.2" r="9.6" fill="#D2E49B" mask="url(#hb0)" /></g>
         <g class="eye-g"><circle cx="213.5" cy="153.3" r="9.6" fill="#D2E49B" mask="url(#hb1)" /></g>
-      </svg></div>
+      </svg></div></div><i class="pv-s" id="pigsombra"></i></div></div>
     <h1>Teste o Compara</h1>
     <p class="sub">Obrigado por ajudar! É rápido.</p>
   </header>
@@ -318,6 +317,43 @@ body.azul .btn{background:#E67E22;color:#102532}
 
   <p class="peq">Dica: faça uma compra pequena primeiro, para conhecer o app com calma.<br />Qualquer dúvida: <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></p>
 </main>
-<script>try{if(Math.random()<0.5){document.querySelector('.pig.o').classList.add('off');document.querySelector('.pig.b').classList.add('on');document.body.classList.add('azul')}}catch(e){}</script>
+<script>
+(function(){
+  var wrap=document.getElementById("pigwrap"),sh=document.getElementById("pigsombra");
+  if(!wrap)return;
+  try{ if(Math.random()<0.5){ wrap.classList.add("azulOn"); } }catch(e){}
+  // botão: porquinho que entra laranja -> botão azul; entra azul -> botão laranja (fixo, não muda com a troca)
+  try{ if(wrap.classList.contains("azulOn")){ document.body.classList.add("azul"); } else { document.body.classList.remove("azul"); } }catch(e){}
+  if(!wrap.animate||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var HS=[7,15,25],TILT=[2,3,5],LS=[1,1.3,1.7],SQ=[[1.03,.96],[1.06,.92],[1.1,.88]],cur=[];
+  var O=[0,.16,.38,.58,.84,.92,.97,1];
+  function P(y,r,x,z){return "translateY("+(-y)+"%) rotate("+r+"deg) scale("+x+","+z+")";}
+  function S(h){return {transform:"scaleX("+Math.max(.2,1-.0186*h).toFixed(3)+")",opacity:Math.max(.03,.22-.0048*h).toFixed(3)};}
+  function run(f,sf,ms,done){cur.forEach(function(a){a.cancel();});
+    var a=wrap.animate(f,{duration:ms,fill:"forwards"}),b=sh.animate(sf,{duration:ms,fill:"forwards"});cur=[a,b];a.onfinish=done;}
+  function hop(k){
+    var H=HS[k],T=TILT[k],q=SQ[k],E=["ease-out","cubic-bezier(.1,.8,.3,1)","ease-in-out","cubic-bezier(.7,0,.9,.5)","linear","linear","linear",null];
+    var tr=[P(0,0,1,1),P(0,0,.97,1.04),P(H,T,.97,1.04),P(H,T,.98,1.03),P(0,0,1,1),P(0,0,q[0],q[1]),P(0,0,1.02,.98),P(0,0,1,1)];
+    var hs=[0,0,H,H,0,0,0,0],f=[],sf=[];
+    for(var i=0;i<8;i++){var o={offset:O[i],transform:tr[i]},p=S(hs[i]);p.offset=O[i];if(E[i]){o.easing=E[i];p.easing=E[i];}f.push(o);sf.push(p);}
+    run(f,sf,LS[k]*1000,function(){ if(k<2){hop(k+1);}else{launch();} });
+  }
+  function swap(){ wrap.classList.toggle("azulOn"); }
+  function launch(){
+    var h=wrap.getBoundingClientRect().bottom, up=Math.max(90,h+30);
+    var f=[{offset:0,transform:P(0,0,1,1),easing:"ease-out"},{offset:.18,transform:P(0,0,.95,1.08),easing:"cubic-bezier(.2,.7,.3,1)"},{offset:1,transform:"translateY(-"+up+"px) rotate(10deg) scale(.95,1.08)"}];
+    var sf=[{offset:0,transform:"scaleX(1)",opacity:.22,easing:"ease-out"},{offset:.18,transform:"scaleX(1)",opacity:.22,easing:"cubic-bezier(.2,.7,.3,1)"},{offset:1,transform:"scaleX(.2)",opacity:.03}];
+    run(f,sf,1100,function(){
+      setTimeout(function(){
+        swap();
+        var f2=[{offset:0,transform:"translateY(-"+up+"px) rotate(0deg) scale(.97,1.05)",easing:"cubic-bezier(.7,0,.9,.5)"},{offset:.8,transform:P(0,0,1,1)},{offset:.9,transform:P(0,0,1.16,.82)},{offset:1,transform:P(0,0,1,1)}];
+        var sf2=[{offset:0,transform:"scaleX(.2)",opacity:.03,easing:"cubic-bezier(.7,0,.9,.5)"},{offset:.8,transform:"scaleX(1)",opacity:.22},{offset:1,transform:"scaleX(1)",opacity:.22}];
+        run(f2,sf2,520,function(){hop(0);});
+      },900);
+    });
+  }
+  hop(0);
+})();
+</script>
 </body>
 </html>
