@@ -27,7 +27,6 @@
     padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
   main{max-width:560px;margin:0 auto}
   header{text-align:center;padding:8px 0 18px}
-  header img{width:120px;height:auto}
   h1{font-size:28px;line-height:1.15;margin:8px 0 4px;font-weight:900}
   .sub{margin:0;font-size:16px}
   .card{background:#fff;border-radius:18px;padding:20px;margin-top:16px}
@@ -39,12 +38,167 @@
   .aviso .tit{display:block;margin-bottom:4px;font-size:17px}
   a{color:#102532;font-weight:700}
   .peq{font-size:14px;margin-top:14px;text-align:center}
+@keyframes pisca {
+        0% {
+          transform: scaleY(1);
+          stroke-width: 0.001px;
+        }
+        13.36% {
+          transform: scaleY(1);
+        }
+        14.29% {
+          transform: scaleY(0.06);
+        }
+        15.21% {
+          transform: scaleY(1);
+        }
+        34.79% {
+          transform: scaleY(1);
+        }
+        35.71% {
+          transform: scaleY(0.06);
+        }
+        36.64% {
+          transform: scaleY(1);
+        }
+        59.79% {
+          transform: scaleY(1);
+        }
+        60.71% {
+          transform: scaleY(0.06);
+        }
+        61.64% {
+          transform: scaleY(1);
+        }
+        81.21% {
+          transform: scaleY(1);
+        }
+        82.14% {
+          transform: scaleY(0.06);
+        }
+        83.07% {
+          transform: scaleY(1);
+        }
+        95.5% {
+          transform: scaleY(1);
+        }
+        96.43% {
+          transform: scaleY(0.06);
+        }
+        97.36% {
+          transform: scaleY(1);
+        }
+        100% {
+          transform: scaleY(1);
+          stroke-width: 0.002px;
+        }
+      }
+@keyframes oc-mo0 {
+        0% {
+          transform: translate(4.3px, 3.1px);
+          stroke-width: 0.001px;
+        }
+        14.14% {
+          transform: translate(4.3px, 3.1px);
+        }
+        14.43% {
+          transform: translate(-6.5px, 0px);
+        }
+        35.57% {
+          transform: translate(-6.5px, 0px);
+        }
+        35.86% {
+          transform: translate(0px, 6.5px);
+        }
+        60.57% {
+          transform: translate(0px, 6.5px);
+        }
+        60.86% {
+          transform: translate(0px, 0px);
+        }
+        82% {
+          transform: translate(0px, 0px);
+        }
+        82.29% {
+          transform: translate(6.5px, 0px);
+        }
+        96.29% {
+          transform: translate(6.5px, 0px);
+        }
+        96.57% {
+          transform: translate(4.3px, 3.1px);
+        }
+        100% {
+          transform: translate(4.3px, 3.1px);
+          stroke-width: 0.002px;
+        }
+      }
+@keyframes oc-mo1 {
+        0% {
+          transform: translate(-3.5px, 4.2px);
+          stroke-width: 0.001px;
+        }
+        14.14% {
+          transform: translate(-3.5px, 4.2px);
+        }
+        14.43% {
+          transform: translate(-6.5px, 0px);
+        }
+        35.57% {
+          transform: translate(-6.5px, 0px);
+        }
+        35.86% {
+          transform: translate(0px, 6.5px);
+        }
+        60.57% {
+          transform: translate(0px, 6.5px);
+        }
+        60.86% {
+          transform: translate(0px, 0px);
+        }
+        82% {
+          transform: translate(0px, 0px);
+        }
+        82.29% {
+          transform: translate(6.5px, 0px);
+        }
+        96.29% {
+          transform: translate(6.5px, 0px);
+        }
+        96.57% {
+          transform: translate(-3.5px, 4.2px);
+        }
+        100% {
+          transform: translate(-3.5px, 4.2px);
+          stroke-width: 0.002px;
+        }
+      }
+.hv-mo0{animation:oc-mo0 14s linear infinite}
+.hv-mo1{animation:oc-mo1 14s linear infinite}
+.eye-g{transform-box:fill-box;transform-origin:center;animation:pisca 14s linear infinite}
+@keyframes pulinho{0%,62%,100%{transform:translateY(0) scale(1,1)}
+  66%{transform:translateY(0) scale(1.06,.92)}
+  74%{transform:translateY(-16px) scale(.97,1.04)}
+  82%{transform:translateY(0) scale(1.05,.94)}
+  88%{transform:translateY(-7px) scale(1,1)}
+  94%{transform:translateY(0) scale(1.02,.98)}}
+.pig{width:150px;margin:0 auto;position:relative;transform-origin:50% 100%;animation:pulinho 3.6s ease-in-out infinite}
+.pig img{display:block;width:100%;height:auto}
+.pig svg{position:absolute;left:0;top:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.pig,.hv-mo0,.hv-mo1,.eye-g{animation:none}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <img src="img/porco-laranja.png" alt="Compara" />
+    <div class="pig"><img src="img/porco-laranja-sem-olhos.png" alt="Porquinho do Compara" /><svg aria-hidden="true" viewBox="0 0 360 309" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <mask id="ho0" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff" /><circle class="hv-mo0" cx="148.4" cy="162.6" r="4" fill="#000" /></mask>
+          <mask id="ho1" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="309"><rect width="360" height="309" fill="#fff" /><circle class="hv-mo1" cx="203.3" cy="160.3" r="4.1" fill="#000" /></mask>
+        </defs>
+        <g class="eye-g"><circle cx="148.4" cy="162.6" r="8.3" fill="#FFE68F" mask="url(#ho0)" /></g>
+        <g class="eye-g"><circle cx="203.3" cy="160.3" r="8.4" fill="#FFE68F" mask="url(#ho1)" /></g>
+      </svg></div>
     <h1>Teste o Compara</h1>
     <p class="sub">Obrigado por ajudar! É rápido.</p>
   </header>
