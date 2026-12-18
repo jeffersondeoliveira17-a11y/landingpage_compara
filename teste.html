@@ -32,7 +32,7 @@
   .card{background:#fff;border-radius:18px;padding:20px;margin-top:16px}
   h2{font-size:18px;margin:0 0 10px;font-weight:900}
   ol{margin:0;padding-left:22px} li{margin:8px 0}
-  .btn{display:block;text-align:center;background:#102532;color:#fff;text-decoration:none;font-weight:900;
+  .btn{display:block;text-align:center;background:#066A7C;color:#fff;text-decoration:none;font-weight:900;
     font-size:18px;padding:16px;border-radius:14px;margin-top:16px}
   .aviso{background:#fff7dd;border:2px solid #102532;border-radius:14px;padding:14px 16px;margin-top:14px}
   .aviso .tit{display:block;margin-bottom:4px;font-size:17px}
@@ -272,6 +272,8 @@
 .pig.b{display:none}
 .pig.b.on{display:block}
 .pig.o.off{display:none}
+.btn .setas{margin-left:8px;font-size:22px;line-height:1;letter-spacing:-2px}
+body.azul .btn{background:#E67E22;color:#102532}
 </style>
 </head>
 <body>
@@ -301,7 +303,7 @@
     <h2>Como instalar</h2>
     <ol>
       <li>Use um <b>celular Android</b> e entre na Play Store com o <b>mesmo Gmail</b> que você nos passou.</li>
-      <li>Toque em <b>“Seguir”</b>, no fim desta página, e depois em <b>“Tornar-se testador”</b>.</li>
+      <li>Toque em <b>“Continuar”</b>, no fim desta página, e depois em <b>“Tornar-se testador”</b>.</li>
       <li>Toque em <b>“Baixar na Google Play”</b> e instale.</li>
     </ol>
   </section>
@@ -312,10 +314,10 @@
     <div class="peq" style="text-align:left;margin-top:8px;font-size:17px">Envie para <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></div>
   </section>
 
-  <a class="btn" href="https://play.google.com/apps/testing/compara.app">Seguir</a>
+  <a class="btn" href="https://play.google.com/apps/testing/compara.app">Continuar <span class="setas" aria-hidden="true">››</span></a>
 
   <p class="peq">Dica: faça uma compra pequena primeiro, para conhecer o app com calma.<br />Qualquer dúvida: <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></p>
 </main>
-<script>try{if(Math.random()<0.5){document.querySelector('.pig.o').classList.add('off');document.querySelector('.pig.b').classList.add('on')}}catch(e){}</script>
+<script>try{if(Math.random()<0.5){document.querySelector('.pig.o').classList.add('off');document.querySelector('.pig.b').classList.add('on');document.body.classList.add('azul')}}catch(e){}</script>
 </body>
 </html>
