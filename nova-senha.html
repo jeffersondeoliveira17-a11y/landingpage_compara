@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nova senha — Compara</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://compara.app.br/nova-senha" />
+<meta name="referrer" content="no-referrer" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6b003;color:#102532;font-family:Roboto,Arial,sans-serif;line-height:1.5;
+    padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+  main{max-width:520px;margin:0 auto}
+  header{text-align:center;padding:24px 0 10px}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 4px;font-weight:900}
+  .sub{margin:0;font-size:16px}
+  .card{background:#fff;border-radius:18px;padding:20px;margin-top:16px}
+  label{display:block;font-weight:700;margin:12px 0 6px}
+  input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:2px solid #102532;border-radius:12px;background:#fff;color:#102532}
+  .btn{display:block;width:100%;text-align:center;background:#066A7C;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:900;
+    font-size:18px;padding:16px;border-radius:14px;margin-top:18px}
+  .btn[disabled]{opacity:.6}
+  .msg{border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:500}
+  .erro{background:#ffe3df;border:2px solid #b3261e}
+  .ok{background:#e2f6e6;border:2px solid #1b7a3a}
+  a{color:#102532;font-weight:700}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Criar nova senha</h1>
+    <p class="sub">Compara</p>
+  </header>
+
+  <section class="card" id="form" hidden>
+    <form id="f" novalidate>
+      <label for="s1">Nova senha</label>
+      <input id="s1" type="password" autocomplete="new-password" minlength="6" />
+      <label for="s2">Repita a nova senha</label>
+      <input id="s2" type="password" autocomplete="new-password" minlength="6" />
+      <div class="msg erro" id="erro" hidden></div>
+      <button class="btn" id="b" type="submit">Salvar nova senha</button>
+    </form>
+  </section>
+
+  <section class="card" id="pronto" hidden>
+    <div class="msg ok" style="margin-top:0">Senha alterada! Agora é só abrir o app do Compara e entrar com a nova senha.</div>
+  </section>
+
+  <section class="card" id="invalido" hidden>
+    <div class="msg erro" style="margin-top:0">Este link não vale mais. Ele expira depois de um tempo e só pode ser usado uma vez.</div>
+    <p style="margin:14px 0 0">No app, toque em <b>Esqueci minha senha</b> e peça um link novo. Se precisar de ajuda: <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></p>
+  </section>
+</main>
+<script>
+(function(){
+  var API="https://ckhaolaprrtvwoadnnty.supabase.co/auth/v1/user";
+  var KEY="sb_publishable_IKeSK1S2R-oF-5NqMvHvgQ_FwX69N1A";
+  var $=function(i){return document.getElementById(i);};
+  var h=new URLSearchParams((location.hash||"").replace(/^#/,""));
+  var token=h.get("access_token"), tipo=h.get("type");
+  // tira o token da barra de endereço
+  try{ history.replaceState(null,"",location.pathname); }catch(e){}
+  if(!token||tipo!=="recovery"){ $("invalido").hidden=false; return; }
+  $("form").hidden=false;
+  function erro(t){ var e=$("erro"); e.textContent=t; e.hidden=false; }
+  $("f").addEventListener("submit",function(ev){
+    ev.preventDefault(); $("erro").hidden=true;
+    var a=$("s1").value, b=$("s2").value;
+    if(a.length<6){ erro("A senha precisa ter pelo menos 6 caracteres."); return; }
+    if(a!==b){ erro("As senhas não são iguais."); return; }
+    $("b").disabled=true; $("b").textContent="Aguarde…";
+    fetch(API,{method:"PUT",headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+token},body:JSON.stringify({password:a})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        if(x.ok){ $("form").hidden=true; $("pronto").hidden=false; token=null; return; }
+        var m=(x.j&&(x.j.msg||x.j.message||x.j.error_description))||"";
+        $("b").disabled=false; $("b").textContent="Salvar nova senha";
+        if(/same|different/i.test(m)) erro("Escolha uma senha diferente da anterior.");
+        else if(/expired|invalid|jwt|token/i.test(m)){ $("form").hidden=true; $("invalido").hidden=false; }
+        else if(/weak|short|least/i.test(m)) erro("Essa senha é fraca. Use pelo menos 6 caracteres, com letras e números.");
+        else erro("Não foi possível salvar. Tente de novo em instantes.");
+      })
+      .catch(function(){ $("b").disabled=false; $("b").textContent="Salvar nova senha"; erro("Sem conexão. Tente de novo."); });
+  });
+})();
+</script>
+</body>
+</html>
