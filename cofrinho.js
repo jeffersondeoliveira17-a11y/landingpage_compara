@@ -1658,7 +1658,21 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
         "px";
     }
     window.__cfStarApply = starApply;
-    starApply(window.CF_STAR || STAR_DEF);
+    /* landing: estrela mais curta e mais baixa; entra pela borda direita e some no horizonte, sem entrar na cidade (o app tem o seu proprio trajeto, em jogo-app.js) */
+    function starLand() {
+      var u = 0.5 * k,
+        ey = (hz - my) / u - 14,
+        sx = (W - mx) / u + 30,
+        c = {};
+      for (var q in STAR_DEF) c[q] = STAR_DEF[q];
+      c.sx = Math.round(sx);
+      c.ex = Math.round(sx - 480);
+      c.sy = Math.round(ey - 190);
+      c.ey = Math.round(ey);
+      c.pass = 0.85;
+      return c;
+    }
+    starApply(window.CF_STAR || starLand());
     ct.appendChild(sti);
     INT.cityOn = true;
     INT.cT1 = setTimeout(cityPan, 5000);
@@ -4043,14 +4057,15 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
       return cv;
     }
     var tx = document.createElement("div");
-    tx.style.cssText = "position:absolute;left:0;right:0;top:" + (APPJ ? "20%" : "9%") + ";display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0";
+    tx.style.cssText = "position:absolute;left:0;right:0;top:" + (APPJ ? "20%" : "34px") + ";display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0";
     tx.appendChild(linha("VOCE", 3, 5));
     tx.appendChild(linha("DESISTIU!", 0, 4));
-    ov.style.cssText = "position:" + (window.CF_EXTRA != null ? "fixed" : "absolute") + ";left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;pointer-events:auto";
+    /* landing: tudo ancorado no topo em px (a barra encolhe ao fechar e antes o porquinho subia por cima do texto); o fundo escuro desce 26px como o da abertura, para o chanfrado nao mostrar fundo claro */
+    ov.style.cssText = "position:" + (window.CF_EXTRA != null ? "fixed" : "absolute") + ";left:0;top:0;right:0;bottom:0;z-index:99999;background:#05060F;opacity:0;pointer-events:auto" + (APPJ ? "" : ";overflow:hidden;box-shadow:0 26px 0 #05060F");
     ov.appendChild(tx);
     var ph = pc ? pc.cssH : 90,
       wr = document.createElement("div");
-    wr.style.cssText = "position:absolute;left:50%;margin-left:-" + PWD / 2 + "px;bottom:" + (APPJ ? "21%" : "12%") + ";width:" + PWD + "px;height:" + ph + "px";
+    wr.style.cssText = "position:absolute;left:50%;margin-left:-" + PWD / 2 + "px;" + (APPJ ? "bottom:21%" : "top:" + (378 - 45 - ph) + "px") + ";width:" + PWD + "px;height:" + ph + "px";
     if (pc) {
       pc.style.cssText = "position:absolute;left:0;top:0;width:" + pc.cssW + "px;height:" + pc.cssH + "px;opacity:0;image-rendering:pixelated;transform-origin:0% 100%";
       wr.appendChild(pc);
@@ -4094,6 +4109,15 @@ root.arcade3dSVG=arcade3dSVG;root.arcade3dSize=arcade3dSize;root.ARCADE3D_GLYPHS
     setTimeout(function () {
       adeusOn = false;
       if (done) done();
+      /* some com suavidade e sai da frente: antes ficava preto por cima do cabecalho e bloqueava a pagina */
+      ov.style.pointerEvents = "none";
+      var fo = ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: "forwards", easing: "ease-out" });
+      fo.onfinish = function () {
+        if (ov.parentNode) ov.parentNode.removeChild(ov);
+      };
+      setTimeout(function () {
+        if (ov.parentNode) ov.parentNode.removeChild(ov);
+      }, 900);
     }, T);
   };
   var cfx = document.getElementById("cfx");
