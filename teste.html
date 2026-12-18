@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Teste o Compara no seu Android</title>
-<meta name="description" content="Convite para o teste fechado do Compara. Entre com o Gmail cadastrado, toque em Tornar-se testador e baixe o app." />
+<meta name="description" content="Convite para o teste fechado do Compara. Entre com o Gmail cadastrado, toque em Tornar-se testador e instale. Compra em outra cidade? Mande o endereço do mercado." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://compara.app.br/teste" />
 <meta property="og:type" content="website" />
@@ -12,26 +12,60 @@
 <meta property="og:site_name" content="Compara" />
 <meta property="og:url" content="https://compara.app.br/teste" />
 <meta property="og:title" content="Teste o Compara no seu Android" />
-<meta property="og:description" content="Convite para o teste fechado. Toque, entre com seu Gmail e baixe o app." />
+<meta property="og:description" content="Toque, entre com seu Gmail e instale. Compra em outra cidade? Mande o nome e o endereço do mercado para cadastrarmos." />
 <meta property="og:image" content="https://compara.app.br/img/og-teste.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://compara.app.br/img/og-teste.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6b003;color:#102532;font-family:Roboto,Arial,sans-serif;text-align:center;padding:24px}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6b003;color:#102532;font-family:Roboto,Arial,sans-serif;line-height:1.5;
+    padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+  main{max-width:560px;margin:0 auto}
+  header{text-align:center;padding:8px 0 18px}
+  header img{width:120px;height:auto}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 4px;font-weight:900}
+  .sub{margin:0;font-size:16px}
+  .card{background:#fff;border-radius:18px;padding:20px;margin-top:16px}
+  h2{font-size:18px;margin:0 0 10px;font-weight:900}
+  ol{margin:0;padding-left:22px} li{margin:8px 0}
+  .btn{display:block;text-align:center;background:#102532;color:#fff;text-decoration:none;font-weight:900;
+    font-size:18px;padding:16px;border-radius:14px;margin-top:16px}
+  .aviso{background:#fff7dd;border:2px solid #102532;border-radius:14px;padding:14px 16px;margin-top:14px}
+  .aviso b{display:block;margin-bottom:4px}
   a{color:#102532;font-weight:700}
-  img{max-width:220px;height:auto}
+  .peq{font-size:14px;margin-top:14px;text-align:center}
 </style>
 </head>
 <body>
 <main>
-  <img src="img/porco-laranja.png" alt="Compara" />
-  <h1>Teste o Compara</h1>
-  <p>Abrindo o convite na Google Play…</p>
-  <p><a href="https://play.google.com/apps/testing/compara.app">Toque aqui se não abrir sozinho</a></p>
+  <header>
+    <img src="img/porco-laranja.png" alt="Compara" />
+    <h1>Teste o Compara</h1>
+    <p class="sub">Obrigado por ajudar! É rápido.</p>
+  </header>
+
+  <section class="card">
+    <h2>Como instalar</h2>
+    <ol>
+      <li>Use um <b>celular Android</b> e entre na Play Store com o <b>mesmo Gmail</b> que você nos passou.</li>
+      <li>Toque no botão abaixo e depois em <b>“Tornar-se testador”</b>.</li>
+      <li>Toque em <b>“Baixar na Google Play”</b> e instale.</li>
+    </ol>
+    <a class="btn" href="https://play.google.com/apps/testing/compara.app">Quero testar</a>
+  </section>
+
+  <section class="aviso">
+    <b>Vai comprar fora de Barueri e Taubaté?</b>
+    Hoje só temos os mercados dessas duas cidades cadastrados. Se você for testar em outro lugar, <b>antes de ir</b> nos mande por e-mail o <b>nome do mercado, o endereço (ou o bairro) e a cidade</b>. A gente cadastra a rede para o app reconhecer a loja.
+    <div class="peq" style="text-align:left;margin-top:8px">Envie para <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></div>
+  </section>
+
+  <p class="peq">Dica: faça uma compra pequena primeiro, para conhecer o app com calma.<br />Qualquer dúvida: <a href="mailto:suporte@compara.app.br">suporte@compara.app.br</a></p>
 </main>
-<script>setTimeout(function(){location.replace("https://play.google.com/apps/testing/compara.app")},400);</script>
 </body>
 </html>
