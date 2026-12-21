@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedido para a lista · Compara</title>
+<style>
+  :root { --petroleo:#102532; --amarelo:#F5C518; --verde:#D5F0E0; --verde-esc:#17703F; --fundo:#F6F4EC; --cinza:#5b6770; --erro:#B3261E; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--petroleo); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100vh; display:flex; justify-content:center; }
+  main { width:100%; max-width:460px; padding:28px 20px 40px; }
+  .marca { font-weight:800; letter-spacing:.3px; font-size:20px; }
+  .marca span { background:var(--amarelo); padding:2px 8px; border-radius:6px; margin-left:4px; }
+  h1 { font-size:24px; line-height:1.2; margin:26px 0 6px; }
+  p { margin:0 0 14px; }
+  .sub { color:var(--cinza); }
+  .tag { display:inline-block; font-size:13px; font-weight:700; padding:4px 10px; border-radius:99px; background:#e6e2d4; color:var(--cinza); margin-bottom:6px; }
+  .tag.on { background:var(--verde); color:var(--verde-esc); }
+  label { display:block; font-weight:700; font-size:14px; margin:18px 0 6px; }
+  input { width:100%; font:inherit; padding:13px 14px; border:2px solid var(--petroleo); border-radius:12px; background:#fff; color:var(--petroleo); }
+  input:focus { outline:3px solid var(--amarelo); outline-offset:1px; }
+  button { width:100%; margin-top:22px; font:inherit; font-weight:800; padding:15px; border:0; border-radius:12px; background:var(--petroleo); color:var(--verde); cursor:pointer; }
+  button[disabled] { opacity:.55; }
+  .msg { margin-top:16px; padding:12px 14px; border-radius:12px; font-weight:600; }
+  .ok { background:var(--verde); color:var(--verde-esc); }
+  .erro { background:#fbe4e2; color:var(--erro); }
+  .rodape { margin-top:34px; font-size:13px; color:var(--cinza); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">Compara<span>Lista</span></div>
+
+  <section id="carregando"><h1>Abrindo…</h1></section>
+
+  <section id="invalido" hidden>
+    <h1>Link não encontrado</h1>
+    <p class="sub">Esse link não é mais válido. Peça um novo link para quem convidou você.</p>
+  </section>
+
+  <section id="form" hidden>
+    <span class="tag" id="status"></span>
+    <h1 id="titulo"></h1>
+    <p class="sub">O pedido vai para a lista de compras dela. Quem está no mercado decide se leva.</p>
+    <form id="f" autocomplete="off">
+      <label for="item">O que você quer?</label>
+      <input id="item" maxlength="80" required placeholder="Ex.: biscoito">
+      <label for="obs">Alguma observação? <span class="sub" style="font-weight:400">(opcional)</span></label>
+      <input id="obs" maxlength="120" placeholder="Ex.: o de chocolate">
+      <button id="enviar" type="submit">Enviar pedido</button>
+    </form>
+    <div id="resp" class="msg" hidden></div>
+  </section>
+
+  <p class="rodape">Você não precisa instalar nada nem criar conta. O Compara guarda só o que você digitou e o seu nome. <a href="https://compara.app.br" style="color:inherit">compara.app.br</a></p>
+</main>
+<script>
+(function () {
+  var URL_BASE = 'https://ckhaolaprrtvwoadnnty.supabase.co/rest/v1/rpc/';
+  var CHAVE = 'sb_publishable_IKeSK1S2R-oF-5NqMvHvgQ_FwX69N1A';
+  var token = (new URLSearchParams(location.search).get('t') || '').replace(/[^a-z0-9]/gi, '');
+  var $ = function (id) { return document.getElementById(id); };
+  function rpc(nome, corpo) {
+    return fetch(URL_BASE + nome, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CHAVE, Authorization: 'Bearer ' + CHAVE }, body: JSON.stringify(corpo) })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); });
+  }
+  function mostra(id) { ['carregando', 'invalido', 'form'].forEach(function (k) { $(k).hidden = k !== id; }); }
+  if (!token) { mostra('invalido'); return; }
+  rpc('pedido_info', { p_token: token }).then(function (i) {
+    if (!i) { mostra('invalido'); return; }
+    $('titulo').textContent = 'Oi, ' + i.membro + '! Quer pedir algo para ' + i.dono + '?';
+    $('status').textContent = i.no_mercado ? 'Está no supermercado agora' : 'Não está no supermercado agora';
+    $('status').className = 'tag' + (i.no_mercado ? ' on' : '');
+    mostra('form');
+  }).catch(function () { $('carregando').innerHTML = '<h1>Sem conexão</h1><p class="sub">Não deu para abrir agora. Tente de novo em instantes.</p>'; });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = $('enviar'), r = $('resp'); b.disabled = true; r.hidden = true;
+    rpc('pedido_enviar', { p_token: token, p_item: $('item').value, p_obs: $('obs').value }).then(function (x) {
+      r.hidden = false;
+      if (x && x.ok) { r.className = 'msg ok'; r.textContent = 'Pedido enviado! Pode pedir outro item se quiser.'; $('item').value = ''; $('obs').value = ''; $('item').focus(); }
+      else { r.className = 'msg erro'; r.textContent = x && x.erro === 'muitos' ? 'Já há muitos pedidos esperando. Aguarde ela ver a lista.' : x && x.erro === 'link' ? 'Esse link não é mais válido.' : 'Confira o texto e tente de novo.'; }
+    }).catch(function () { r.hidden = false; r.className = 'msg erro'; r.textContent = 'Não foi possível enviar. Tente de novo.'; })
+      .then(function () { b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
