@@ -13,11 +13,11 @@
   .pagina { width:100%; max-width:460px; }
   .topo { position:relative; background:var(--petroleo); color:#fff; padding:22px 20px 34px; border-radius:0 0 30px 30px; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; align-items:end; }
   .marca { grid-column:1 / -1; font-weight:800; letter-spacing:.3px; font-size:18px; margin-bottom:14px; }
-  .marca span { background:var(--amarelo); color:var(--petroleo); padding:2px 8px; border-radius:6px; margin-left:4px; }
-  .textos { min-width:0; padding-bottom:6px; }
+  .marca span { background:var(--amarelo); color:var(--petroleo); padding:2px 8px; border-radius:6px; margin-left:7px; }
+  .textos { min-width:0; padding-bottom:6px; align-self:end; }
   h1 { font-size:30px; line-height:1.15; margin:8px 0 6px; overflow-wrap:anywhere; }
-  .pergunta { font-size:18px; font-weight:700; margin:0; color:var(--amarelo); }
-  .tag { display:inline-block; font-size:12.5px; font-weight:700; padding:4px 11px; border-radius:99px; background:rgba(255,255,255,.16); color:#e9eef0; }
+  .pergunta { grid-column:1 / -1; font-size:clamp(15px,5.2vw,20px); white-space:nowrap; font-weight:700; margin:16px 0 0; color:var(--amarelo); }
+  .tag { display:inline-block; font-size:12.5px; font-weight:700; padding:4px 11px; border-radius:99px; background:#ECE8DA; color:var(--cinza); margin-bottom:12px; }
   .tag.on { background:var(--verde); color:var(--verde-esc); }
   .tag:empty { display:none; }
   .porco { position:relative; width:132px; height:118px; display:flex; align-items:flex-end; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; transform-origin:50% 100%; z-index:5; touch-action:manipulation; }
@@ -52,14 +52,13 @@
   <header class="topo">
     <div class="marca">Compara<span>Lista</span></div>
     <div class="textos">
-      <span class="tag" id="status"></span>
       <h1 id="titulo"></h1>
-      <p class="pergunta" id="pergunta"></p>
     </div>
     <div class="porco" id="porco" role="img" aria-label="Porquinho do Compara. Toque nele.">
       <div class="sombra" id="psombra"></div>
       <img id="pimg" alt="" draggable="false">
     </div>
+    <p class="pergunta" id="pergunta"></p>
   </header>
 
   <main class="miolo">
@@ -74,11 +73,12 @@
 
     <section id="form" hidden>
       <div class="cartao">
+        <span class="tag" id="status"></span>
         <p class="sub" style="margin:0">O pedido vai para a lista de compras do app.</p>
         <form id="f" autocomplete="off">
           <div id="boxNome" hidden><label for="nome">Seu nome</label>
           <input id="nome" maxlength="30" placeholder="Como te chamam"></div>
-          <label for="item">O que você quer?</label>
+          <label for="item">O que você quer pedir?</label>
           <input id="item" maxlength="80" required placeholder="Ex.: biscoito">
           <label for="obs">Alguma observação? <span class="sub" style="font-weight:400">(opcional)</span></label>
           <input id="obs" maxlength="120" placeholder="Ex.: o de chocolate">
@@ -194,21 +194,26 @@
       return new Promise(function (ok) { setTimeout(ok, 350); });
     }).then(cai);
   }
+  function pulos(n) {
+    var p = Promise.resolve();
+    for (var k = 0; k < n; k++) p = p.then(pulinho);
+    return p;
+  }
+  // 3 pulos, sobe para fora da tela e volta caindo na outra cor
+  function sequencia() { return pulos(3).then(altao); }
   function toque() {
     if (ocupado) return;
-    ocupado = true; toques += 1;
+    ocupado = true;
     var p;
     if (reduz) { skin = skin === 'azul' ? 'laranja' : 'azul'; img.src = SKINS[skin]; try { localStorage.setItem('compara_skin', skin); } catch (e) {} p = Promise.resolve(); }
-    else if (toques >= 4) { toques = 0; p = altao(); }
-    else p = pulinho();
+    else p = sequencia();
     p.then(function () { ocupado = false; });
   }
   porco.addEventListener('click', toque);
   if (!reduz) {
     ocupado = true;
     sombra.style.opacity = 0;
-    setTimeout(function () { cai().then(function () { ocupado = false; }); }, 250);
-    setInterval(function () { if (!ocupado && !document.hidden) { ocupado = true; pulinho().then(function () { ocupado = false; }); } }, 7000);
+    setTimeout(function () { cai().then(function () { ocupado = false; setTimeout(toque, 500); }); }, 250);
   }
 })();
 </script>
