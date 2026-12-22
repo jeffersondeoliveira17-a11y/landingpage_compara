@@ -155,7 +155,7 @@
   var skin = 'azul';
   try { skin = localStorage.getItem('compara_skin') === 'laranja' ? 'laranja' : 'azul'; } catch (e) { /* sem armazenamento */ }
   img.src = SKINS[skin];
-  var extras = 0, escondido = false, pausa = null, rodando = false;
+  var escondido = false, pausa = null;
   function esp(ms) { return new Promise(function (ok) { pausa = setTimeout(function () { pausa = null; ok(); }, ms); }); }
   function anim(el, q, o) { try { var a = el.animate(q, o); return a.finished.catch(function () {}); } catch (e) { return Promise.resolve(); } }
   // um pulo: amassa, sobe esticado, desce e amassa ao bater no chão
@@ -192,28 +192,17 @@
       { transform: 'translateY(0) scale(1,1)', offset: 1 }
     ], { duration: 1000 });
   }
-  // ciclo: 3 pulos; cada toque acrescenta um pulo mais alto; o 3º toque manda o porquinho para fora da tela
+  // ciclo sem parar: pulo pequeno, médio, grande, e o 4º sai da tela e volta na outra cor
   function ciclo() {
-    if (rodando) return Promise.resolve();
-    rodando = true;
-    var p = pulo(14, 520).then(function () { return pulo(20, 560); }).then(function () { return pulo(28, 620); });
-    function extra(k) {
-      return p = p.then(function () {
-        if (extras <= k) return;
-        if (k >= 2) { escondido = true; return sai().then(function () { return esp(900); }).then(volta).then(function () { escondido = false; extras = 0; }); }
-        return pulo(40 + k * 22, 700 + k * 100);
-      });
-    }
-    extra(0); extra(1); extra(2);
-    return p.then(function () { rodando = false; });
+    return pulo(14, 520).then(function () { return pulo(30, 620); }).then(function () { return pulo(50, 760); })
+      .then(function () { escondido = true; return sai(); }).then(function () { return esp(900); }).then(volta)
+      .then(function () { escondido = false; });
   }
-  function laco() { ciclo().then(function () { return esp(1300); }).then(laco); }
+  function laco() { ciclo().then(function () { return esp(900); }).then(laco); }
   porco.addEventListener('click', function () {
     if (escondido) return;
     if (reduz) { skin = skin === 'azul' ? 'laranja' : 'azul'; img.src = SKINS[skin]; try { localStorage.setItem('compara_skin', skin); } catch (e) {} return; }
-    if (extras < 3) extras += 1;
     anim(img, [{ transform: 'scale(1)' }, { transform: 'scale(1.08,.92)' }, { transform: 'scale(1)' }], { duration: 180 });
-    if (pausa) { clearTimeout(pausa); pausa = null; ciclo().then(function () { return esp(1300); }).then(laco); }
   });
   if (!reduz) setTimeout(laco, 500);
 })();
