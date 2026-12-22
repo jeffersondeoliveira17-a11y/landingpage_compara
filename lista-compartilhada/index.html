@@ -20,9 +20,9 @@
   .tag { display:inline-block; font-size:12.5px; font-weight:700; padding:4px 11px; border-radius:99px; background:#ECE8DA; color:var(--cinza); margin-bottom:12px; }
   .tag.on { background:var(--verde); color:var(--verde-esc); }
   .tag:empty { display:none; }
-  .porco { position:relative; width:96px; height:84px; display:flex; align-items:flex-end; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; transform-origin:50% 100%; z-index:5; margin-right:10px; touch-action:manipulation; will-change:transform; }
-  .porco img { display:block; width:96px; height:auto; transform-origin:50% 100%; user-select:none; -webkit-user-drag:none; }
-  .sombra { position:absolute; left:50%; bottom:-6px; width:64px; height:10px; margin-left:-32px; border-radius:50%; background:rgba(0,0,0,.35); filter:blur(3px); }
+  .porco { position:relative; width:86px; height:75px; display:flex; align-items:flex-end; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; transform-origin:50% 100%; z-index:5; margin-right:34px; touch-action:manipulation; will-change:transform; }
+  .porco img { display:block; width:86px; height:auto; transform-origin:50% 100%; user-select:none; -webkit-user-drag:none; }
+  .sombra { position:absolute; left:50%; bottom:-6px; width:58px; height:9px; margin-left:-29px; border-radius:50%; background:rgba(0,0,0,.35); filter:blur(3px); }
   @keyframes bob { 0%,100% { transform:translateY(0) scale(1,1); } 50% { transform:translateY(-3px) scale(1.02,.985); } }
   .miolo { padding:0 20px 40px; margin-top:-14px; position:relative; z-index:2; }
   .cartao { background:#fff; border-radius:22px; padding:20px 18px 22px; box-shadow:0 8px 24px rgba(16,37,50,.10); margin-top:26px; }
@@ -164,7 +164,7 @@
   function pulo(h, dur, x1) {
     var x0 = px;
     anim(sombra, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.6)', opacity: .5, offset: .5 }, { transform: 'scale(1)', opacity: 1 }], { duration: dur });
-    anim(porco, [{ transform: 'translateX(' + x0 + 'px)' }, { transform: 'translateX(' + x0 + 'px)', offset: .12 }, { transform: 'translateX(' + x1 + 'px)', offset: .88 }, { transform: 'translateX(' + x1 + 'px)' }], { duration: dur, easing: 'ease-in-out' });
+    anim(porco, [{ transform: 'translateX(' + x0 + 'px)' }, { transform: 'translateX(' + x0 + 'px)', offset: .1 }, { transform: 'translateX(' + x1 + 'px)', offset: .9 }, { transform: 'translateX(' + x1 + 'px)' }], { duration: dur, easing: 'ease-in-out' });
     return anim(img, [
       { transform: 'translateY(0) scale(1,1)', offset: 0 },
       { transform: 'translateY(0) scale(1.1,.88)', offset: .14 },
@@ -199,7 +199,11 @@
   }
   // ciclo sem parar: pulo 1 para a esquerda, pulo 2 (mais alto) para a direita, pulo 3 sobe para fora da tela e volta na outra cor
   function ciclo() {
-    return pulo(22, 600, -30).then(function () { return pulo(40, 720, 14); })
+    function pausa2(ms) { return esp(ms); }
+    return pulo(26, 1000, -34).then(function () { return pausa2(180); })
+      .then(function () { return pulo(12, 620, px); }).then(function () { return pausa2(120); })
+      .then(function () { return pulo(46, 1150, 14); }).then(function () { return pausa2(180); })
+      .then(function () { return pulo(12, 620, px); }).then(function () { return pausa2(200); })
       .then(function () { escondido = true; return sai(); }).then(function () { return esp(900); }).then(volta)
       .then(function () { escondido = false; });
   }
