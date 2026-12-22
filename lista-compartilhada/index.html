@@ -14,13 +14,13 @@
   .topo { position:relative; background:var(--petroleo); color:#fff; padding:22px 20px 34px 38px; border-radius:0 0 30px 30px; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; align-items:end; }
   .marca { grid-column:1 / -1; font-weight:800; letter-spacing:.3px; font-size:18px; margin-bottom:14px; }
   .marca span { background:var(--amarelo); color:var(--petroleo); padding:2px 8px; border-radius:6px; margin-left:7px; }
-  .textos { min-width:0; padding-bottom:6px; align-self:end; }
-  h1 { font-size:30px; line-height:1.15; margin:8px 0 6px; overflow-wrap:anywhere; }
-  .pergunta { grid-column:1 / -1; font-size:clamp(15px,5.2vw,20px); white-space:nowrap; font-weight:700; margin:16px 0 0; color:var(--amarelo); }
+  .textos { min-width:0; padding-bottom:0; align-self:end; }
+  h1 { font-size:30px; line-height:1.15; margin:8px 0 0; overflow-wrap:anywhere; }
+  .pergunta { grid-column:1 / -1; font-size:clamp(15px,5.2vw,20px); white-space:nowrap; font-weight:700; margin:4px 0 0; color:var(--amarelo); }
   .tag { display:inline-block; font-size:12.5px; font-weight:700; padding:4px 11px; border-radius:99px; background:#ECE8DA; color:var(--cinza); margin-bottom:12px; }
   .tag.on { background:var(--verde); color:var(--verde-esc); }
   .tag:empty { display:none; }
-  .porco { position:relative; width:96px; height:84px; display:flex; align-items:flex-end; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; transform-origin:50% 100%; z-index:5; touch-action:manipulation; will-change:transform; }
+  .porco { position:relative; width:96px; height:84px; display:flex; align-items:flex-end; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; transform-origin:50% 100%; z-index:5; margin-right:10px; touch-action:manipulation; will-change:transform; }
   .porco img { display:block; width:96px; height:auto; transform-origin:50% 100%; user-select:none; -webkit-user-drag:none; }
   .sombra { position:absolute; left:50%; bottom:-6px; width:64px; height:10px; margin-left:-32px; border-radius:50%; background:rgba(0,0,0,.35); filter:blur(3px); }
   @keyframes bob { 0%,100% { transform:translateY(0) scale(1,1); } 50% { transform:translateY(-3px) scale(1.02,.985); } }
@@ -158,32 +158,37 @@
   var escondido = false, pausa = null;
   function esp(ms) { return new Promise(function (ok) { pausa = setTimeout(function () { pausa = null; ok(); }, ms); }); }
   function anim(el, q, o) { try { var a = el.animate(q, o); return a.finished.catch(function () {}); } catch (e) { return Promise.resolve(); } }
-  // um pulo: amassa, sobe esticado, desce e amassa ao bater no chão
-  function pulo(h, dur) {
+  var px = 0;
+  function fixaX(x) { px = x; porco.style.transform = 'translateX(' + x + 'px)'; }
+  // um pulo para o lado: amassa, sobe esticado, desce e amassa ao bater no chão (Y e amassado no corpo, X na caixa)
+  function pulo(h, dur, x1) {
+    var x0 = px;
     anim(sombra, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.6)', opacity: .5, offset: .5 }, { transform: 'scale(1)', opacity: 1 }], { duration: dur });
-    return anim(porco, [
+    anim(porco, [{ transform: 'translateX(' + x0 + 'px)' }, { transform: 'translateX(' + x0 + 'px)', offset: .12 }, { transform: 'translateX(' + x1 + 'px)', offset: .88 }, { transform: 'translateX(' + x1 + 'px)' }], { duration: dur, easing: 'ease-in-out' });
+    return anim(img, [
       { transform: 'translateY(0) scale(1,1)', offset: 0 },
       { transform: 'translateY(0) scale(1.1,.88)', offset: .14 },
       { transform: 'translateY(' + (-h) + 'px) scale(.95,1.08)', offset: .52, easing: 'ease-in' },
       { transform: 'translateY(0) scale(1.1,.88)', offset: .88 },
       { transform: 'translateY(0) scale(1,1)', offset: 1 }
-    ], { duration: dur, easing: 'ease-out' });
+    ], { duration: dur, easing: 'ease-out' }).then(function () { fixaX(x1); });
   }
   function sai() {
     anim(sombra, [{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
-    return anim(porco, [
+    return anim(img, [
       { transform: 'translateY(0) scale(1,1)', offset: 0 },
       { transform: 'translateY(0) scale(1.15,.82)', offset: .2, easing: 'ease-out' },
       { transform: 'translateY(-110vh) scale(.9,1.2)', offset: 1 }
     ], { duration: 760, easing: 'cubic-bezier(.4,0,.8,.5)', fill: 'forwards' });
   }
   function volta() {
-    porco.getAnimations().forEach(function (a) { a.cancel(); });
+    img.getAnimations().forEach(function (a) { a.cancel(); });
+    fixaX(0);
     skin = skin === 'azul' ? 'laranja' : 'azul';
     img.src = SKINS[skin];
     try { localStorage.setItem('compara_skin', skin); } catch (e) { /* sem armazenamento */ }
     anim(sombra, [{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 650 });
-    return anim(porco, [
+    return anim(img, [
       { transform: 'translateY(-110vh) scale(.92,1.15)', offset: 0, easing: 'cubic-bezier(.5,0,.9,.6)' },
       { transform: 'translateY(0) scale(.95,1.1)', offset: .6 },
       { transform: 'translateY(0) scale(1.22,.76)', offset: .72, easing: 'ease-out' },
@@ -192,13 +197,13 @@
       { transform: 'translateY(0) scale(1,1)', offset: 1 }
     ], { duration: 1000 });
   }
-  // ciclo sem parar: pulo pequeno, médio, grande, e o 4º sai da tela e volta na outra cor
+  // ciclo sem parar: pulo 1 para a esquerda, pulo 2 (mais alto) para a direita, pulo 3 sobe para fora da tela e volta na outra cor
   function ciclo() {
-    return pulo(14, 520).then(function () { return pulo(30, 620); }).then(function () { return pulo(50, 760); })
+    return pulo(22, 600, -30).then(function () { return pulo(40, 720, 14); })
       .then(function () { escondido = true; return sai(); }).then(function () { return esp(900); }).then(volta)
       .then(function () { escondido = false; });
   }
-  function laco() { ciclo().then(function () { return esp(900); }).then(laco); }
+  function laco() { ciclo().then(function () { return esp(800); }).then(laco); }
   porco.addEventListener('click', function () {
     if (escondido) return;
     if (reduz) { skin = skin === 'azul' ? 'laranja' : 'azul'; img.src = SKINS[skin]; try { localStorage.setItem('compara_skin', skin); } catch (e) {} return; }
